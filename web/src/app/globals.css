@@ -13,6 +13,8 @@
   --color-line: #e7e2da; /* 테두리 */
   --color-sand: #faf7f2; /* 페이지 바탕 */
   --color-surface: #ffffff; /* 카드 바탕 */
+  --color-sea: #38bdf8; /* 얕은 바다 하늘색: 사진 자리 그라데이션 끝 */
+  --color-sea-pale: #eef8fd; /* 지도 바다 바탕 */
 
   --radius-card: 16px;
   --radius-pill: 999px;
