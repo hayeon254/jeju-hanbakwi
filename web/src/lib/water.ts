@@ -10,7 +10,7 @@ export const LEVEL_LABEL: Record<Level, string> = {
 
 export const CITIES = ["제주시", "서귀포시"] as const;
 
-export const THEMES = ["해수욕", "스노쿨링", "해녀 체험", "카약·배 체험", "아이와", "주차 편한"];
+export const THEMES = ["해수욕", "스노쿨링", "해녀 체험", "카약·배 체험", "낚시 체험", "아이와", "주차 편한"];
 
 export type SpotFilter = { city?: string; theme?: string; query?: string };
 

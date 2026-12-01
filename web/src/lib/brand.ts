@@ -13,4 +13,11 @@ export const BRAND = {
   errorTitle: "명소 정보를 불러오지 못했어요",
   errorHint: "서버(api)가 켜져 있는지 확인한 뒤 새로고침해 주세요.",
   notFoundTitle: "명소를 찾을 수 없어요",
+  // 해녀 작업장·마을 어장·보호구역은 들어가거나 해산물을 가져가면 안 되는 곳이라, 필요한 곳에 작게 붙입니다.
+  lookOnlyNotice:
+    "해녀 작업장·마을 어장·보호구역은 눈으로만 봐 주세요. 들어가거나 해산물을 잡아 가져가면 안 돼요.",
+  // 모든 화면 맨 아래에 작게 씁니다.
+  learningNotice: "학습용 결과물(공식 안내 아님)",
+  heroPhotoCredit: "배경 사진: Dmddo · CC0 (제주가 아닌 바다의 윤슬, 일부 잘라 씀)",
+  heroPhotoSource: "https://commons.wikimedia.org/wiki/File:%EB%B0%94%EB%8B%A4%EC%99%80_%EB%93%B1%EB%8C%80%EC%99%80_%EC%9C%A4%EC%8A%AC.jpg",
 };

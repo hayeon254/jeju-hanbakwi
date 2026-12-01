@@ -7,6 +7,7 @@ import { SpotVisual } from "@/components/SpotVisual";
 import { EmptyState, ErrorState, Notice } from "@/components/States";
 import { fetchSpot } from "@/lib/api";
 import { BRAND } from "@/lib/brand";
+import { needsLookOnlyNotice } from "@/lib/experiences";
 import { LEVEL_LABEL, parseId } from "@/lib/water";
 
 type Props = { params: Promise<{ id: string }> };
@@ -121,6 +122,8 @@ export default async function SpotDetailPage({ params }: Props) {
                 <li key={caution}>{caution}</li>
               ))}
             </ul>
+            {/* 포구·바위 해안·해녀·낚시 체험처럼 마을 어장이 가까운 곳에만 작게 붙입니다. */}
+            {needsLookOnlyNotice(spot) && <p className="text-xs text-muted">※ {BRAND.lookOnlyNotice}</p>}
             <Link href="/safety" className="inline-block text-sm font-semibold text-secondary underline">
               공통 안전 수칙 보기
             </Link>

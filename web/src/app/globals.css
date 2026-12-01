@@ -17,6 +17,7 @@
   --color-sea: #38bdf8; /* 얕은 바다 하늘색: 사진 자리·머리말 그라데이션 끝 */
   --color-sea-pale: #e3f3fb; /* 지도 바다 바탕, 작은 꼬리표 바탕 */
   --color-alert: #dc4c3f; /* 산호 빨강: 응급 연락처·안전 경고 (파랑과 섞이지 않게 따로 둠) */
+  --color-experience: #c2410c; /* 노을 주황: 해녀·카약·배·낚시 체험 표시 (지도 점·체험 칸) */
 
   --radius-card: 16px;
   --radius-pill: 999px;
@@ -71,6 +72,9 @@ body {
   font-weight: 800;
   color: #fff;
   box-shadow: 0 1px 3px rgb(15 42 61 / 0.4);
+}
+.spot-marker.is-experience .spot-marker__dot {
+  background: var(--color-experience);
 }
 .spot-marker.is-selected .spot-marker__dot {
   background: var(--color-primary);

@@ -3,6 +3,7 @@
 // 지도를 "브라우저에서만" 불러오는 얇은 껍데기. (Leaflet 은 서버에서 실행하면 오류가 납니다)
 // 화면 파일은 Spot 목록만 넘기면 되고, 좌표가 없는 곳은 여기서 빼고 지도용 모양으로 바꿉니다.
 import dynamic from "next/dynamic";
+import { isExperience } from "@/lib/experiences";
 import { shortName } from "@/lib/regions";
 import type { Spot } from "@/lib/types";
 import { withCoords } from "@/lib/water";
@@ -25,10 +26,20 @@ export function SpotMapView({ spots, numbered, selectedId, className = "h-80" }:
     label: shortName(spot.title),
     lat: spot.lat,
     lng: spot.lng,
+    experience: isExperience(spot),
   }));
   return (
     <div role="region" aria-label="제주 물놀이 명소 지도">
       <SpotMap spots={mapSpots} numbered={numbered} selectedId={selectedId} className={className} />
+      {/* 점 색 설명: 파랑 = 물놀이 명소, 주황 = 체험 */}
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-3 w-3 rounded-full bg-secondary" aria-hidden="true" /> 물놀이 명소
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-3 w-3 rounded-full bg-experience" aria-hidden="true" /> 체험 (해녀 · 카약·배 · 낚시)
+        </span>
+      </p>
     </div>
   );
 }

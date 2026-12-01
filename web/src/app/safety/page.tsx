@@ -1,6 +1,7 @@
 // 안전·준비물 안내. 물놀이는 사고가 나면 위험하니 명소 정보와 따로 한 화면으로 모았습니다.
 import type { Metadata } from "next";
 import { Backpack, CloudSun, ExternalLink, Phone, ShieldAlert, Waves } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 import { TIDE_LINKS, WEATHER_LINKS, type SafetyLink } from "@/lib/safety-links";
 
 export const metadata: Metadata = { title: "안전·준비물" };
@@ -29,6 +30,7 @@ const SECTIONS = [
       "출입 통제·낙석 위험 안내판이 있을 때",
       "지정 해수욕장의 개장 기간·시간 밖일 때 (안전 요원이 없어요)",
       "술을 마셨을 때",
+      "해녀 작업장·마을 어장·보호구역일 때 — 눈으로만 봐요",
     ],
   },
 ];
@@ -84,6 +86,8 @@ export default function SafetyPage() {
           </section>
         ))}
       </div>
+
+      <p className="text-xs text-muted">※ {BRAND.lookOnlyNotice} 해녀가 물질하는 곳 가까이에서는 배·카약·수영으로 다가가지 마세요.</p>
 
       <section aria-label="물때·날씨 확인" className="grid gap-6 md:grid-cols-2">
         {LINK_GROUPS.map(({ icon: Icon, title, links }) => (

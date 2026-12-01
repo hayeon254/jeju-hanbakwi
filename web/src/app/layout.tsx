@@ -43,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </svg>
         </header>
         <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-6">{children}</main>
+        <footer className="border-t border-line py-4 text-center text-xs text-muted">{BRAND.learningNotice}</footer>
       </body>
     </html>
   );

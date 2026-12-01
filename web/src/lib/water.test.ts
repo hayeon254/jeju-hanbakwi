@@ -70,7 +70,7 @@ describe("parseId · firstParam · listHref", () => {
   });
 
   it("테마 칩은 서버 선택지(GET /meta)와 같다", () => {
-    expect(THEMES).toEqual(["해수욕", "스노쿨링", "해녀 체험", "카약·배 체험", "아이와", "주차 편한"]);
+    expect(THEMES).toEqual(["해수욕", "스노쿨링", "해녀 체험", "카약·배 체험", "낚시 체험", "아이와", "주차 편한"]);
   });
 });
 

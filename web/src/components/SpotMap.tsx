@@ -8,7 +8,14 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 
-export type MapSpot = { id: number; title: string; label: string; lat: number; lng: number };
+export type MapSpot = {
+  id: number;
+  title: string;
+  label: string;
+  lat: number;
+  lng: number;
+  experience: boolean; // 체험 마을·업체면 다른 색(주황)으로 찍습니다
+};
 
 // 이름은 우리 데이터지만, HTML 로 넣으므로 꺾쇠 같은 글자는 바꿔 둡니다.
 function escapeHtml(text: string) {
@@ -16,11 +23,11 @@ function escapeHtml(text: string) {
 }
 
 // Leaflet 기본 핀 이미지는 번들러에서 경로가 깨지기 쉬워서, CSS 로 그린 표시(divIcon)를 씁니다. 모양은 globals.css 의 .spot-marker
-function markerIcon(number: number | null, label: string, selected: boolean) {
+function markerIcon(number: number | null, label: string, selected: boolean, experience: boolean) {
   const mark = number == null ? "" : String(number);
   return L.divIcon({
     className: "", // Leaflet 기본 클래스(흰 네모)를 없앱니다
-    html: `<div class="spot-marker${selected ? " is-selected" : ""}"><span class="spot-marker__label">${escapeHtml(label)}</span><span class="spot-marker__dot">${mark}</span></div>`,
+    html: `<div class="spot-marker${experience ? " is-experience" : ""}${selected ? " is-selected" : ""}"><span class="spot-marker__label">${escapeHtml(label)}</span><span class="spot-marker__dot">${mark}</span></div>`,
     iconSize: [0, 0],
     iconAnchor: [0, 0], // 위치는 CSS 에서 점 가운데가 좌표에 오도록 맞춥니다
     popupAnchor: [0, -14],
@@ -72,7 +79,7 @@ export default function SpotMap({ spots, numbered = false, selectedId, className
         <Marker
           key={spot.id}
           position={[spot.lat, spot.lng]}
-          icon={markerIcon(numbered ? index + 1 : null, spot.label, spot.id === selectedId)}
+          icon={markerIcon(numbered ? index + 1 : null, spot.label, spot.id === selectedId, spot.experience)}
           title={spot.title}
         >
           <Popup>
