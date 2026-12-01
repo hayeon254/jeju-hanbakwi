@@ -1,4 +1,4 @@
--- seed_water_spots.sql — 제주 물놀이 명소 27곳
+-- seed_water_spots.sql — 제주 물놀이 명소 26곳
 -- 001 · 002 · 003 · 004 마이그레이션 다음에 실행합니다. 여러 번 실행해도 안전합니다(같은 곳은 덮어씀).
 --
 -- 어디서 확인했나 (2026-12-01):
@@ -6,12 +6,14 @@
 --   지정 해수욕장 여부는 제주도 지정 해수욕장 12곳 보도로 확인했고, 개장 기간은 해마다 바뀌어 "무렵"으로 적었습니다.
 --   해녀·카약 체험 5곳(종류: 물놀이 체험)은 TourAPI 관광지·레포츠 자료로 확인했습니다. 요금·운영 시간은 바뀔 수 있습니다.
 --   돈내코는 바다가 아닌 계곡이지만 물놀이 명소라 함께 넣었습니다(종류: 계곡).
---   도리빨은 공공 자료에 없어 잡지 기사를 참고했고 좌표는 비워 두었습니다(지도에 안 나옴).
+--   도리빨은 공공 자료에 없고 좌표도 없어 목록에서 뺐습니다.
 --   수심·난이도·일부 주의 사항은 안내용 예시 값입니다.
 --   search_count 는 한국관광 데이터랩 인기 관광지 Top100 의 T map 검색 건수(2025년)입니다.
 
 -- 앞서 넣은 임시 자료(2일차 관광지 sample, 스노클링 snorkel)는 내 주제가 아니라서 지웁니다.
 delete from public.spots where source in ('sample', 'snorkel');
+-- 목록에서 뺀 물놀이 명소(예: 도리빨)도 지웁니다. 아래 목록에 없는 'water' 줄만 지웁니다.
+delete from public.spots where source = 'water' and source_id not in ('panpo', 'beophwan', 'gimnyeong', 'segial', 'gwakji', 'hyeopjae', 'hamdeok', 'geumneung', 'iho', 'hwangwooji', 'nonjitmul', 'woljeong', 'sehwa', 'samyang', 'udo-seobin', 'sinyang', 'pyoseon', 'jungmun', 'hwasun', 'donnaeko', 'hado-haenyeo', 'city-haenyeo', 'handam-kayak', 'gwideok-kayak', 'soesokkak', 'gueom');
 
 insert into public.spots
   (source, source_id, title, category, area, address, lat, lng, image_url, image_credit, image_source_url,
@@ -26,10 +28,6 @@ values
    '해녀들이 물질하는 마을 포구로 ''막숙개''라고도 불립니다. 포구 옆에 잠녀광장과 용천수가 있고, 해녀 물질 체험(예약 064-739-7508)도 할 수 있습니다.',
    '해녀 마을 포구에서 맑은 바다를 들여다봐요.', array['스노쿨링','해녀 체험']::text[], false,
    '남쪽 해안', 'intermediate', '2~5m', array['스노클링','해녀 물질 체험']::text[], array['주차장','공용화장실','용천수']::text[], '7~9월', array['배가 드나드는 포구라 배 길을 피해요','바위가 미끄러우니 아쿠아슈즈를 신어요']::text[], false, '064-740-6000', 'https://www.ktriptips.com/kor/tourspot/2738728', 11545),
-  ('water', 'dorippal', '도리빨', '바위 해안', '서귀포시', '제주특별자치도 서귀포시 대포동 (중문단지 축구장 아래, 대포연대 쪽)', null, null, null, null, null,
-   '대포연대 아래 바위 해안으로, 돌이 많아 ''도리빨''이라는 별명이 붙었습니다. 지도에서 ''중문단지 축구장''을 찾은 뒤 숲길 쪽 계단으로 내려갑니다. 공공 관광 자료에는 아직 없는 곳이라 잡지 기사를 참고했고, 좌표는 비워 두었습니다.',
-   '돌이 많아 ''도리빨''이라 불리는 중문 바위 해안이에요.', array['스노쿨링']::text[], false,
-   '남쪽 해안', 'intermediate', '2~6m', array['스노클링']::text[], '{}'::text[], '7~9월', array['바위가 날카로워 두꺼운 아쿠아슈즈를 신어요','계단으로 내려가야 하고 주변에 편의점이 없어요','물때와 파도를 꼭 확인해요']::text[], false, '', 'https://www.allurekorea.com/?p=251852', null),
   ('water', 'gimnyeong', '김녕해수욕장', '해수욕장', '제주시', '제주특별자치도 제주시 구좌읍 구좌해안로 237', 33.5572081368, 126.7365512139, '/photos/gimnyeong.jpg', 'Bohyunlee · CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:김녕성세기해변.JPG',
    '공식 이름은 김녕성세기해변입니다. 흰 모래 해변과 맑은 바다가 펼쳐지고, 해수욕장 개장 기간에는 안전 요원이 있습니다.',
    '흰 모래와 맑은 물빛이 펼쳐지는 지정 해수욕장이에요.', array['해수욕','아이와','주차 편한']::text[], false,

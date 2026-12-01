@@ -1,6 +1,6 @@
 # 제주 물놀이 명소 자료 — 어디서 확인했나
 
-데이터: [`supabase/seed_water_spots.sql`](../supabase/seed_water_spots.sql) (27곳) · 칸 정의: [`003_water_spots.sql`](../supabase/migrations/003_water_spots.sql) · [`004_search_count.sql`](../supabase/migrations/004_search_count.sql)
+데이터: [`supabase/seed_water_spots.sql`](../supabase/seed_water_spots.sql) (26곳) · 칸 정의: [`003_water_spots.sql`](../supabase/migrations/003_water_spots.sql) · [`004_search_count.sql`](../supabase/migrations/004_search_count.sql)
 확인한 날: 2026-12-01
 
 ## 공공 자료
@@ -18,7 +18,7 @@
 
 ## 공공 자료에 없는 것
 
-- **도리빨**(대포연대 아래): TourAPI·공공데이터포털·비짓제주에서 찾지 못했습니다. 잡지 기사(얼루어 코리아, 2024-07-23)를 참고했고 **좌표는 비워 두었습니다**(지도에 나오지 않음).
+- **도리빨**(대포연대 아래): TourAPI·공공데이터포털·비짓제주에서 찾지 못했고 좌표도 없어 **목록에서 뺐습니다**(2026-12-01 요청).
 - **수심·난이도·일부 주의 사항**은 안내용 예시 값입니다. 화면에도 이 점을 밝힙니다.
 
 ## 꼭 알려야 할 안전 정보 (자료에 있던 것)
@@ -51,4 +51,4 @@
 | `donnaeko.jpg` | 돈내코 (원앙폭포) | SEUNGMIN WOO | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%EB%8F%88%EB%82%B4%EC%BD%94_%EC%9B%90%EC%95%99%ED%8F%AD%ED%8F%AC.jpg) |
 
 구글 이미지 검색에 나오는 사진은 대부분 저작권이 있어 쓰지 않았습니다. 자유 이용 허락(CC0 · CC BY · CC BY-SA)이 있는 사진만, 그 장소를 찍은 것이 확인될 때만 넣었습니다.
-판포포구 · 법환포구 · 도리빨 · 세기알해변 · 황우지해안 · 논짓물 · 화순금모래해수욕장은 맞는 사진을 찾지 못해 "사진 준비 중" 그림이 나옵니다. (도리빨·세기알은 근처 다른 곳 사진만 있어 헷갈리지 않게 넣지 않았습니다) `web/public/photos/` 의 다른 사진(용머리해안·송악산·수월봉)은 지금 명소 목록에 없는 곳이라 쓰지 않습니다.
+판포포구 · 법환포구 · 세기알해변 · 황우지해안 · 논짓물 · 화순금모래해수욕장은 맞는 사진을 찾지 못해 "사진 준비 중" 그림이 나옵니다. (세기알은 근처 다른 곳 사진만 있어 헷갈리지 않게 넣지 않았습니다) `web/public/photos/` 의 다른 사진(용머리해안·송악산·수월봉)은 지금 명소 목록에 없는 곳이라 쓰지 않습니다.

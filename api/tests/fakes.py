@@ -36,7 +36,7 @@ def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: li
 SPOTS = [
     make_spot(1, "판포포구", "포구", "제주시", ["스노쿨링", "주차 편한"], "beginner", False),
     make_spot(2, "법환포구", "포구", "서귀포시", ["스노쿨링"], "intermediate", False),
-    make_spot(3, "도리빨", "바위 해안", "서귀포시", ["스노쿨링"], "intermediate", False),
+    make_spot(3, "삼양해수욕장", "해수욕장", "제주시", ["해수욕", "주차 편한"], "beginner", True),
     make_spot(4, "김녕해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
     make_spot(5, "세기알해변", "해수욕장", "제주시", ["스노쿨링", "아이와"], "beginner", False),
     make_spot(6, "곽지해수욕장", "해수욕장", "제주시", ["해수욕", "주차 편한"], "beginner", True),
