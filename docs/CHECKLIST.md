@@ -16,7 +16,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 
 표의 기호: ✅ 확인함 · ⏳ 아직 못 함(이유) · — 해당 없음
 
-"로컬 DB"는 `dev/docker-compose.yml` 로 띄운 PostgreSQL 입니다. 진짜 Supabase 프로젝트로는 아직 확인하지 않았습니다.
+"로컬 DB"는 `dev/docker-compose.yml` 로 띄운 PostgreSQL 입니다. 물놀이 명소(my-jeju 브랜치)는 진짜 Supabase 와 Vercel 배포까지 확인했습니다(아래 표).
 
 ## 내 주제: 제주 물놀이 명소 (my-jeju 브랜치)
 
@@ -31,7 +31,20 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 웹 — 서버가 꺼졌을 때 오류 상자, 없는 번호, 좌표 없는 곳(도리빨) | ✅ | ✅ | ✅ 브라우저에서 서버를 끄고 확인 |
 | 이름·주소·좌표·전화를 공공 자료(TourAPI)로 확인 | — | ✅ 19곳 (세화해변은 영문 TourAPI 자료) | ⏳ 도리빨은 공공 자료에 없어 잡지 기사 참고, 좌표 없음 |
 | 개장 기간 | — | ⏳ 보도마다 날짜가 달라 "6월 말~8월 말 무렵"으로 적음 | ⏳ 제주도 공고 원문 미확인 |
-| 진짜 Supabase 에 적재 | — | ⏳ 로컬 DB 로만 확인 | ⏳ |
+| 진짜 Supabase 에 적재 (프로젝트 my-jeju, 시드니) | — | ✅ SQL Editor 에서 001~003 + seed 실행, `spots = 20` | ✅ 배포 서버 `/spots` total 20 |
+| 서버 배포 (Vercel `jeju-water-api`, 지역 `syd1`) | — | — | ✅ https://jeju-water-api.vercel.app `/health` ok, `/meta`, `/spots/19`, 웹 주소 CORS 허용 |
+| 웹 배포 (Vercel `jeju-snorkel`) | — | — | ✅ https://jeju-snorkel.vercel.app 홈·목록 20곳·서귀포시 8곳·상세(사진·지도), 콘솔 오류 없음 |
+| GitHub 저장소와 Vercel 자동 배포 연결 | — | — | ⏳ Vercel 계정에 저장소 권한이 없어 이 PC 에서 `vercel deploy --prod` 로 올림 |
+
+### 배포 주소
+
+| 무엇 | 주소 |
+|---|---|
+| 웹 | https://jeju-snorkel.vercel.app |
+| 서버 | https://jeju-water-api.vercel.app (`/docs` 에서 주소 목록) |
+| DB | Supabase 프로젝트 `my-jeju` (ap-southeast-2, 시드니) |
+
+다시 배포: `api` 폴더와 `web` 폴더에서 각각 `vercel deploy --prod`. 비밀 키는 Vercel 환경 변수에만 있습니다.
 
 ## 서버 기능
 
