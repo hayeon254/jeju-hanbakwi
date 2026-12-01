@@ -5,16 +5,18 @@
   @theme 안에 --color-이름 으로 적으면 bg-이름, text-이름, border-이름 처럼 바로 쓸 수 있습니다.
 */
 @theme {
-  --color-primary: #f26b1d; /* 감귤 오렌지: 주요 버튼, 선택된 칩 */
-  --color-primary-dark: #d4560f; /* 버튼 눌림·호버 */
-  --color-secondary: #0f766e; /* 바다 틸: 태그, 링크 */
-  --color-ink: #1f2430; /* 본문 글자 */
-  --color-muted: #6b7280; /* 보조 글자 */
-  --color-line: #e7e2da; /* 테두리 */
-  --color-sand: #faf7f2; /* 페이지 바탕 */
+  /* 주제가 "물놀이"라 바다 색으로 맞췄습니다. 흰 글자를 올려도 잘 읽히는 진한 파랑을 주색으로 씁니다. */
+  --color-primary: #0369a1; /* 깊은 바다 파랑: 주요 버튼, 선택된 칩, 머리말 */
+  --color-primary-dark: #075985; /* 버튼 눌림·호버 */
+  --color-secondary: #0e7490; /* 물빛 청록: 태그, 링크 */
+  --color-ink: #0f2a3d; /* 본문 글자 (짙은 남색) */
+  --color-muted: #5b7083; /* 보조 글자 */
+  --color-line: #d3e5ee; /* 테두리 */
+  --color-sand: #f3f9fc; /* 페이지 바탕 (옅은 물빛) */
   --color-surface: #ffffff; /* 카드 바탕 */
-  --color-sea: #38bdf8; /* 얕은 바다 하늘색: 사진 자리 그라데이션 끝 */
-  --color-sea-pale: #eef8fd; /* 지도 바다 바탕 */
+  --color-sea: #38bdf8; /* 얕은 바다 하늘색: 사진 자리·머리말 그라데이션 끝 */
+  --color-sea-pale: #e3f3fb; /* 지도 바다 바탕, 작은 꼬리표 바탕 */
+  --color-alert: #dc4c3f; /* 산호 빨강: 응급 연락처·안전 경고 (파랑과 섞이지 않게 따로 둠) */
 
   --radius-card: 16px;
   --radius-pill: 999px;
@@ -33,6 +35,45 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-secondary);
   outline-offset: 2px;
+}
+
+/* 실제 지도(SpotMap)의 표시: 위에 짧은 이름, 아래에 번호 점. 점의 가운데가 좌표에 오도록 옮깁니다. */
+.spot-marker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: translate(-50%, calc(-100% + 11px));
+  pointer-events: auto;
+}
+.spot-marker__label {
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.92);
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--color-ink);
+  box-shadow: 0 1px 2px rgb(15 42 61 / 0.25);
+}
+.spot-marker__dot {
+  display: flex;
+  height: 22px;
+  min-width: 22px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 1px 3px rgb(15 42 61 / 0.4);
+}
+.spot-marker.is-selected .spot-marker__dot {
+  background: var(--color-primary);
 }
 
 /* 칩 가로 스크롤 줄에서 스크롤바를 숨깁니다. */

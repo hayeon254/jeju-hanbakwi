@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spot } from "./types";
-import { THEMES, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
+import { THEMES, byPopularity, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
 
 // 테스트용 명소. 필요한 칸만 바꿔 만듭니다.
 function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}): Spot {
@@ -10,16 +10,16 @@ function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}
     image_url: null, image_credit: null, image_source_url: null,
     overview: "", one_liner: "", theme_tags: [], indoor: false,
     coast: "서쪽 해안", level: "beginner", depth: "1m", activities: ["해수욕"], facilities: [],
-    season: "", cautions: [], official_beach: false, phone: "", info_url: "",
+    season: "", cautions: [], official_beach: false, phone: "", info_url: "", search_count: null,
     ...extra,
   };
 }
 
 const SPOTS = [
-  spot(1, "판포포구", "제주시", { category: "포구", theme_tags: ["스노클링", "아이와"], activities: ["스노클링"] }),
+  spot(1, "판포포구", "제주시", { category: "포구", theme_tags: ["스노쿨링", "아이와"], activities: ["스노클링"] }),
   spot(2, "곽지해수욕장", "제주시", { address: "제주시 애월읍 곽지리", theme_tags: ["해수욕"] }),
   spot(3, "논짓물", "서귀포시", { theme_tags: ["아이와"], coast: "남쪽 해안" }),
-  spot(4, "도리빨", "서귀포시", { lat: null, lng: null, theme_tags: ["다이빙"] }),
+  spot(4, "도리빨", "서귀포시", { lat: null, lng: null, theme_tags: ["스노쿨링"] }),
 ];
 
 describe("filterSpots", () => {
@@ -35,6 +35,8 @@ describe("filterSpots", () => {
   it("검색어는 주소·해안·물놀이 종류에서도 찾는다", () => {
     expect(filterSpots(SPOTS, { query: " 애월 " }).map((s) => s.id)).toEqual([2]);
     expect(filterSpots(SPOTS, { query: "스노클링" }).map((s) => s.id)).toEqual([1]);
+    // 테마 이름(스노쿨링)으로 검색해도 찾는다
+    expect(filterSpots(SPOTS, { query: "스노쿨링" }).map((s) => s.id)).toEqual([1, 4]);
     expect(filterSpots(SPOTS, { query: "남쪽" }).map((s) => s.id)).toEqual([3]);
   });
 
@@ -68,6 +70,24 @@ describe("parseId · firstParam · listHref", () => {
   });
 
   it("테마 칩은 서버 선택지(GET /meta)와 같다", () => {
-    expect(THEMES).toEqual(["해수욕", "스노클링", "다이빙", "아이와", "주차 편한"]);
+    expect(THEMES).toEqual(["해수욕", "스노쿨링", "해녀 체험", "카약·배 체험", "아이와", "주차 편한"]);
+  });
+});
+
+describe("byPopularity", () => {
+  it("검색 건수가 많은 순, 건수가 없으면 뒤로(그 안에서는 id 순)", () => {
+    const spots = [
+      { id: 1, search_count: 23722 },
+      { id: 2, search_count: null },
+      { id: 3, search_count: 121832 },
+      { id: 4, search_count: null },
+    ];
+    expect(byPopularity(spots).map((s) => s.id)).toEqual([3, 1, 2, 4]);
+  });
+
+  it("원래 배열은 바꾸지 않는다", () => {
+    const spots = [{ id: 1, search_count: 1 }, { id: 2, search_count: 2 }];
+    byPopularity(spots);
+    expect(spots.map((s) => s.id)).toEqual([1, 2]);
   });
 });

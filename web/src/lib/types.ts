@@ -28,6 +28,7 @@ export type Spot = {
   official_beach: boolean; // 지정 해수욕장(개장 때 안전 요원 있음)
   phone: string;
   info_url: string; // 정보를 확인한 공공 자료 주소
+  search_count: number | null; // 2025년 T map 검색 건수(한국관광 데이터랩). 순위권 밖이면 null
 };
 
 export type SpotList = { items: Spot[]; total: number; page: number; size: number };

@@ -28,7 +28,7 @@ export function SpotVisual({ name, src, credit, className = "", sizes = "(min-wi
 
   return (
     <div
-      className={`relative flex items-end overflow-hidden bg-gradient-to-br from-secondary to-sea p-3 text-white ${className}`}
+      className={`relative flex items-end overflow-hidden bg-gradient-to-br from-primary to-sea p-3 text-white ${className}`}
       role="img"
       aria-label={`${name} (사진 준비 중)`}
     >

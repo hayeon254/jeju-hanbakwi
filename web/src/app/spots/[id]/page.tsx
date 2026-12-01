@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertTriangle, ArrowLeft, CalendarDays, Gauge, LifeBuoy, Waves } from "lucide-react";
-import { JejuMap } from "@/components/JejuMap";
+import { SpotMapView } from "@/components/SpotMapView";
 import { SpotVisual } from "@/components/SpotVisual";
 import { EmptyState, ErrorState, Notice } from "@/components/States";
 import { fetchSpot } from "@/lib/api";
@@ -112,9 +112,9 @@ export default async function SpotDetailPage({ params }: Props) {
             )}
           </section>
 
-          <section className="space-y-2 rounded-card border border-primary/40 bg-surface p-4">
+          <section className="space-y-2 rounded-card border border-alert/40 bg-surface p-4">
             <h2 className="flex items-center gap-2 text-lg font-bold">
-              <AlertTriangle size={20} className="text-primary" aria-hidden="true" /> 안전 정보
+              <AlertTriangle size={20} className="text-alert" aria-hidden="true" /> 안전 정보
             </h2>
             <ul className="list-disc space-y-1 pl-5 text-sm">
               {spot.cautions.map((caution) => (
@@ -130,7 +130,7 @@ export default async function SpotDetailPage({ params }: Props) {
         <aside aria-label="위치" className="space-y-2">
           <h2 className="text-lg font-bold">위치</h2>
           {spot.lat != null && spot.lng != null ? (
-            <JejuMap spots={[spot]} selectedId={spot.id} />
+            <SpotMapView spots={[spot]} selectedId={spot.id} className="h-72" />
           ) : (
             <p className="rounded-card border border-dashed border-line bg-surface p-4 text-sm text-muted">
               공공 자료에 좌표가 없어 지도에 표시하지 않았어요. 주소 안내를 참고해 주세요.

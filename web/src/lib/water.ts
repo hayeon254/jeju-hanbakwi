@@ -10,7 +10,7 @@ export const LEVEL_LABEL: Record<Level, string> = {
 
 export const CITIES = ["제주시", "서귀포시"] as const;
 
-export const THEMES = ["해수욕", "스노클링", "다이빙", "아이와", "주차 편한"];
+export const THEMES = ["해수욕", "스노쿨링", "해녀 체험", "카약·배 체험", "아이와", "주차 편한"];
 
 export type SpotFilter = { city?: string; theme?: string; query?: string };
 
@@ -21,8 +21,10 @@ export function filterSpots(spots: Spot[], filter: SpotFilter): Spot[] {
     if (filter.city && spot.area !== filter.city) return false;
     if (filter.theme && !spot.theme_tags.includes(filter.theme)) return false;
     if (query) {
-      // 이름뿐 아니라 주소·해안·할 수 있는 물놀이로도 찾을 수 있게 합니다. ("애월", "스노클링" 등)
-      const text = [spot.title, spot.address, spot.coast, spot.category, ...spot.activities].join(" ").toLowerCase();
+      // 이름뿐 아니라 주소·해안·할 수 있는 물놀이·테마로도 찾을 수 있게 합니다. ("애월", "스노클링", "스노쿨링" 등)
+      const text = [spot.title, spot.address, spot.coast, spot.category, ...spot.activities, ...spot.theme_tags]
+        .join(" ")
+        .toLowerCase();
       if (!text.includes(query)) return false;
     }
     return true;
@@ -52,4 +54,13 @@ export function listHref(filter: SpotFilter): string {
 /** 지도에 찍을 수 있는(좌표가 있는) 명소만. */
 export function withCoords(spots: Spot[]): (Spot & { lat: number; lng: number })[] {
   return spots.filter((spot): spot is Spot & { lat: number; lng: number } => spot.lat != null && spot.lng != null);
+}
+
+/** 홈 "많이 찾는 곳" 아래에 쓰는 출처 안내. */
+export const POPULARITY_NOTE =
+  "한국관광 데이터랩 인기 관광지 Top100 의 T map 내비게이션 검색 건수(2025년 1~12월) 순서예요. 순위권 밖인 곳은 뒤에 와요.";
+
+/** 검색 건수가 많은 순서. 건수가 없는(순위권 밖) 곳은 뒤로, 그 안에서는 원래 순서(id)대로 둡니다. */
+export function byPopularity<T extends Pick<Spot, "id" | "search_count">>(spots: T[]): T[] {
+  return [...spots].sort((a, b) => (b.search_count ?? -1) - (a.search_count ?? -1) || a.id - b.id);
 }

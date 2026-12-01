@@ -14,7 +14,7 @@ export function SpotCard({ spot }: { spot: Spot }) {
       <div className="space-y-1 p-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="font-bold group-hover:text-primary">{spot.title}</h3>
-          <span className="shrink-0 rounded-pill bg-sand px-2 py-0.5 text-xs font-semibold text-secondary">
+          <span className="shrink-0 rounded-pill bg-sea-pale px-2 py-0.5 text-xs font-semibold text-secondary">
             {LEVEL_LABEL[spot.level]}
           </span>
         </div>

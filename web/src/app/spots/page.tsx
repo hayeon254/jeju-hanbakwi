@@ -3,7 +3,7 @@
 // 새로고침하거나 주소를 공유해도 같은 결과가 나오게 합니다.
 import type { Metadata } from "next";
 import { SearchBar } from "@/components/SearchBar";
-import { JejuMap } from "@/components/JejuMap";
+import { SpotMapView } from "@/components/SpotMapView";
 import { SpotCard } from "@/components/SpotCard";
 import { EmptyState, ErrorState, Notice } from "@/components/States";
 import { ThemeChips } from "@/components/ThemeChips";
@@ -65,8 +65,8 @@ export default async function SpotListPage({ searchParams }: { searchParams: Pro
 
           {/* 넓은 화면에서는 지도가 오른쪽에 붙어 따라오고, 좁은 화면에서는 목록 아래로 내려갑니다. */}
           <aside aria-label="지도" className="lg:sticky lg:top-4 lg:self-start">
-            <JejuMap spots={spots} />
-            <p className="mt-2 text-xs text-muted">점을 누르면 자세한 정보로 이동해요. 위치는 대략적인 표시예요.</p>
+            <SpotMapView spots={spots} className="h-96 lg:h-[520px]" />
+            <p className="mt-2 text-xs text-muted">점을 누르면 이름과 ‘자세히 보기’가 나와요. 지도: OpenStreetMap</p>
           </aside>
         </div>
       )}
