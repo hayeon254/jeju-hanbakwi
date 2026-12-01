@@ -47,7 +47,7 @@
 | `geumneung.jpg` | 금능해수욕장 | Jeju Olle Foundation | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Olle_Route_14_(2).jpg) |
 | `samyang.jpg` | 삼양해수욕장 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Samyang_Beach_01.jpg) |
 | `sinyang.jpg` | 신양섭지해수욕장 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sinyang_Seopji_Beach_01.jpg) |
-| `hero-yunseul.jpg` | 홈 첫 인사 배경(윤슬) | Dmddo | CC0 | [보기](https://commons.wikimedia.org/wiki/File:%EB%B0%94%EB%8B%A4%EC%99%80_%EB%93%B1%EB%8C%80%EC%99%80_%EC%9C%A4%EC%8A%AC.jpg) — 제주가 아닌 바다(부산 추정). 등대가 나오지 않게 오른쪽 윤슬 부분만 잘라 씀 |
+| `hero-seongsan-dawn.jpg` | 홈 첫 인사 배경 (성산일출봉의 새벽 바다) | Sukkim1996 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg) |
 | `donnaeko.jpg` | 돈내코 (원앙폭포) | SEUNGMIN WOO | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%EB%8F%88%EB%82%B4%EC%BD%94_%EC%9B%90%EC%95%99%ED%8F%AD%ED%8F%AC.jpg) |
 
 구글 이미지 검색에 나오는 사진은 대부분 저작권이 있어 쓰지 않았습니다. 자유 이용 허락(CC0 · CC BY · CC BY-SA)이 있는 사진만, 그 장소를 찍은 것이 확인될 때만 넣었습니다.

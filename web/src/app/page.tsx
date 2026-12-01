@@ -1,4 +1,4 @@
-// 첫 화면: 인사(윤슬 사진) + 검색바 → 테마 아이콘 줄 → 오늘의 제주 바다 → 실제 지도 → 많이 찾는 곳(가로로 넘기기) → 안전 안내 → 체험(맨 아래)
+// 첫 화면: 인사(성산일출봉 새벽 사진) + 검색바 → 테마 아이콘 줄 → 오늘의 제주 바다 → 실제 지도 → 많이 찾는 곳(가로로 넘기기) → 안전 안내 → 체험(맨 아래)
 // 배치는 숙소 예약 사이트처럼: 흰 바탕, 큰 사진 카드, 제목 옆 "›" 로 더 보기.
 import Image from "next/image";
 import Link from "next/link";
@@ -55,17 +55,17 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-10">
-      {/* 첫 인사는 윤슬(햇빛에 반짝이는 물결) 사진 위에. 글자가 잘 읽히게 아래쪽을 어둡게 덮습니다. */}
+      {/* 첫 인사는 성산일출봉 새벽 바다 사진 위에. 분홍빛 물빛이 살도록 위쪽만 살짝 어둡게 덮어 글자를 읽기 쉽게 합니다. */}
       <section className="relative overflow-hidden rounded-[28px] bg-primary">
         <Image
-          src="/photos/hero-yunseul.jpg"
+          src="/photos/hero-seongsan-dawn.jpg"
           alt=""
           fill
           priority
           sizes="(min-width: 1280px) 1280px, 100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-primary/45 to-primary/85" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/45" aria-hidden="true" />
         <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-5 pb-12 pt-16 text-center text-white md:pb-16 md:pt-24">
           <p className="rounded-pill bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">{BRAND.tagline}</p>
           <h1 className="text-3xl font-extrabold tracking-tight drop-shadow md:text-5xl">{BRAND.greeting}</h1>

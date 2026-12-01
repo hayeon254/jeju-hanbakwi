@@ -19,6 +19,6 @@ export const BRAND = {
     "해녀 작업장·마을 어장·보호구역은 눈으로만 봐 주세요. 들어가거나 해산물을 잡아 가져가면 안 돼요.",
   // 모든 화면 맨 아래에 작게 씁니다.
   learningNotice: "학습용 결과물(공식 안내 아님)",
-  heroPhotoCredit: "배경 사진: Dmddo · CC0 (제주가 아닌 바다의 윤슬, 일부 잘라 씀)",
-  heroPhotoSource: "https://commons.wikimedia.org/wiki/File:%EB%B0%94%EB%8B%A4%EC%99%80_%EB%93%B1%EB%8C%80%EC%99%80_%EC%9C%A4%EC%8A%AC.jpg",
+  heroPhotoCredit: "배경 사진: 성산일출봉의 새벽 · Sukkim1996 · CC BY-SA 4.0",
+  heroPhotoSource: "https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg",
 };
