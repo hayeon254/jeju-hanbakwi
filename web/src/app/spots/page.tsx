@@ -2,6 +2,7 @@
 // 지역 칩은 Visit Jeju 처럼 제주시·서귀포시로 나눕니다. 조건은 주소(?city=&theme=&q=)에 담아
 // 새로고침하거나 주소를 공유해도 같은 결과가 나오게 합니다.
 import type { Metadata } from "next";
+import { CategoryBar } from "@/components/CategoryBar";
 import { SearchBar } from "@/components/SearchBar";
 import { SpotMapView } from "@/components/SpotMapView";
 import { SpotCard } from "@/components/SpotCard";
@@ -38,24 +39,29 @@ export default async function SpotListPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-extrabold">물놀이 명소</h1>
       {/* key: 주소의 검색어가 바뀌면 검색창도 새 값으로 다시 그립니다. */}
-      <SearchBar key={filter.query ?? ""} defaultValue={filter.query ?? ""} />
-      <div className="space-y-2">
+      <div className="mx-auto max-w-2xl">
+        <SearchBar key={filter.query ?? ""} defaultValue={filter.query ?? ""} />
+      </div>
+      <div className="border-b border-line">
+        <CategoryBar items={themeChips} />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl font-bold tracking-tight">
+          {filter.theme ?? "물놀이 명소"} <span className="text-base font-normal text-muted">{spots.length}곳</span>
+        </h1>
         <ThemeChips label="지역" items={cityChips} />
-        <ThemeChips label="테마" items={themeChips} />
       </div>
 
       {!result.ok ? (
         <ErrorState title={BRAND.errorTitle} hint={BRAND.errorHint} detail={result.message} />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1fr_420px]">
+        <div className="grid gap-8 lg:grid-cols-[1fr_440px]">
           <section aria-label="명소 목록" className="space-y-3">
-            <p className="text-sm text-muted">{spots.length}곳</p>
             {spots.length === 0 ? (
               <EmptyState title={BRAND.emptyTitle} hint={BRAND.emptyHint} resetHref="/spots" />
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
                 {spots.map((spot) => (
                   <SpotCard key={spot.id} spot={spot} />
                 ))}
@@ -64,7 +70,7 @@ export default async function SpotListPage({ searchParams }: { searchParams: Pro
           </section>
 
           {/* 넓은 화면에서는 지도가 오른쪽에 붙어 따라오고, 좁은 화면에서는 목록 아래로 내려갑니다. */}
-          <aside aria-label="지도" className="lg:sticky lg:top-4 lg:self-start">
+          <aside aria-label="지도" className="lg:sticky lg:top-24 lg:self-start">
             <SpotMapView spots={spots} className="h-96 lg:h-[520px]" />
             <p className="mt-2 text-xs text-muted">점을 누르면 이름과 ‘자세히 보기’가 나와요. 지도: OpenStreetMap</p>
           </aside>

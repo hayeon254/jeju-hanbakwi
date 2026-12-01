@@ -5,21 +5,21 @@
   @theme 안에 --color-이름 으로 적으면 bg-이름, text-이름, border-이름 처럼 바로 쓸 수 있습니다.
 */
 @theme {
-  /* 주제가 "물놀이"라 바다 색으로 맞췄습니다. 흰 글자를 올려도 잘 읽히는 진한 파랑을 주색으로 씁니다. */
+  /* 바탕은 하얗고 글자는 짙은 회색으로 깔끔하게(숙소 예약 사이트 느낌), 강조색만 바다 파랑을 씁니다. */
   --color-primary: #0369a1; /* 깊은 바다 파랑: 주요 버튼, 선택된 칩, 머리말 */
   --color-primary-dark: #075985; /* 버튼 눌림·호버 */
   --color-secondary: #0e7490; /* 물빛 청록: 태그, 링크 */
-  --color-ink: #0f2a3d; /* 본문 글자 (짙은 남색) */
-  --color-muted: #5b7083; /* 보조 글자 */
-  --color-line: #d3e5ee; /* 테두리 */
-  --color-sand: #f3f9fc; /* 페이지 바탕 (옅은 물빛) */
+  --color-ink: #222222; /* 본문 글자 (거의 검정) */
+  --color-muted: #6a6a6a; /* 보조 글자 */
+  --color-line: #ebebeb; /* 테두리 */
+  --color-sand: #f7f7f7; /* 옅은 회색: 바닥글·건너뛴 칸 바탕 */
   --color-surface: #ffffff; /* 카드 바탕 */
   --color-sea: #38bdf8; /* 얕은 바다 하늘색: 사진 자리·머리말 그라데이션 끝 */
-  --color-sea-pale: #e3f3fb; /* 지도 바다 바탕, 작은 꼬리표 바탕 */
+  --color-sea-pale: #eaf5fb; /* 옅은 물빛: 작은 꼬리표, 지도 불러오는 칸 */
   --color-alert: #dc4c3f; /* 산호 빨강: 응급 연락처·안전 경고 (파랑과 섞이지 않게 따로 둠) */
   --color-experience: #c2410c; /* 노을 주황: 해녀·카약·배·낚시 체험 표시 (지도 점·체험 칸) */
 
-  --radius-card: 16px;
+  --radius-card: 14px;
   --radius-pill: 999px;
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
@@ -27,7 +27,7 @@
 }
 
 body {
-  background: var(--color-sand);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }

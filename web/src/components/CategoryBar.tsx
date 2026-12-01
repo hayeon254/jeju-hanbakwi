@@ -1,0 +1,39 @@
+// 아이콘 + 이름으로 된 테마 줄. 고른 테마는 아래에 검은 밑줄이 생깁니다. (숙소 예약 사이트의 카테고리 줄 느낌)
+// 테마 이름은 lib/water.ts 의 THEMES 와 같아야 하고, 아이콘이 없는 테마는 물결 아이콘을 씁니다.
+import Link from "next/link";
+import { Anchor, Baby, Fish, Sailboat, Shell, SquareParking, Waves, type LucideIcon } from "lucide-react";
+
+const THEME_ICON: Record<string, LucideIcon> = {
+  해수욕: Waves,
+  스노쿨링: Shell,
+  아이와: Baby,
+  "주차 편한": SquareParking,
+  "해녀 체험": Anchor,
+  "카약·배 체험": Sailboat,
+  "낚시 체험": Fish,
+};
+
+export type CategoryItem = { label: string; href: string; selected?: boolean };
+
+export function CategoryBar({ items }: { items: CategoryItem[] }) {
+  return (
+    <nav aria-label="테마로 찾기" className="no-scrollbar -mx-4 flex gap-7 overflow-x-auto px-4 sm:gap-9">
+      {items.map((item) => {
+        const Icon = THEME_ICON[item.label] ?? Waves;
+        return (
+          <Link
+            key={item.label}
+            href={item.href}
+            aria-current={item.selected ? "true" : undefined}
+            className={`flex shrink-0 flex-col items-center gap-1.5 border-b-2 pb-2.5 pt-1 text-xs font-semibold transition-colors ${
+              item.selected ? "border-ink text-ink" : "border-transparent text-muted hover:border-line hover:text-ink"
+            }`}
+          >
+            <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+            {item.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

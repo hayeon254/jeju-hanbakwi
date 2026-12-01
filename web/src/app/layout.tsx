@@ -22,28 +22,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen antialiased">
-        {/* 머리말은 깊은 바다 → 얕은 바다 그라데이션, 아래에 물결 한 줄 */}
-        <header className="bg-gradient-to-r from-primary via-secondary to-sea text-white">
-          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
-            <Link href="/" className="flex items-center gap-2 text-lg font-extrabold">
-              <Waves size={22} aria-hidden="true" />
-              {BRAND.name}
+        {/* 머리말: 흰 바탕에 왼쪽 로고, 오른쪽 메뉴. 스크롤해도 위에 붙어 있습니다. (지도보다 위에 오도록 z-index 를 크게) */}
+        <header className="sticky top-0 z-[1100] border-b border-line bg-surface/95 backdrop-blur">
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:px-8">
+            <Link href="/" className="flex items-center gap-2 text-primary">
+              <span className="flex h-9 w-9 items-center justify-center rounded-pill bg-gradient-to-br from-primary to-sea text-white">
+                <Waves size={20} strokeWidth={2.4} aria-hidden="true" />
+              </span>
+              <span className="text-xl font-extrabold tracking-tight">{BRAND.name}</span>
             </Link>
-            <nav aria-label="주요 메뉴" className="flex gap-4 text-sm font-semibold">
-              <Link href="/spots" className="opacity-90 hover:opacity-100 hover:underline">
-                명소
+            <nav aria-label="주요 메뉴" className="flex gap-1 text-sm font-semibold">
+              <Link href="/spots" className="rounded-pill px-3 py-2 hover:bg-sand">
+                명소 둘러보기
               </Link>
-              <Link href="/safety" className="opacity-90 hover:opacity-100 hover:underline">
+              <Link href="/safety" className="rounded-pill px-3 py-2 hover:bg-sand">
                 안전·준비물
               </Link>
             </nav>
           </div>
-          <svg viewBox="0 0 1200 24" preserveAspectRatio="none" className="block h-3 w-full text-sand" aria-hidden="true">
-            <path d="M0 12 Q 75 0 150 12 T 300 12 T 450 12 T 600 12 T 750 12 T 900 12 T 1050 12 T 1200 12 V24 H0 Z" fill="currentColor" />
-          </svg>
         </header>
-        <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-6">{children}</main>
-        <footer className="border-t border-line py-4 text-center text-xs text-muted">{BRAND.learningNotice}</footer>
+        <main className="mx-auto w-full max-w-7xl px-4 pb-16 pt-6 md:px-8">{children}</main>
+        <footer className="border-t border-line bg-sand">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-6 text-xs text-muted md:flex-row md:justify-between md:px-8">
+            <span>
+              {BRAND.name} · {BRAND.tagline}
+            </span>
+            <span>{BRAND.learningNotice}</span>
+          </div>
+        </footer>
       </body>
     </html>
   );

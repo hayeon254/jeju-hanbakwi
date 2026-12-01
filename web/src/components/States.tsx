@@ -51,7 +51,7 @@ export function CardSkeletons({ count = 3 }: { count?: number }) {
 
 export function Notice({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-start gap-2 rounded-card bg-surface px-4 py-3 text-sm text-muted">
+    <p className="flex items-start gap-2 rounded-card bg-sand px-4 py-3 text-sm text-muted">
       <Info size={16} className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
       <span>{children}</span>
     </p>

@@ -70,3 +70,16 @@ export function shortName(title: string): string {
   const name = title.replace(/\s*\(.*?\)\s*/g, "").replace(/해수욕장$/, "").trim();
   return name || title;
 }
+
+/** 검색 건수를 짧게: 121832 → "12.2만", 8091 → "8,091". 카드에 "내비 검색 12.2만 건"처럼 씁니다. */
+export function formatCount(count: number): string {
+  if (count >= 10000) return `${(Math.round(count / 1000) / 10).toLocaleString("ko-KR")}만`;
+  return count.toLocaleString("ko-KR");
+}
+
+/** 카드 사진 위 작은 꼬리표. 체험이면 "체험", 지정 해수욕장이면 "지정 해수욕장", 둘 다 아니면 없음. */
+export function cardBadge(spot: Pick<Spot, "category" | "official_beach">): string | null {
+  if (spot.category === "물놀이 체험") return "체험";
+  if (spot.official_beach) return "지정 해수욕장";
+  return null;
+}

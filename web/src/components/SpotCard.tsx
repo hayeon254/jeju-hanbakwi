@@ -1,27 +1,42 @@
-// 명소 카드: 큰 사진 자리 + 이름 + 종류·지역·난이도 + 한 줄 소개 (Airbnb 의 숙소 카드 모양)
+// 명소 카드: 큰 정사각 사진 + 아래에 이름·난이도, 지역·해안, 한 줄 소개 (숙소 예약 사이트의 카드 느낌)
+// 테두리 없이 사진 모서리만 둥글게 하고, 사진 위 왼쪽에 "지정 해수욕장"·"체험" 꼬리표를 붙입니다.
 import Link from "next/link";
-import { LEVEL_LABEL } from "@/lib/water";
 import type { Spot } from "@/lib/types";
+import { LEVEL_LABEL, cardBadge, formatCount } from "@/lib/water";
 import { SpotVisual } from "./SpotVisual";
 
 export function SpotCard({ spot }: { spot: Spot }) {
+  const badge = cardBadge(spot);
   return (
-    <Link
-      href={`/spots/${spot.id}`}
-      className="group block overflow-hidden rounded-card border border-line bg-surface transition-shadow hover:shadow-md"
-    >
-      <SpotVisual name={spot.title} src={spot.image_url} credit={spot.image_credit} className="aspect-[4/3]" />
-      <div className="space-y-1 p-4">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-bold group-hover:text-primary">{spot.title}</h3>
-          <span className="shrink-0 rounded-pill bg-sea-pale px-2 py-0.5 text-xs font-semibold text-secondary">
-            {LEVEL_LABEL[spot.level]}
+    <Link href={`/spots/${spot.id}`} className="group block">
+      <div className="relative">
+        <SpotVisual
+          name={spot.title}
+          src={spot.image_url}
+          credit={spot.image_credit}
+          className="aspect-square rounded-card transition-opacity group-hover:opacity-90"
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+        />
+        {badge && (
+          <span className="absolute left-3 top-3 rounded-pill bg-surface/95 px-2.5 py-1 text-xs font-bold text-ink shadow-sm">
+            {badge}
           </span>
+        )}
+      </div>
+      <div className="mt-2.5 space-y-0.5 text-sm">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-semibold">{spot.title}</h3>
+          <span className="shrink-0 text-xs font-semibold text-secondary">{LEVEL_LABEL[spot.level]}</span>
         </div>
-        <p className="text-sm text-muted">
-          {spot.category} · {spot.area} · {spot.coast}
+        <p className="text-muted">
+          {spot.area} · {spot.coast}
         </p>
-        <p className="line-clamp-2 text-sm">{spot.one_liner}</p>
+        <p className="line-clamp-1 text-muted">{spot.one_liner}</p>
+        {spot.search_count != null && (
+          <p className="pt-0.5 text-xs text-ink">
+            내비 검색 <span className="font-semibold">{formatCount(spot.search_count)}</span>건 (2025)
+          </p>
+        )}
       </div>
     </Link>
   );

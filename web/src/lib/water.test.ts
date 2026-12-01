@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spot } from "./types";
-import { THEMES, byPopularity, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
+import { THEMES, byPopularity, cardBadge, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
 
 // 테스트용 명소. 필요한 칸만 바꿔 만듭니다.
 function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}): Spot {
@@ -98,5 +98,21 @@ describe("shortName", () => {
     expect(shortName("우도 산호해변(서빈백사)")).toBe("우도 산호해변");
     expect(shortName("한담해변 투명카약 (청아투명카약)")).toBe("한담해변 투명카약");
     expect(shortName("판포포구")).toBe("판포포구");
+  });
+});
+
+describe("formatCount", () => {
+  it("만 단위는 소수 한 자리, 그 아래는 쉼표", () => {
+    expect(formatCount(121832)).toBe("12.2만");
+    expect(formatCount(10247)).toBe("1만");
+    expect(formatCount(8091)).toBe("8,091");
+  });
+});
+
+describe("cardBadge", () => {
+  it("체험 > 지정 해수욕장 > 없음 순서", () => {
+    expect(cardBadge({ category: "물놀이 체험", official_beach: false })).toBe("체험");
+    expect(cardBadge({ category: "해수욕장", official_beach: true })).toBe("지정 해수욕장");
+    expect(cardBadge({ category: "포구", official_beach: false })).toBeNull();
   });
 });
