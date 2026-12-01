@@ -36,6 +36,8 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 이름·주소·좌표·전화를 공공 자료(TourAPI)로 확인 | — | ✅ 19곳 (세화해변은 영문 TourAPI 자료) | ⏳ 도리빨은 공공 자료에 없어 잡지 기사 참고, 좌표 없음 |
 | 개장 기간 | — | ⏳ 보도마다 날짜가 달라 "6월 말~8월 말 무렵"으로 적음 | ⏳ 제주도 공고 원문 미확인 |
 | 진짜 Supabase 에 적재 (프로젝트 my-jeju, 시드니) | — | ✅ SQL Editor 에서 001~003 + seed 실행, `spots = 20` | ✅ 배포 서버 `/spots` total 20 |
+| 2차 수정 Supabase 반영 (004 + 26곳) | — | ✅ SQL Editor 에서 004 + seed 실행 → spots 26 · 검색 건수 16 · 사진 14 | ✅ 배포 서버 `/meta` 새 테마, `/spots` total 26 |
+| 2차 수정 배포 (my-jeju 푸시 → 자동 배포) | — | — | ✅ 웹: 바다 색·실제 지도 점 25개·지역 6곳·많이 찾는 곳·안전 링크 5개·응급 버튼 산호색·해녀 체험 칩 3곳·돈내코 상세(사진·지도) |
 | 서버 배포 (Vercel `jeju-water-api`, 지역 `syd1`) | — | — | ✅ https://jeju-water-api-sand.vercel.app `/health` ok, `/spots` total 20, `/spots/19`, 웹 주소 CORS 허용 |
 | 웹 배포 (Vercel `jeju-water`) | — | — | ✅ https://jeju-water-flax.vercel.app 홈·목록 20곳·서귀포시 8곳·상세(사진·지도), 콘솔 오류 없음 |
 | GitHub 저장소와 Vercel 자동 배포 연결 | — | — | ✅ 두 프로젝트 모두 Production Branch `my-jeju`, Root Directory `api`·`web`. 이 커밋 푸시로 자동 배포 확인 |
@@ -47,6 +49,10 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 웹 | https://jeju-water-flax.vercel.app |
 | 서버 | https://jeju-water-api-sand.vercel.app (`/docs` 에서 주소 목록) |
 | DB | Supabase 프로젝트 `my-jeju` (ap-southeast-2, 시드니) |
+
+주의
+- Supabase 의 새 명소 id 는 21~26 이 아니라 41~46 입니다(같은 SQL 을 다시 실행하면 겹친 줄도 번호를 하나씩 써 버리기 때문). 화면은 서버가 준 id 로 링크를 만들어 문제없고, 로컬 DB 는 처음부터 넣어 21~26 입니다.
+- 웹 첫 자동 배포에서 Vercel 빌드 캐시 때문에 예전 CSS(주황색)가 나와, 웹 프로젝트에 `VERCEL_FORCE_NO_BUILD_CACHE=1` 을 넣고 다시 배포했습니다.
 
 다시 배포: `my-jeju` 브랜치에 푸시하면 서버·웹이 자동으로 다시 배포됩니다. 환경 변수만 바꿨다면 Vercel 의 Deployments 에서 **Redeploy**. 비밀 키는 Vercel 환경 변수에만 있습니다.
 
