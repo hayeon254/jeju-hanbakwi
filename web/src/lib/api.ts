@@ -1,7 +1,7 @@
 // 서버(api)를 부르는 곳은 이 파일 하나뿐입니다. 화면 파일에서는 fetch 를 직접 쓰지 않습니다.
 // 서버 주소는 web/.env.local 의 NEXT_PUBLIC_API_URL 로 바꿉니다. (비밀 값이 아니라서 괜찮습니다)
 import { connection } from "next/server";
-import type { Spot, SpotList } from "./types";
+import type { SeaToday, Spot, SpotList } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
@@ -30,4 +30,9 @@ export async function fetchSpots(): Promise<Result<Spot[]>> {
 
 export function fetchSpot(id: number): Promise<Result<Spot>> {
   return getJson<Spot>(`/spots/${id}`);
+}
+
+/** 오늘의 제주 바다(날씨·바람·파도·물때). 예보 서비스가 멈추면 서버가 503 을 주고, 화면은 안내 상자를 보여 줍니다. */
+export function fetchSeaToday(): Promise<Result<SeaToday>> {
+  return getJson<SeaToday>("/sea/today");
 }

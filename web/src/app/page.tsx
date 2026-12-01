@@ -1,14 +1,15 @@
-// 첫 화면: 인사(윤슬 사진) + 검색바 → 테마 아이콘 줄 → 실제 지도 → 많이 찾는 곳(가로로 넘기기) → 안전 안내 → 체험(맨 아래)
+// 첫 화면: 인사(윤슬 사진) + 검색바 → 테마 아이콘 줄 → 오늘의 제주 바다 → 실제 지도 → 많이 찾는 곳(가로로 넘기기) → 안전 안내 → 체험(맨 아래)
 // 배치는 숙소 예약 사이트처럼: 흰 바탕, 큰 사진 카드, 제목 옆 "›" 로 더 보기.
 import Image from "next/image";
 import Link from "next/link";
 import { Anchor, ChevronRight, Fish, LifeBuoy, Sailboat, type LucideIcon } from "lucide-react";
 import { CategoryBar } from "@/components/CategoryBar";
+import { SeaTodayCard } from "@/components/SeaTodayCard";
 import { SearchBar } from "@/components/SearchBar";
 import { SpotCard } from "@/components/SpotCard";
 import { SpotMapView } from "@/components/SpotMapView";
 import { ErrorState, Notice } from "@/components/States";
-import { fetchSpots } from "@/lib/api";
+import { fetchSeaToday, fetchSpots } from "@/lib/api";
 import { BRAND } from "@/lib/brand";
 import { groupByExperience } from "@/lib/experiences";
 import { POPULARITY_NOTE, THEMES, byPopularity, listHref, withCoords } from "@/lib/water";
@@ -44,7 +45,8 @@ function SectionTitle({ title, href, more }: { title: string; href?: string; mor
 }
 
 export default async function HomePage() {
-  const result = await fetchSpots();
+  // 명소와 바다 예보를 동시에 받습니다. 하나가 실패해도 다른 하나는 보여 줍니다.
+  const [result, sea] = await Promise.all([fetchSpots(), fetchSeaToday()]);
   const spots = result.ok ? result.data : [];
   // 많이 찾는 순서로 10곳. 순서를 정하는 기준은 lib/water.ts 의 byPopularity 에 있습니다.
   const popular = byPopularity(spots).slice(0, 10);
@@ -83,6 +85,8 @@ export default async function HomePage() {
       </section>
 
       <CategoryBar items={THEMES.map((theme) => ({ label: theme, href: listHref({ theme }) }))} />
+
+      <SeaTodayCard result={sea} />
 
       {result.ok ? (
         <>

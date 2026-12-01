@@ -11,6 +11,7 @@ function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}
     overview: "", one_liner: "", theme_tags: [], indoor: false,
     coast: "서쪽 해안", level: "beginner", depth: "1m", activities: ["해수욕"], facilities: [],
     season: "", cautions: [], official_beach: false, phone: "", info_url: "", search_count: null,
+    has_parking: null, has_toilet: null, has_shower: null, has_store: null, amenity_note: "",
     ...extra,
   };
 }

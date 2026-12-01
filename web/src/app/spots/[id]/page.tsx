@@ -1,16 +1,32 @@
 // 상세 화면. 위쪽(사진 + 핵심 아이콘 요약)은 Airbnb, 아래 기본 정보 칸은 Visit Jeju 를 참고했습니다.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, ArrowLeft, CalendarDays, Gauge, LifeBuoy, Waves } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CalendarDays,
+  Car,
+  Check,
+  Gauge,
+  LifeBuoy,
+  ShowerHead,
+  Store,
+  Toilet,
+  Waves,
+  type LucideIcon,
+} from "lucide-react";
 import { SpotMapView } from "@/components/SpotMapView";
 import { SpotVisual } from "@/components/SpotVisual";
 import { EmptyState, ErrorState, Notice } from "@/components/States";
 import { fetchSpot } from "@/lib/api";
+import { amenityRows, recommendFor } from "@/lib/amenities";
 import { BRAND } from "@/lib/brand";
 import { needsLookOnlyNotice } from "@/lib/experiences";
 import { LEVEL_LABEL, parseId } from "@/lib/water";
 
 type Props = { params: Promise<{ id: string }> };
+
+const AMENITY_ICON: Record<string, LucideIcon> = { parking: Car, toilet: Toilet, shower: ShowerHead, store: Store };
 
 async function load(params: Props["params"]) {
   const id = parseId((await params).id);
@@ -98,6 +114,45 @@ export default async function SpotDetailPage({ params }: Props) {
               </li>
             ))}
           </ul>
+
+          {/* 편의시설: 공공 관광 정보에 있다고 적힌 것만 "있음". 없다고 단정하지 않고 "확인 필요"로 둡니다. */}
+          <section className="space-y-3 py-6">
+            <h2 className="text-xl font-semibold">편의시설</h2>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {amenityRows(spot).map(({ key, label, status }) => {
+                const Icon = AMENITY_ICON[key];
+                const ok = status === "있음";
+                return (
+                  <li
+                    key={key}
+                    className={`flex flex-col items-center gap-1.5 rounded-card border p-4 text-center ${
+                      ok ? "border-line" : "border-dashed border-line text-muted"
+                    }`}
+                  >
+                    <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+                    <span className="text-sm font-semibold">{label}</span>
+                    <span className={`text-xs ${ok ? "font-semibold text-secondary" : ""}`}>{status}</span>
+                  </li>
+                );
+              })}
+            </ul>
+            {spot.amenity_note && <p className="text-sm text-muted">※ {spot.amenity_note}</p>}
+            <p className="text-xs text-muted">공공 관광 정보(TourAPI)에 적힌 것만 ‘있음’으로 표시했어요. ‘확인 필요’는 없다는 뜻이 아니에요.</p>
+          </section>
+
+          {recommendFor(spot).length > 0 && (
+            <section className="space-y-3 py-6">
+              <h2 className="text-xl font-semibold">이런 분께 추천해요</h2>
+              <ul className="flex flex-wrap gap-2">
+                {recommendFor(spot).map((who) => (
+                  <li key={who} className="inline-flex items-center gap-1.5 rounded-pill bg-sea-pale px-3.5 py-2 text-sm font-medium">
+                    <Check size={16} className="text-secondary" aria-hidden="true" />
+                    {who}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="space-y-2 py-6">
             <h2 className="text-xl font-semibold">소개</h2>

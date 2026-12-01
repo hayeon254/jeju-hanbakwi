@@ -22,14 +22,23 @@
   --radius-card: 14px;
   --radius-pill: 999px;
 
-  --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
-    "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* 본문 = 고운돋움, 제목 = 고운바탕 (app/layout.tsx 의 next/font 가 --font-gowun-dodum·--font-gowun-batang 을 채웁니다) */
+  --font-sans: var(--font-gowun-dodum), system-ui, -apple-system, "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-title: var(--font-gowun-batang), "Noto Serif KR", "Batang", serif;
 }
 
 body {
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+/* 제목과 로고는 감성 있는 명조(고운바탕)로. 본문보다 살짝 촘촘하게. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  letter-spacing: -0.01em;
 }
 
 /* 키보드로 이동할 때 포커스가 항상 보이게 합니다(접근성). */

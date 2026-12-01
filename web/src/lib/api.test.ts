@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 // 테스트에서는 Next.js 요청 처리가 없으니 connection() 을 아무 일도 안 하게 바꿉니다.
 vi.mock("next/server", () => ({ connection: async () => {} }));
 
-const { fetchSpot, fetchSpots } = await import("./api");
+const { fetchSeaToday, fetchSpot, fetchSpots } = await import("./api");
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -33,5 +33,14 @@ describe("fetchSpot", () => {
     const result = await fetchSpot(9999);
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.status).toBe(404);
+  });
+});
+
+describe("fetchSeaToday", () => {
+  it("예보 서버가 멈추면(503) 실패 값으로 알려 준다", async () => {
+    stubFetch(async () => Response.json({ detail: "잠시 안 됨" }, { status: 503 }));
+    const result = await fetchSeaToday();
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.status).toBe(503);
   });
 });

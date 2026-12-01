@@ -29,6 +29,24 @@ export type Spot = {
   phone: string;
   info_url: string; // 정보를 확인한 공공 자료 주소
   search_count: number | null; // 2025년 T map 검색 건수(한국관광 데이터랩). 순위권 밖이면 null
+  // 편의시설: true = 공공 관광 정보에 있다고 적힘, null = 자료에 없음(확인 필요)
+  has_parking: boolean | null;
+  has_toilet: boolean | null;
+  has_shower: boolean | null;
+  has_store: boolean | null;
+  amenity_note: string;
 };
 
 export type SpotList = { items: Spot[]; total: number; page: number; size: number };
+
+// GET /sea/today — 오늘의 제주 바다 (docs/api.md)
+export type SeaArea = {
+  area: string; // "제주시 앞바다" · "서귀포 앞바다"
+  weather: { label: string; icon: "sun" | "cloud" | "rain" | "snow" | "fog"; temp: number };
+  wind: { speed: number; gust: number; direction: string; level: string };
+  wave: { height: number; period: number; level: string };
+  tides: { time: string; type: "만조" | "간조"; height: number }[];
+  advice: string;
+};
+
+export type SeaToday = { updated_at: string; source: string; areas: SeaArea[] };
