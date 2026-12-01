@@ -32,19 +32,19 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 이름·주소·좌표·전화를 공공 자료(TourAPI)로 확인 | — | ✅ 19곳 (세화해변은 영문 TourAPI 자료) | ⏳ 도리빨은 공공 자료에 없어 잡지 기사 참고, 좌표 없음 |
 | 개장 기간 | — | ⏳ 보도마다 날짜가 달라 "6월 말~8월 말 무렵"으로 적음 | ⏳ 제주도 공고 원문 미확인 |
 | 진짜 Supabase 에 적재 (프로젝트 my-jeju, 시드니) | — | ✅ SQL Editor 에서 001~003 + seed 실행, `spots = 20` | ✅ 배포 서버 `/spots` total 20 |
-| 서버 배포 (Vercel `jeju-water-api`, 지역 `syd1`) | — | — | ✅ https://jeju-water-api.vercel.app `/health` ok, `/meta`, `/spots/19`, 웹 주소 CORS 허용 |
-| 웹 배포 (Vercel `jeju-snorkel`) | — | — | ✅ https://jeju-snorkel.vercel.app 홈·목록 20곳·서귀포시 8곳·상세(사진·지도), 콘솔 오류 없음 |
-| GitHub 저장소와 Vercel 자동 배포 연결 | — | — | ⏳ Vercel 계정에 저장소 권한이 없어 이 PC 에서 `vercel deploy --prod` 로 올림 |
+| 서버 배포 (Vercel `jeju-water-api`, 지역 `syd1`) | — | — | ✅ https://jeju-water-api-sand.vercel.app `/health` ok, `/spots` total 20, `/spots/19`, 웹 주소 CORS 허용 |
+| 웹 배포 (Vercel `jeju-water`) | — | — | ✅ https://jeju-water-flax.vercel.app 홈·목록 20곳·서귀포시 8곳·상세(사진·지도), 콘솔 오류 없음 |
+| GitHub 저장소와 Vercel 자동 배포 연결 | — | — | ✅ 두 프로젝트 모두 Production Branch `my-jeju`, Root Directory `api`·`web`. 이 커밋 푸시로 자동 배포 확인 |
 
 ### 배포 주소
 
 | 무엇 | 주소 |
 |---|---|
-| 웹 | https://jeju-snorkel.vercel.app |
-| 서버 | https://jeju-water-api.vercel.app (`/docs` 에서 주소 목록) |
+| 웹 | https://jeju-water-flax.vercel.app |
+| 서버 | https://jeju-water-api-sand.vercel.app (`/docs` 에서 주소 목록) |
 | DB | Supabase 프로젝트 `my-jeju` (ap-southeast-2, 시드니) |
 
-다시 배포: `api` 폴더와 `web` 폴더에서 각각 `vercel deploy --prod`. 비밀 키는 Vercel 환경 변수에만 있습니다.
+다시 배포: `my-jeju` 브랜치에 푸시하면 서버·웹이 자동으로 다시 배포됩니다. 환경 변수만 바꿨다면 Vercel 의 Deployments 에서 **Redeploy**. 비밀 키는 Vercel 환경 변수에만 있습니다.
 
 ## 서버 기능
 
