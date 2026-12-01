@@ -28,24 +28,29 @@ def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: li
         "official_beach": official_beach,
         "phone": "",
         "info_url": "",
+        "search_count": None,
     }
 
 
-# 테스트 안에 직접 적은 물놀이 명소 12건
+# 테스트 안에 직접 적은 물놀이 명소 14건
 SPOTS = [
-    make_spot(1, "판포포구", "포구", "제주시", ["스노클링", "주차 편한"], "beginner", False),
-    make_spot(2, "법환포구", "포구", "서귀포시", ["스노클링", "다이빙"], "intermediate", False),
-    make_spot(3, "도리빨", "바위 해안", "서귀포시", ["스노클링", "다이빙"], "intermediate", False),
+    make_spot(1, "판포포구", "포구", "제주시", ["스노쿨링", "주차 편한"], "beginner", False),
+    make_spot(2, "법환포구", "포구", "서귀포시", ["스노쿨링"], "intermediate", False),
+    make_spot(3, "도리빨", "바위 해안", "서귀포시", ["스노쿨링"], "intermediate", False),
     make_spot(4, "김녕해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
-    make_spot(5, "세기알해변", "해수욕장", "제주시", ["스노클링", "아이와"], "beginner", False),
+    make_spot(5, "세기알해변", "해수욕장", "제주시", ["스노쿨링", "아이와"], "beginner", False),
     make_spot(6, "곽지해수욕장", "해수욕장", "제주시", ["해수욕", "주차 편한"], "beginner", True),
     make_spot(7, "협재해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
     make_spot(8, "함덕해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
     make_spot(9, "금능해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
     make_spot(10, "이호테우해수욕장", "해수욕장", "제주시", ["해수욕", "주차 편한"], "beginner", True),
-    make_spot(11, "황우지해안", "바위 해안", "서귀포시", ["스노클링"], "advanced", False),
+    make_spot(11, "황우지해안", "바위 해안", "서귀포시", ["스노쿨링"], "advanced", False),
     make_spot(12, "논짓물", "용천수 물놀이장", "서귀포시", ["아이와"], "beginner", False),
+    make_spot(13, "돈내코", "계곡", "서귀포시", ["주차 편한"], "intermediate", False),
+    make_spot(14, "하도어촌체험마을", "물놀이 체험", "제주시", ["해녀 체험"], "beginner", False),
 ]
+# 검색 건수는 순위권 안인 곳만 숫자, 나머지는 None (함덕: 2025년 T map 검색 건수)
+SPOTS[7]["search_count"] = 121832
 
 
 class FakeRepo:

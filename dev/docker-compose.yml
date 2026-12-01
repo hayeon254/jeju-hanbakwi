@@ -22,7 +22,8 @@ services:
       - ../supabase/migrations/002_image_credit.sql:/docker-entrypoint-initdb.d/02_image_credit.sql:ro
       # 내 주제(물놀이 명소): 칸 추가와 명소 데이터. DB 를 처음 만들 때(down -v 뒤 up) 자동으로 들어갑니다.
       - ../supabase/migrations/003_water_spots.sql:/docker-entrypoint-initdb.d/03_water_spots.sql:ro
-      - ../supabase/seed_water_spots.sql:/docker-entrypoint-initdb.d/04_seed_water_spots.sql:ro
+      - ../supabase/migrations/004_search_count.sql:/docker-entrypoint-initdb.d/04_search_count.sql:ro
+      - ../supabase/seed_water_spots.sql:/docker-entrypoint-initdb.d/05_seed_water_spots.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s

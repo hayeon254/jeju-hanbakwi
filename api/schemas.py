@@ -29,6 +29,7 @@ class Spot(BaseModel):
     official_beach: bool = False     # 지정 해수욕장인가
     phone: str = ""                  # 문의 전화
     info_url: str = ""               # 정보를 확인한 공공 자료 주소
+    search_count: int | None = None  # 2025년 T map 검색 건수(한국관광 데이터랩). 순위권 밖이면 None
 
 
 class SpotList(BaseModel):

@@ -7,6 +7,12 @@ def test_health_and_meta(client):
     assert "해수욕" in meta["themes"]
     assert meta["areas"] == ["제주시", "서귀포시"]
     assert "해수욕장" in meta["categories"]
+    # 다이빙은 초보 물놀이 안내에 맞지 않아 테마에서 뺐고, 돈내코 때문에 계곡이 생겼습니다.
+    assert "다이빙" not in meta["themes"]
+    assert "계곡" in meta["categories"]
+    # 해녀·카약 체험을 따로 찾을 수 있게 테마와 종류를 더했습니다.
+    assert {"해녀 체험", "카약·배 체험"} <= set(meta["themes"])
+    assert "물놀이 체험" in meta["categories"]
     assert meta["levels"] == ["beginner", "intermediate", "advanced"]
 
 
@@ -15,18 +21,18 @@ def test_health_and_meta(client):
 def test_spots_default_page(client):
     body = client.get("/spots").json()
     assert body["page"] == 1 and body["size"] == 20
-    assert len(body["items"]) == 12
-    assert body["total"] == 12
+    assert len(body["items"]) == 14
+    assert body["total"] == 14
     first = body["items"][0]
     assert set(first) == {"id", "title", "category", "area", "address", "lat", "lng", "image_url", "image_credit", "image_source_url", "overview", "one_liner", "theme_tags", "indoor",
                           "coast", "level", "depth", "activities", "facilities", "season", "cautions",
-                          "official_beach", "phone", "info_url"}
+                          "official_beach", "phone", "info_url", "search_count"}
 
 
 def test_spots_paging(client):
     last = client.get("/spots", params={"page": 3, "size": 5}).json()
-    assert [s["id"] for s in last["items"]] == [11, 12]
-    assert last["total"] == 12
+    assert [s["id"] for s in last["items"]] == [11, 12, 13, 14]
+    assert last["total"] == 14
     assert client.get("/spots", params={"page": 4, "size": 5}).json()["items"] == []
 
 
@@ -51,3 +57,9 @@ def test_spot_has_water_fields(client):
     assert spot["official_beach"] is False
     assert spot["cautions"] == ["혼자 들어가지 마세요"]
     assert client.get("/spots/4").json()["official_beach"] is True
+
+
+def test_spot_search_count(client):
+    # 많이 찾는 곳 순서에 쓰는 값. 순위권 밖이면 null 로 온다.
+    assert client.get("/spots/8").json()["search_count"] == 121832
+    assert client.get("/spots/1").json()["search_count"] is None
