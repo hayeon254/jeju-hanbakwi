@@ -30,6 +30,12 @@ class Spot(BaseModel):
     phone: str = ""                  # 문의 전화
     info_url: str = ""               # 정보를 확인한 공공 자료 주소
     search_count: int | None = None  # 2025년 T map 검색 건수(한국관광 데이터랩). 순위권 밖이면 None
+    # ---- 편의시설 (supabase/migrations/005_amenities.sql): True = 자료에 있음, None = 확인 필요
+    has_parking: bool | None = None
+    has_toilet: bool | None = None
+    has_shower: bool | None = None
+    has_store: bool | None = None
+    amenity_note: str = ""
 
 
 class SpotList(BaseModel):
@@ -44,3 +50,44 @@ class Meta(BaseModel):
     areas: list[str]
     categories: list[str]
     levels: list[str]
+
+
+# ---- 오늘의 제주 바다 (GET /sea/today, docs/api.md)
+class SeaWeather(BaseModel):
+    label: str
+    icon: str
+    temp: float
+
+
+class SeaWind(BaseModel):
+    speed: float  # m/s
+    gust: float  # 순간 최대 m/s
+    direction: str  # 불어오는 쪽
+    level: str
+
+
+class SeaWave(BaseModel):
+    height: float  # m
+    period: float  # 초
+    level: str
+
+
+class Tide(BaseModel):
+    time: str  # "HH:MM" (한국 시각, 대략)
+    type: str  # 만조 · 간조
+    height: float  # 평균 해수면 기준 m
+
+
+class SeaArea(BaseModel):
+    area: str
+    weather: SeaWeather
+    wind: SeaWind
+    wave: SeaWave
+    tides: list[Tide]
+    advice: str
+
+
+class SeaToday(BaseModel):
+    updated_at: str
+    source: str
+    areas: list[SeaArea]

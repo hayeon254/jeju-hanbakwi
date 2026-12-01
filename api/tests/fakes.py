@@ -29,6 +29,11 @@ def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: li
         "phone": "",
         "info_url": "",
         "search_count": None,
+        "has_parking": True,
+        "has_toilet": None,
+        "has_shower": None,
+        "has_store": None,
+        "amenity_note": "",
     }
 
 

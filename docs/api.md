@@ -37,7 +37,12 @@
   "official_beach": true,
   "phone": "064-728-3989",
   "info_url": "https://korean.visitkorea.or.kr/...",
-  "search_count": 121832
+  "search_count": 121832,
+  "has_parking": true,
+  "has_toilet": true,
+  "has_shower": null,
+  "has_store": true,
+  "amenity_note": ""
 }
 ```
 
@@ -51,6 +56,7 @@
 - `official_beach` 는 지정 해수욕장(개장 기간에 안전 요원이 있는 곳)인지입니다.
 - `lat`, `lng` 는 공공 자료에 좌표가 없으면 `null` 입니다(화면은 지도에 찍지 않습니다).
 - `phone`, `info_url` 은 공공 관광 정보에서 확인한 문의 전화와 그 정보의 주소입니다. 없으면 빈 글자입니다.
+- `has_parking` · `has_toilet` · `has_shower` · `has_store`(편의점·매점): 공공 관광 정보(TourAPI)에 있다고 적혀 있으면 `true`, 자료에 없으면 `null`("확인 필요"). 없다고 적힌 자료가 없어서 `false` 는 아직 쓰지 않습니다. `amenity_note` 는 "샤워실은 개장 기간에만" 같은 덧붙임(없으면 빈 글자).
 - `search_count` 는 한국관광 데이터랩 "인기 관광지 Top100" 의 T map 내비게이션 검색 건수(2025년 1~12월 합계)입니다. 제주시·서귀포시 Top100 에 없으면 `null`(그 해 100위보다 적음). 홈 화면 "많이 찾는 곳" 순서에 씁니다.
 - 이름·주소·좌표·전화·시설은 공공 관광 정보에서 확인한 값이고, 수심·난이도·주의 사항은 안내용 예시 값입니다. 실제와 다를 수 있습니다.
 
@@ -82,6 +88,7 @@
 | GET | `/spots` | - | 관광지 목록 |
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
+| GET | `/sea/today` | - | 오늘의 제주 바다: 북쪽·남쪽 앞바다의 날씨·바람·파도·물때 (my-jeju) |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
 | GET | `/me/favorites` | 필요 | 찜한 관광지 목록 |
@@ -156,6 +163,37 @@
 
 - `icon`: `sun` · `cloud` · `rain` · `snow` · `fog`
 - `days` 는 오늘부터 4일. 날씨 서비스가 응답하지 않으면 `503`.
+
+### GET /sea/today
+
+홈 화면 "오늘의 제주 바다" 카드에 씁니다. 값은 [Open-Meteo](https://open-meteo.com)(무료, 키 없음)의 날씨 예보와 해양 예보(Marine)를 받아 바꾼 **참고용 예보**입니다. 서버는 10분 동안 같은 값을 다시 씁니다.
+
+```json
+{
+  "updated_at": "2026-12-01T16:15",
+  "source": "Open-Meteo 날씨·해양 예보 (참고용)",
+  "areas": [
+    {
+      "area": "제주시 앞바다",
+      "weather": { "label": "맑음", "icon": "sun", "temp": 16.1 },
+      "wind": { "speed": 2.6, "gust": 5.1, "direction": "북", "level": "약함" },
+      "wave": { "height": 0.6, "period": 5.2, "level": "잔잔" },
+      "tides": [
+        { "time": "04:00", "type": "만조", "height": 0.4 },
+        { "time": "10:00", "type": "간조", "height": -0.75 }
+      ],
+      "advice": "잔잔한 편이에요. 그래도 구명조끼는 꼭 챙기세요."
+    },
+    { "area": "서귀포 앞바다", "...": "..." }
+  ]
+}
+```
+
+- `wind.speed`·`gust` 는 m/s, `direction` 은 바람이 **불어오는** 쪽(북·북동·동·남동·남·남서·서·북서).
+- `wind.level`: 약함(4 미만) · 보통(4~9) · 강함(9~14) · 매우 강함(14 이상)
+- `wave.height` 는 m, `period` 는 초. `wave.level`: 잔잔(0.5 미만) · 보통(0.5~1) · 조금 높음(1~1.5) · 높음(1.5 이상)
+- `tides` 는 오늘(한국 시각) 해수면 예보에서 찾은 만조·간조 시각입니다. 한 시간 간격 예보라 **대략적인 시각**이고, 높이는 평균 해수면 기준 m 입니다. 정확한 물때는 국립해양조사원 조석예보를 봐야 합니다.
+- 예보 서비스가 응답하지 않으면 `503`.
 
 ### POST /agent/plan
 

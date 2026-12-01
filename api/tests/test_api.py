@@ -28,7 +28,8 @@ def test_spots_default_page(client):
     first = body["items"][0]
     assert set(first) == {"id", "title", "category", "area", "address", "lat", "lng", "image_url", "image_credit", "image_source_url", "overview", "one_liner", "theme_tags", "indoor",
                           "coast", "level", "depth", "activities", "facilities", "season", "cautions",
-                          "official_beach", "phone", "info_url", "search_count"}
+                          "official_beach", "phone", "info_url", "search_count",
+                          "has_parking", "has_toilet", "has_shower", "has_store", "amenity_note"}
 
 
 def test_spots_paging(client):
@@ -65,3 +66,11 @@ def test_spot_search_count(client):
     # 많이 찾는 곳 순서에 쓰는 값. 순위권 밖이면 null 로 온다.
     assert client.get("/spots/8").json()["search_count"] == 121832
     assert client.get("/spots/1").json()["search_count"] is None
+
+
+def test_spot_amenities(client):
+    # 편의시설: 자료에 있으면 true, 없으면 null(확인 필요)
+    spot = client.get("/spots/1").json()
+    assert spot["has_parking"] is True
+    assert spot["has_shower"] is None
+    assert spot["amenity_note"] == ""
