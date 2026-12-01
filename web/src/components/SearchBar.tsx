@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { BRAND } from "@/lib/brand";
-import { listHref } from "@/lib/snorkel";
+import { listHref } from "@/lib/water";
 
 export function SearchBar({ defaultValue = "" }: { defaultValue?: string }) {
   const [text, setText] = useState(defaultValue);
@@ -26,7 +26,7 @@ export function SearchBar({ defaultValue = "" }: { defaultValue?: string }) {
         value={text}
         onChange={(event) => setText(event.target.value)}
         placeholder={BRAND.searchPlaceholder}
-        aria-label="스노클링 명소 검색"
+        aria-label="물놀이 명소 검색"
         className="min-w-0 flex-1 bg-transparent py-1.5 text-sm outline-none placeholder:text-muted"
       />
       <button

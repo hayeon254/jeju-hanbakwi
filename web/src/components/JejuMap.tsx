@@ -2,9 +2,14 @@
 // 지도 라이브러리를 아직 배우기 전이라 SVG 로 그립니다. 점을 누르면 상세 화면으로 갑니다.
 import Link from "next/link";
 import { MAP_HEIGHT, MAP_WIDTH, coastlinePoints, labelSides, toMapPoint } from "@/lib/jeju-map";
-import type { SnorkelSpot } from "@/lib/types";
+import type { Spot } from "@/lib/types";
+import { withCoords } from "@/lib/water";
 
-export function JejuMap({ spots, selectedId }: { spots: SnorkelSpot[]; selectedId?: string }) {
+const MAX_LABELS = 6;
+
+export function JejuMap({ spots: allSpots, selectedId }: { spots: Spot[]; selectedId?: number }) {
+  // 좌표가 없는 명소는 지도에 찍지 않습니다.
+  const spots = withCoords(allSpots);
   const points = spots.map((spot) => toMapPoint(spot.lat, spot.lng));
   const sides = labelSides(points);
   return (
@@ -12,7 +17,7 @@ export function JejuMap({ spots, selectedId }: { spots: SnorkelSpot[]; selectedI
       viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
       className="h-auto w-full rounded-card border border-line bg-sea-pale"
       role="img"
-      aria-label="제주 스노클링 명소 위치 지도"
+      aria-label="제주 물놀이 명소 위치 지도"
     >
       <polygon
         points={coastlinePoints()}
@@ -27,12 +32,24 @@ export function JejuMap({ spots, selectedId }: { spots: SnorkelSpot[]; selectedI
         const { x, y } = points[index];
         const selected = spot.id === selectedId;
         const labelY = sides[index] === "above" ? y - 3 : y + 5;
+        // 점이 많으면 이름표가 서로 겹치므로, 선택한 곳만 이름을 쓰고 나머지는 마우스를 올리면 보이게 합니다.
+        const showLabel = selected || spots.length <= MAX_LABELS;
         return (
-          <Link key={spot.id} href={`/snorkel/${spot.id}`} aria-label={spot.name}>
-            <circle cx={x} cy={y} r={selected ? 2.2 : 1.6} className="fill-primary stroke-white" strokeWidth={0.5} />
-            <text x={x} y={labelY}textAnchor="middle" fontSize={2.4} className="fill-ink font-semibold">
-              {spot.name}
-            </text>
+          <Link key={spot.id} href={`/spots/${spot.id}`} aria-label={spot.title}>
+            <circle
+              cx={x}
+              cy={y}
+              r={selected ? 2.2 : 1.6}
+              className={selected ? "fill-primary stroke-white" : "fill-secondary stroke-white"}
+              strokeWidth={0.5}
+            >
+              <title>{spot.title}</title>
+            </circle>
+            {showLabel && (
+              <text x={x} y={labelY} textAnchor="middle" fontSize={2.4} className="fill-ink font-semibold">
+                {spot.title}
+              </text>
+            )}
           </Link>
         );
       })}

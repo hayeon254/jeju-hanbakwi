@@ -18,6 +18,17 @@ class Spot(BaseModel):
     one_liner: str = ""
     theme_tags: list[str] = []
     indoor: bool = False
+    # ---- 물놀이 명소에만 있는 칸 (supabase/migrations/003_water_spots.sql)
+    coast: str = ""                  # 섬의 어느 쪽 해안
+    level: str = "beginner"          # beginner · intermediate · advanced
+    depth: str = ""                  # 대략적인 수심
+    activities: list[str] = []       # 할 수 있는 물놀이
+    facilities: list[str] = []       # 시설
+    season: str = ""                 # 개장·추천 시기
+    cautions: list[str] = []         # 안전 주의 사항
+    official_beach: bool = False     # 지정 해수욕장인가
+    phone: str = ""                  # 문의 전화
+    info_url: str = ""               # 정보를 확인한 공공 자료 주소
 
 
 class SpotList(BaseModel):
@@ -31,3 +42,4 @@ class Meta(BaseModel):
     themes: list[str]
     areas: list[str]
     categories: list[str]
+    levels: list[str]

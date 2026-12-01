@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { MAP_HEIGHT, MAP_WIDTH, coastlinePoints, labelSides, toMapPoint } from "./jeju-map";
-import { SNORKEL_SPOTS } from "./snorkel-spots";
+
+// 서버 seed(supabase/seed_water_spots.sql)에 있는 명소 좌표 가운데 가장 바깥쪽 몇 곳
+const SPOT_COORDS: [lat: number, lng: number][] = [
+  [33.3654, 126.1996], // 판포포구 (서쪽 끝)
+  [33.5577, 126.7563], // 세기알해변 (북동쪽)
+  [33.5027, 126.9437], // 우도 산호해변 (동쪽 끝)
+  [33.2368, 126.3886], // 논짓물 (남쪽)
+  [33.2395, 126.5489], // 황우지해안
+];
 
 describe("toMapPoint", () => {
   it("서쪽은 왼쪽, 동쪽은 오른쪽에 놓인다", () => {
@@ -14,8 +22,8 @@ describe("toMapPoint", () => {
   });
 
   it("모든 명소가 그림 안에 들어온다", () => {
-    for (const spot of SNORKEL_SPOTS) {
-      const { x, y } = toMapPoint(spot.lat, spot.lng);
+    for (const [lat, lng] of SPOT_COORDS) {
+      const { x, y } = toMapPoint(lat, lng);
       expect(x).toBeGreaterThanOrEqual(0);
       expect(x).toBeLessThanOrEqual(MAP_WIDTH);
       expect(y).toBeGreaterThanOrEqual(0);

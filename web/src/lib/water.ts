@@ -1,0 +1,55 @@
+// 물놀이 명소를 고르고 찾는 순수 함수. 화면 없이 테스트할 수 있게 여기에 모았습니다.
+// 선택지는 서버의 api/constants.py (GET /meta) 와 같은 이름을 씁니다.
+import type { Level, Spot } from "./types";
+
+export const LEVEL_LABEL: Record<Level, string> = {
+  beginner: "초보",
+  intermediate: "중급",
+  advanced: "상급",
+};
+
+export const CITIES = ["제주시", "서귀포시"] as const;
+
+export const THEMES = ["해수욕", "스노클링", "다이빙", "아이와", "주차 편한"];
+
+export type SpotFilter = { city?: string; theme?: string; query?: string };
+
+/** 지역·테마·검색어를 모두 만족하는 명소만 남깁니다. 비어 있는 조건은 건너뜁니다. */
+export function filterSpots(spots: Spot[], filter: SpotFilter): Spot[] {
+  const query = filter.query?.trim().toLowerCase() ?? "";
+  return spots.filter((spot) => {
+    if (filter.city && spot.area !== filter.city) return false;
+    if (filter.theme && !spot.theme_tags.includes(filter.theme)) return false;
+    if (query) {
+      // 이름뿐 아니라 주소·해안·할 수 있는 물놀이로도 찾을 수 있게 합니다. ("애월", "스노클링" 등)
+      const text = [spot.title, spot.address, spot.coast, spot.category, ...spot.activities].join(" ").toLowerCase();
+      if (!text.includes(query)) return false;
+    }
+    return true;
+  });
+}
+
+/** 주소의 [id] 글자를 서버 번호로 바꿉니다. 숫자가 아니면 null. */
+export function parseId(value: string): number | null {
+  return /^\d+$/.test(value) ? Number(value) : null;
+}
+
+/** 주소 쿼리에서 받은 값이 여러 개일 수 있어(?theme=a&theme=b) 첫 번째 글자 하나로 맞춥니다. */
+export function firstParam(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+/** 목록 화면 주소를 만듭니다. 빈 값은 주소에 넣지 않습니다. */
+export function listHref(filter: SpotFilter): string {
+  const params = new URLSearchParams();
+  if (filter.city) params.set("city", filter.city);
+  if (filter.theme) params.set("theme", filter.theme);
+  if (filter.query?.trim()) params.set("q", filter.query.trim());
+  const text = params.toString();
+  return text ? `/spots?${text}` : "/spots";
+}
+
+/** 지도에 찍을 수 있는(좌표가 있는) 명소만. */
+export function withCoords(spots: Spot[]): (Spot & { lat: number; lng: number })[] {
+  return spots.filter((spot): spot is Spot & { lat: number; lng: number } => spot.lat != null && spot.lng != null);
+}

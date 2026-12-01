@@ -1,14 +1,14 @@
 """테스트용 가짜 DB. repo.SupabaseRepo 와 같은 함수를 메모리 안에서 흉내 냅니다."""
 
 
-def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: list[str], indoor: bool) -> dict:
-    """필드는 schemas.Spot 과 같습니다."""
+def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: list[str], level: str, official_beach: bool) -> dict:
+    """필드는 schemas.Spot 과 같습니다. (물놀이 명소)"""
     return {
         "id": spot_id,
         "title": title,
         "category": category,
         "area": area,
-        "address": f"제주특별자치도 {title}",
+        "address": f"{area} {title}",
         "lat": 33.4,
         "lng": 126.5,
         "image_url": None,
@@ -17,24 +17,34 @@ def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: li
         "overview": f"{title} 소개 글입니다.",
         "one_liner": f"{title} 한 줄 소개입니다.",
         "theme_tags": theme_tags,
-        "indoor": indoor,
+        "indoor": False,
+        "coast": "서쪽 해안",
+        "level": level,
+        "depth": "1~3m",
+        "activities": ["해수욕"],
+        "facilities": ["주차장", "화장실"],
+        "season": "7~8월",
+        "cautions": ["혼자 들어가지 마세요"],
+        "official_beach": official_beach,
+        "phone": "",
+        "info_url": "",
     }
 
 
-# 테스트 안에 직접 적은 관광지 12건
+# 테스트 안에 직접 적은 물놀이 명소 12건
 SPOTS = [
-    make_spot(1, "성산일출봉", "관광지", "동부", ["바다", "오름", "사진"], False),
-    make_spot(2, "만장굴", "관광지", "동부", [], True),
-    make_spot(3, "협재해수욕장", "관광지", "서부", ["바다", "아이와"], False),
-    make_spot(4, "천지연폭포", "관광지", "서귀포시", ["숲", "폭포"], False),
-    make_spot(5, "오설록 티뮤지엄", "문화시설", "서부", ["박물관", "카페"], True),
-    make_spot(6, "아쿠아플라넷 제주", "문화시설", "동부", ["아이와"], True),
-    make_spot(7, "국립제주박물관", "문화시설", "제주시", ["박물관", "체험", "역사", "아이와"], True),
-    make_spot(8, "사려니숲길", "관광지", "동부", ["숲"], False),
-    make_spot(9, "새별오름", "관광지", "서부", ["오름"], False),
-    make_spot(10, "카멜리아힐", "관광지", "서부", ["사진"], False),
-    make_spot(11, "동문재래시장", "쇼핑", "제주시", ["시장"], False),
-    make_spot(12, "흑돼지거리", "음식점", "제주시", [], False),
+    make_spot(1, "판포포구", "포구", "제주시", ["스노클링", "주차 편한"], "beginner", False),
+    make_spot(2, "법환포구", "포구", "서귀포시", ["스노클링", "다이빙"], "intermediate", False),
+    make_spot(3, "도리빨", "바위 해안", "서귀포시", ["스노클링", "다이빙"], "intermediate", False),
+    make_spot(4, "김녕해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
+    make_spot(5, "세기알해변", "해수욕장", "제주시", ["스노클링", "아이와"], "beginner", False),
+    make_spot(6, "곽지해수욕장", "해수욕장", "제주시", ["해수욕", "주차 편한"], "beginner", True),
+    make_spot(7, "협재해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
+    make_spot(8, "함덕해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
+    make_spot(9, "금능해수욕장", "해수욕장", "제주시", ["해수욕", "아이와"], "beginner", True),
+    make_spot(10, "이호테우해수욕장", "해수욕장", "제주시", ["해수욕", "주차 편한"], "beginner", True),
+    make_spot(11, "황우지해안", "바위 해안", "서귀포시", ["스노클링"], "advanced", False),
+    make_spot(12, "논짓물", "용천수 물놀이장", "서귀포시", ["아이와"], "beginner", False),
 ]
 
 

@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {BRAND.name}
             </Link>
             <nav aria-label="주요 메뉴" className="flex gap-4 text-sm font-semibold">
-              <Link href="/snorkel" className="hover:text-primary">
+              <Link href="/spots" className="hover:text-primary">
                 명소
               </Link>
               <Link href="/safety" className="hover:text-primary">

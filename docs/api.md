@@ -9,31 +9,48 @@
 
 ## 자료 모양
 
-### Spot (관광지)
+### Spot (물놀이 명소)
 
 ```json
 {
   "id": 1,
-  "title": "성산일출봉",
-  "category": "관광지",
-  "area": "동부",
-  "address": "제주특별자치도 서귀포시 성산읍 일출로 284-12",
-  "lat": 33.4581,
-  "lng": 126.9426,
-  "image_url": null,
-  "image_credit": null,
-  "image_source_url": null,
+  "title": "곽지해수욕장",
+  "category": "해수욕장",
+  "area": "제주시",
+  "address": "제주특별자치도 제주시 애월읍 곽지리",
+  "lat": 33.4505,
+  "lng": 126.3048,
+  "image_url": "/photos/gwakji.jpg",
+  "image_credit": "Jeong seolah · CC0",
+  "image_source_url": "https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg",
   "overview": "긴 소개 글",
   "one_liner": "한 줄 소개",
-  "theme_tags": ["오름", "바다", "사진"],
-  "indoor": false
+  "theme_tags": ["해수욕", "아이와", "주차 편한"],
+  "indoor": false,
+  "coast": "서쪽 해안",
+  "level": "beginner",
+  "depth": "0.5~2m",
+  "activities": ["해수욕", "패들보드"],
+  "facilities": ["주차장", "화장실", "샤워장"],
+  "season": "7~8월 (개장 기간은 해마다 공고)",
+  "cautions": ["안전 요원이 없는 시간에는 들어가지 마세요"],
+  "official_beach": true,
+  "phone": "064-728-3989",
+  "info_url": "https://korean.visitkorea.or.kr/..."
 }
 ```
 
-- `image_url` 은 `null` 일 수 있습니다(화면은 대체 그림을 보여 줍니다). 값이 있으면 항상 `http` 로 시작하는 완성된 주소입니다. 우리 서버에 있는 사진은 요청이 들어온 서버 주소가 앞에 붙어 옵니다(예: `http://localhost:8000/photos/S001.jpg`, 에뮬레이터에서는 `http://10.0.2.2:8000/photos/S001.jpg`).
+- `image_url` 은 `null` 일 수 있습니다(화면은 "사진 준비 중" 그림을 보여 줍니다). 지금은 사진이 웹의 `web/public/photos/` 에 있어서 **웹 기준 경로**(`/photos/파일.jpg`)로 옵니다. 서버가 사진을 직접 내주게 되면 `http` 로 시작하는 완성된 주소로 바뀝니다.
 - `image_credit` 은 사진의 저작자와 라이선스입니다(예: `"홍길동 · CC BY-SA 4.0"`). 값이 있으면 **상세 화면의 사진 아래에 반드시 보여 줍니다.** `image_source_url` 이 있으면 그 글자를 원본 쪽으로 가는 링크로 만듭니다. 둘 다 `null` 일 수 있습니다.
-- `category`: 관광지 · 문화시설 · 축제 · 레포츠 · 쇼핑 · 음식점
-- `area`: 제주시 · 서귀포시 · 동부 · 서부
+- `category`: 해수욕장(지정 해수욕장) · 해변 · 포구 · 바위 해안 · 용천수 물놀이장
+- `area`: 제주시 · 서귀포시 — 섬의 어느 쪽 해안인지는 `coast`("서쪽 해안" 등)
+- `theme_tags`: 해수욕 · 스노클링 · 다이빙 · 아이와 · 주차 편한
+- `level`: `beginner`(초보) · `intermediate`(중급) · `advanced`(상급)
+- `depth`, `season` 은 글자, `activities`(할 수 있는 물놀이) · `facilities`(시설) · `cautions`(안전 주의 사항)는 글자 목록입니다.
+- `official_beach` 는 지정 해수욕장(개장 기간에 안전 요원이 있는 곳)인지입니다.
+- `lat`, `lng` 는 공공 자료에 좌표가 없으면 `null` 입니다(화면은 지도에 찍지 않습니다).
+- `phone`, `info_url` 은 공공 관광 정보에서 확인한 문의 전화와 그 정보의 주소입니다. 없으면 빈 글자입니다.
+- 이름·주소·좌표·전화·시설은 공공 관광 정보에서 확인한 값이고, 수심·난이도·주의 사항은 안내용 예시 값입니다. 실제와 다를 수 있습니다.
 
 ### Itinerary (일정)
 
@@ -90,9 +107,10 @@
 
 ```json
 {
-  "themes": ["바다", "오름", "숲", "폭포", "박물관", "체험", "카페", "시장", "역사", "아이와", "사진", "드라이브"],
-  "areas": ["제주시", "서귀포시", "동부", "서부"],
-  "categories": ["관광지", "문화시설", "축제", "레포츠", "쇼핑", "음식점"]
+  "themes": ["해수욕", "스노클링", "다이빙", "아이와", "주차 편한"],
+  "areas": ["제주시", "서귀포시"],
+  "categories": ["해수욕장", "해변", "포구", "바위 해안", "용천수 물놀이장"],
+  "levels": ["beginner", "intermediate", "advanced"]
 }
 ```
 
