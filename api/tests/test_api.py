@@ -11,7 +11,7 @@ def test_health_and_meta(client):
     assert "다이빙" not in meta["themes"]
     assert "계곡" in meta["categories"]
     # 해녀·카약 체험을 따로 찾을 수 있게 테마와 종류를 더했습니다.
-    assert {"해녀 체험", "카약·배 체험"} <= set(meta["themes"])
+    assert {"해녀 체험", "카약·배 체험", "낚시 체험"} <= set(meta["themes"])
     assert "물놀이 체험" in meta["categories"]
     assert meta["levels"] == ["beginner", "intermediate", "advanced"]
 

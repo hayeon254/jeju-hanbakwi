@@ -1,6 +1,6 @@
 # 제주 물놀이 명소 자료 — 어디서 확인했나
 
-데이터: [`supabase/seed_water_spots.sql`](../supabase/seed_water_spots.sql) (26곳) · 칸 정의: [`003_water_spots.sql`](../supabase/migrations/003_water_spots.sql) · [`004_search_count.sql`](../supabase/migrations/004_search_count.sql)
+데이터: [`supabase/seed_water_spots.sql`](../supabase/seed_water_spots.sql) (27곳) · 칸 정의: [`003_water_spots.sql`](../supabase/migrations/003_water_spots.sql) · [`004_search_count.sql`](../supabase/migrations/004_search_count.sql)
 확인한 날: 2026-12-01
 
 ## 공공 자료
@@ -9,7 +9,7 @@
   - 법환포구·세기알해변은 소수점 4자리 좌표라 10m 안팎 차이가 날 수 있습니다.
   - 세화해변은 한국어 TourAPI 자료를 찾지 못해 영문 TourAPI 자료를 썼고, 번지가 없어 "세화길 일대"로 적었습니다.
   - 돈내코(원앙폭포)는 바다가 아닌 계곡이라 종류를 "계곡"으로 두었습니다. 좌표는 TourAPI 값(33.30050, 126.58200)입니다.
-  - 해녀·카약 체험 5곳(하도어촌체험마을·도시해녀·한담해변 투명카약·귀덕바다투명카약·쇠소깍)은 TourAPI 관광지·레포츠 자료로 확인했고 종류는 "물놀이 체험"입니다. 요금·운영 시간은 업체 사정으로 바뀔 수 있고, 쇠소깍은 소수점 4자리 좌표, 도시해녀는 전화가 자료에 없어 비워 두었습니다. 구엄어촌체험마을은 투명카약 요금·운영 여부가 자료에 없어 넣지 않았습니다.
+  - 해녀·카약 체험 5곳(하도어촌체험마을·도시해녀·한담해변 투명카약·귀덕바다투명카약·쇠소깍)은 TourAPI 관광지·레포츠 자료로 확인했고 종류는 "물놀이 체험"입니다. 요금·운영 시간은 업체 사정으로 바뀔 수 있고, 쇠소깍은 소수점 4자리 좌표, 도시해녀는 전화가 자료에 없어 비워 두었습니다. 구엄어촌체험마을은 투명카약 요금·운영 여부가 자료에 없어 카약이 아닌 **낚시 체험**(선상낚시·구멍낚시·바릇잡이, 요금은 TourAPI 자료)으로만 넣었습니다.
   - 신양섭지해수욕장은 TourAPI 주소(섭지코지로 107)와 다른 사이트 주소(섭지코지로 88)가 엇갈립니다. TourAPI 값을 썼습니다.
 - **지정 해수욕장**: TourAPI 에는 지정 여부 칸이 없습니다. 제주도 지정 해수욕장 12곳 보도(협재·금능·곽지·이호테우·삼양·함덕·김녕·월정·중문색달·화순금모래·신양섭지·표선)로 확인했습니다. 12곳 모두 우리 자료에 있습니다.
 - **개장 기간**: 보도마다 날짜가 달라(2026년 6월 24일~9월 6일이라는 보도와 8월 31일 폐장이라는 표가 함께 있음) "6월 말~8월 말 무렵 개장 (해마다 제주도가 공고)"으로 적었습니다.
@@ -47,6 +47,7 @@
 | `geumneung.jpg` | 금능해수욕장 | Jeju Olle Foundation | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Olle_Route_14_(2).jpg) |
 | `samyang.jpg` | 삼양해수욕장 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Samyang_Beach_01.jpg) |
 | `sinyang.jpg` | 신양섭지해수욕장 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sinyang_Seopji_Beach_01.jpg) |
+| `hero-yunseul.jpg` | 홈 첫 인사 배경(윤슬) | Dmddo | CC0 | [보기](https://commons.wikimedia.org/wiki/File:%EB%B0%94%EB%8B%A4%EC%99%80_%EB%93%B1%EB%8C%80%EC%99%80_%EC%9C%A4%EC%8A%AC.jpg) — 제주가 아닌 바다(부산 추정). 등대가 나오지 않게 오른쪽 윤슬 부분만 잘라 씀 |
 | `donnaeko.jpg` | 돈내코 (원앙폭포) | SEUNGMIN WOO | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%EB%8F%88%EB%82%B4%EC%BD%94_%EC%9B%90%EC%95%99%ED%8F%AD%ED%8F%AC.jpg) |
 
 구글 이미지 검색에 나오는 사진은 대부분 저작권이 있어 쓰지 않았습니다. 자유 이용 허락(CC0 · CC BY · CC BY-SA)이 있는 사진만, 그 장소를 찍은 것이 확인될 때만 넣었습니다.
