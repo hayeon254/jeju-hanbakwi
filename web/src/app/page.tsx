@@ -71,7 +71,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <SpotMapView spots={result.data} numbered className="h-[420px] md:h-[520px]" />
-            <p className="text-xs text-muted">점을 누르면 ‘자세히 보기’가 나와요. 지도: OpenStreetMap · 좌표가 없는 곳(도리빨)은 지도에서 빠져요.</p>
+            <p className="text-xs text-muted">점을 누르면 ‘자세히 보기’가 나와요. 지도: OpenStreetMap</p>
           </section>
 
 
