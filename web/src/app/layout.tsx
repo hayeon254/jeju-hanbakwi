@@ -25,17 +25,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* 머리말: 흰 바탕에 왼쪽 로고, 오른쪽 메뉴. 스크롤해도 위에 붙어 있습니다. (지도보다 위에 오도록 z-index 를 크게) */}
         <header className="sticky top-0 z-[1100] border-b border-line bg-surface/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:px-8">
-            <Link href="/" className="flex items-center gap-2 text-primary">
+            <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-primary">
               <span className="flex h-9 w-9 items-center justify-center rounded-pill bg-gradient-to-br from-primary to-sea text-white">
                 <Waves size={20} strokeWidth={2.4} aria-hidden="true" />
               </span>
-              <span className="font-title text-xl font-bold">{BRAND.name}</span>
+              <span className="font-title text-lg font-bold sm:text-xl">{BRAND.name}</span>
             </Link>
-            <nav aria-label="주요 메뉴" className="flex gap-1 text-sm font-semibold">
-              <Link href="/spots" className="rounded-pill px-3 py-2 hover:bg-sand">
+            <nav aria-label="주요 메뉴" className="flex gap-0.5 whitespace-nowrap text-[13px] font-semibold sm:gap-1 sm:text-sm">
+              <Link href="/spots" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
                 명소 둘러보기
               </Link>
-              <Link href="/safety" className="rounded-pill px-3 py-2 hover:bg-sand">
+              <Link href="/safety" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
                 안전·준비물
               </Link>
             </nav>
