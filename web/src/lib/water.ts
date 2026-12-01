@@ -64,3 +64,9 @@ export const POPULARITY_NOTE =
 export function byPopularity<T extends Pick<Spot, "id" | "search_count">>(spots: T[]): T[] {
   return [...spots].sort((a, b) => (b.search_count ?? -1) - (a.search_count ?? -1) || a.id - b.id);
 }
+
+/** 지도 점 위에 쓸 짧은 이름. 괄호 속 설명과 "해수욕장"을 떼어 냅니다. ("김녕해수욕장" → "김녕") */
+export function shortName(title: string): string {
+  const name = title.replace(/\s*\(.*?\)\s*/g, "").replace(/해수욕장$/, "").trim();
+  return name || title;
+}

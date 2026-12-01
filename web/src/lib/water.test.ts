@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spot } from "./types";
-import { THEMES, byPopularity, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
+import { THEMES, byPopularity, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
 
 // 테스트용 명소. 필요한 칸만 바꿔 만듭니다.
 function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}): Spot {
@@ -89,5 +89,14 @@ describe("byPopularity", () => {
     const spots = [{ id: 1, search_count: 1 }, { id: 2, search_count: 2 }];
     byPopularity(spots);
     expect(spots.map((s) => s.id)).toEqual([1, 2]);
+  });
+});
+
+describe("shortName", () => {
+  it("괄호와 '해수욕장'을 떼어 짧게 만든다", () => {
+    expect(shortName("김녕해수욕장")).toBe("김녕");
+    expect(shortName("우도 산호해변(서빈백사)")).toBe("우도 산호해변");
+    expect(shortName("한담해변 투명카약 (청아투명카약)")).toBe("한담해변 투명카약");
+    expect(shortName("판포포구")).toBe("판포포구");
   });
 });

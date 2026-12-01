@@ -1,4 +1,4 @@
-// 첫 화면: 인사(윤슬 사진) + 검색바 → 테마 칩 → 실제 지도 → 체험 → 지역별 안내 → 많이 찾는 곳 → 안전 안내 바로가기
+// 첫 화면: 인사(윤슬 사진) + 검색바 → 테마 칩 → 실제 지도 → 많이 찾는 곳 → 안전 안내 바로가기 → 체험(맨 아래)
 import Image from "next/image";
 import Link from "next/link";
 import { Anchor, Fish, LifeBuoy, Sailboat, type LucideIcon } from "lucide-react";
@@ -9,8 +9,7 @@ import { ErrorState, Notice } from "@/components/States";
 import { ThemeChips } from "@/components/ThemeChips";
 import { fetchSpots } from "@/lib/api";
 import { BRAND } from "@/lib/brand";
-import { groupByExperience, isExperience } from "@/lib/experiences";
-import { groupByRegion } from "@/lib/regions";
+import { groupByExperience } from "@/lib/experiences";
 import { POPULARITY_NOTE, THEMES, byPopularity, listHref, withCoords } from "@/lib/water";
 
 // 체험 종류별 아이콘. 꾸밈이라 화면 읽기 프로그램에서는 숨깁니다.
@@ -27,8 +26,6 @@ export default async function HomePage() {
   const popular = byPopularity(spots).slice(0, 6);
   // 지도 점 번호(좌표가 있는 곳만 1, 2, 3…)를 지역별 안내에도 똑같이 붙입니다.
   const numberById = new Map(withCoords(spots).map((spot, index) => [spot.id, index + 1]));
-  // 체험 마을·업체는 지역별 안내에서 빼고 "체험" 칸에 따로 모읍니다.
-  const places = spots.filter((spot) => !isExperience(spot));
 
   return (
     <div className="space-y-8">
@@ -77,7 +74,41 @@ export default async function HomePage() {
             <p className="text-xs text-muted">점을 누르면 ‘자세히 보기’가 나와요. 지도: OpenStreetMap · 좌표가 없는 곳(도리빨)은 지도에서 빠져요.</p>
           </section>
 
-          {/* 해녀·카약·배·낚시 체험은 지도에서 주황 점으로, 여기서는 종류별로 따로 설명합니다. */}
+
+
+          <section className="space-y-3">
+            <div className="flex items-end justify-between">
+              <h2 className="text-lg font-bold">많이 찾는 곳</h2>
+              <Link href="/spots" className="text-sm font-semibold text-secondary">
+                전체 보기
+              </Link>
+            </div>
+            <p className="text-xs text-muted">{POPULARITY_NOTE}</p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {popular.map((spot) => (
+                <SpotCard key={spot.id} spot={spot} />
+              ))}
+            </div>
+          </section>
+        </>
+      ) : (
+        <ErrorState title={BRAND.errorTitle} hint={BRAND.errorHint} detail={result.message} />
+      )}
+
+      <Link
+        href="/safety"
+        className="flex items-center gap-4 rounded-card bg-secondary p-5 text-white hover:opacity-95"
+      >
+        <LifeBuoy size={36} aria-hidden="true" />
+        <div>
+          <p className="font-bold">들어가기 전에 꼭 읽어 주세요</p>
+          <p className="text-sm opacity-90">준비물 · 물때 · 위험한 날씨 · 응급 연락처</p>
+        </div>
+      </Link>
+
+      {result.ok && (
+        <>
+          {/* 해녀·카약·배·낚시 체험은 지도에서 주황 점으로, 여기 맨 아래에서 종류별로 따로 설명합니다. */}
           <section aria-label="체험" className="space-y-3">
             <h2 className="text-lg font-bold">체험</h2>
             <div className="grid gap-4 md:grid-cols-3">
@@ -112,66 +143,8 @@ export default async function HomePage() {
             </div>
             <p className="text-xs text-muted">{BRAND.lookOnlyNotice} 체험은 업체·마을이 정한 장소와 시간에만 해요.</p>
           </section>
-
-          <section aria-label="지역별 안내" className="space-y-3">
-            <h2 className="text-lg font-bold">지역별 안내</h2>
-            <p className="text-sm text-muted">
-              제주는 북쪽 <strong>제주시</strong>와 남쪽 <strong>서귀포시</strong> 둘로 나뉘어요. 여행할 때는 다시 동·서로 나눠 생각하면 편해요. (체험은 위 ‘체험’ 칸에 따로 모았어요)
-            </p>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {groupByRegion(places).map(({ region, spots }) => (
-                <article key={region.id} className="space-y-2 rounded-card border border-line bg-surface p-4">
-                  <h3 className="font-bold">
-                    {region.name} <span className="text-xs font-normal text-muted">{region.towns}</span>
-                  </h3>
-                  <p className="text-sm">{region.desc}</p>
-                  <ul className="flex flex-wrap gap-1.5 pt-1">
-                    {spots.map((spot) => (
-                      <li key={spot.id}>
-                        <Link
-                          href={`/spots/${spot.id}`}
-                          className="inline-flex items-center gap-1 rounded-pill bg-sea-pale px-2.5 py-1 text-xs font-semibold text-ink hover:text-primary"
-                        >
-                          {numberById.has(spot.id) && <span className="text-secondary">{numberById.get(spot.id)}</span>}
-                          {spot.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="space-y-3">
-            <div className="flex items-end justify-between">
-              <h2 className="text-lg font-bold">많이 찾는 곳</h2>
-              <Link href="/spots" className="text-sm font-semibold text-secondary">
-                전체 보기
-              </Link>
-            </div>
-            <p className="text-xs text-muted">{POPULARITY_NOTE}</p>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {popular.map((spot) => (
-                <SpotCard key={spot.id} spot={spot} />
-              ))}
-            </div>
-          </section>
         </>
-      ) : (
-        <ErrorState title={BRAND.errorTitle} hint={BRAND.errorHint} detail={result.message} />
       )}
-
-      <Link
-        href="/safety"
-        className="flex items-center gap-4 rounded-card bg-secondary p-5 text-white hover:opacity-95"
-      >
-        <LifeBuoy size={36} aria-hidden="true" />
-        <div>
-          <p className="font-bold">들어가기 전에 꼭 읽어 주세요</p>
-          <p className="text-sm opacity-90">준비물 · 물때 · 위험한 날씨 · 응급 연락처</p>
-        </div>
-      </Link>
 
       <Notice>{BRAND.sampleNotice}</Notice>
     </div>

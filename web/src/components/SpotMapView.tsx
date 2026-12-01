@@ -4,9 +4,8 @@
 // 화면 파일은 Spot 목록만 넘기면 되고, 좌표가 없는 곳은 여기서 빼고 지도용 모양으로 바꿉니다.
 import dynamic from "next/dynamic";
 import { isExperience } from "@/lib/experiences";
-import { shortName } from "@/lib/regions";
 import type { Spot } from "@/lib/types";
-import { withCoords } from "@/lib/water";
+import { shortName, withCoords } from "@/lib/water";
 
 const SpotMap = dynamic(() => import("./SpotMap"), {
   ssr: false,
