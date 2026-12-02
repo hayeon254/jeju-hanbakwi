@@ -15,6 +15,7 @@ import '../widgets/sea_today_card.dart';
 import '../widgets/spot_card.dart';
 import '../widgets/spot_image.dart';
 import '../widgets/spot_map.dart';
+import '../widgets/theme_icons.dart';
 import '../widgets/state_views.dart';
 import 'spot_detail_screen.dart';
 
@@ -224,10 +225,10 @@ class _ThemeRow extends StatelessWidget {
 
   static const icons = {
     '해수욕': Icons.beach_access,
-    '스노쿨링': Icons.scuba_diving,
+    '스노쿨링': Icons.scuba_diving, // 실제로는 직접 그린 스노클 마스크(ThemeIcon)가 나옵니다
     '아이와': Icons.child_care,
     '주차 편한': Icons.local_parking,
-    '해녀 체험': Icons.anchor,
+    '해녀 체험': Icons.anchor, // 실제로는 직접 그린 해녀 아이콘(ThemeIcon)이 나옵니다
     '카약·배 체험': Icons.sailing,
     '낚시 체험': Icons.phishing,
   };
@@ -247,7 +248,7 @@ class _ThemeRow extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 child: Column(
                   children: [
-                    Icon(icons[theme] ?? Icons.waves, size: 28, color: AppColors.muted),
+                    ThemeIcon(theme, fallback: icons[theme] ?? Icons.waves, size: 28),
                     const SizedBox(height: 6),
                     Text(theme, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                   ],
@@ -328,7 +329,12 @@ class _ExperienceSection extends StatelessWidget {
                       CircleAvatar(
                         radius: 18,
                         backgroundColor: AppColors.experience.withValues(alpha: 0.1),
-                        child: Icon(icons[group.kind.theme] ?? Icons.anchor, color: AppColors.experience, size: 20),
+                        child: ThemeIcon(
+                          group.kind.theme,
+                          fallback: icons[group.kind.theme] ?? Icons.anchor,
+                          color: AppColors.experience,
+                          size: 20,
+                        ),
                       ),
                       const SizedBox(width: 10),
                       Text(group.kind.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),

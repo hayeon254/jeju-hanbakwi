@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Gowun_Batang, Gowun_Dodum } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
-import { Waves } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 
 // 글꼴: 제목은 고운바탕(부드러운 명조), 본문은 고운돋움(둥근 고딕). 둘 다 무료 글꼴(OFL)입니다.
@@ -26,9 +25,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="sticky top-0 z-[1100] border-b border-line bg-surface/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:px-8">
             <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-primary">
-              <span className="flex h-9 w-9 items-center justify-center rounded-pill bg-gradient-to-br from-primary to-sea text-white">
-                <Waves size={20} strokeWidth={2.4} aria-hidden="true" />
-              </span>
+              {/* 로고: 한라산과 윤슬(public/logo.svg). 이름 글자가 바로 옆에 있어 그림은 화면 읽기에서 숨깁니다. */}
+              <img src="/logo.svg" alt="" width={36} height={36} className="h-9 w-9" />
               <span className="font-title text-lg font-bold sm:text-xl">{BRAND.name}</span>
             </Link>
             <nav aria-label="주요 메뉴" className="flex gap-0.5 whitespace-nowrap text-[13px] font-semibold sm:gap-1 sm:text-sm">

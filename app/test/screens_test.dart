@@ -4,6 +4,7 @@ import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/brand.dart';
 import 'package:jeju_hanbakwi/screens/spots_screen.dart';
 import 'package:jeju_hanbakwi/widgets/card_scroller.dart';
+import 'package:jeju_hanbakwi/widgets/theme_icons.dart';
 
 import 'support.dart';
 
@@ -59,6 +60,26 @@ void main() {
     await tester.tap(find.byTooltip('다음 카드 보기'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('앞 카드 보기'), findsOneWidget);
+  });
+
+  testWidgets('홈: 스노쿨링·해녀 체험은 직접 그린 아이콘, 나머지 테마는 Material 아이콘', (tester) async {
+    await pumpApp(tester, FakeApi(spots: sample));
+    final snorkel = find.byWidgetPredicate((w) => w is ThemeIcon && w.theme == '스노쿨링');
+    final haenyeo = find.byWidgetPredicate((w) => w is ThemeIcon && w.theme == '해녀 체험');
+    expect(snorkel, findsWidgets);
+    expect(haenyeo, findsWidgets);
+    expect(find.descendant(of: snorkel.first, matching: find.byType(CustomPaint)), findsOneWidget);
+    expect(find.byIcon(Icons.anchor), findsNothing);
+  });
+
+  testWidgets('넓은 화면: 왼쪽 메뉴 위에 로고와 이름', (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(JejuApp(api: FakeApi(spots: sample)));
+    await tester.pump();
+    expect(find.byType(BrandLogo), findsOneWidget);
+    expect(find.text(Brand.name), findsWidgets);
   });
 
   testWidgets('홈: 바다 예보가 멈춰도 다른 칸은 보이고 공식 사이트로 안내한다', (tester) async {

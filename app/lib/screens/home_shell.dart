@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../brand.dart';
 import '../theme.dart';
+import '../widgets/theme_icons.dart';
 import 'home_screen.dart';
 import 'safety_screen.dart';
 import 'spots_screen.dart';
@@ -40,7 +41,13 @@ class HomeShell extends StatelessWidget {
                   backgroundColor: AppColors.surface,
                   leading: const Padding(
                     padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Text(Brand.name, style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary)),
+                    child: Column(
+                      children: [
+                        BrandLogo(size: 40),
+                        SizedBox(height: 6),
+                        Text(Brand.name, style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary)),
+                      ],
+                    ),
                   ),
                   destinations: [
                     for (final t in _tabs)

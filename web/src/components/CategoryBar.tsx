@@ -1,14 +1,16 @@
 // 아이콘 + 이름으로 된 테마 줄. 고른 테마는 아래에 검은 밑줄이 생깁니다. (숙소 예약 사이트의 카테고리 줄 느낌)
 // 테마 이름은 lib/water.ts 의 THEMES 와 같아야 하고, 아이콘이 없는 테마는 물결 아이콘을 씁니다.
 import Link from "next/link";
-import { Anchor, Baby, Fish, Sailboat, Shell, SquareParking, Waves, type LucideIcon } from "lucide-react";
+import { Baby, Fish, Sailboat, SquareParking, Waves } from "lucide-react";
+import { Haenyeo, SnorkelMask, type ThemeIcon } from "./ThemeIcons";
 
-const THEME_ICON: Record<string, LucideIcon> = {
+// 스노쿨링·해녀 체험은 lucide 에 맞는 그림이 없어 직접 그린 아이콘(ThemeIcons.tsx)을 씁니다.
+const THEME_ICON: Record<string, ThemeIcon> = {
   해수욕: Waves,
-  스노쿨링: Shell,
+  스노쿨링: SnorkelMask,
   아이와: Baby,
   "주차 편한": SquareParking,
-  "해녀 체험": Anchor,
+  "해녀 체험": Haenyeo,
   "카약·배 체험": Sailboat,
   "낚시 체험": Fish,
 };

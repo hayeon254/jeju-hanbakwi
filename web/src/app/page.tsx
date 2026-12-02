@@ -2,13 +2,14 @@
 // 배치는 숙소 예약 사이트처럼: 흰 바탕, 큰 사진 카드, 제목 옆 "›" 로 더 보기.
 import Image from "next/image";
 import Link from "next/link";
-import { Anchor, ChevronRight, Fish, LifeBuoy, Sailboat, type LucideIcon } from "lucide-react";
+import { ChevronRight, Fish, LifeBuoy, Sailboat } from "lucide-react";
 import { CardScroller } from "@/components/CardScroller";
 import { CategoryBar } from "@/components/CategoryBar";
 import { SeaTodayCard } from "@/components/SeaTodayCard";
 import { SearchBar } from "@/components/SearchBar";
 import { SpotCard } from "@/components/SpotCard";
 import { SpotMapView } from "@/components/SpotMapView";
+import { Haenyeo, type ThemeIcon } from "@/components/ThemeIcons";
 import { ErrorState, Notice } from "@/components/States";
 import { fetchSeaToday, fetchSpots } from "@/lib/api";
 import { BRAND } from "@/lib/brand";
@@ -16,8 +17,8 @@ import { groupByExperience } from "@/lib/experiences";
 import { POPULARITY_NOTE, THEMES, byPopularity, listHref, withCoords } from "@/lib/water";
 
 // 체험 종류별 아이콘. 꾸밈이라 화면 읽기 프로그램에서는 숨깁니다.
-const EXPERIENCE_ICON: Record<string, LucideIcon> = {
-  "해녀 체험": Anchor,
+const EXPERIENCE_ICON: Record<string, ThemeIcon> = {
+  "해녀 체험": Haenyeo,
   "카약·배 체험": Sailboat,
   "낚시 체험": Fish,
 };
@@ -141,7 +142,7 @@ export default async function HomePage() {
           <SectionTitle title="체험" />
           <div className="grid gap-4 md:grid-cols-3">
             {groupByExperience(spots).map(({ kind, spots: group }) => {
-              const Icon = EXPERIENCE_ICON[kind.theme] ?? Anchor;
+              const Icon = EXPERIENCE_ICON[kind.theme] ?? Haenyeo;
               return (
                 <article key={kind.theme} className="space-y-3 rounded-card border border-line p-5">
                   <h3 className="flex items-center gap-2 font-bold">
