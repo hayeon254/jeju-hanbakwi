@@ -105,6 +105,7 @@
 | `drive-seongsan-sehwa.jpg` | 성산세화해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/33/3355633_image2_1.jpg) |
 | `drive-pyoseon-road.jpg` | 표선해안도로 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/52/3528452_image2_1.jpg) |
 | `drive-gosan-ilgwa.jpg` | 고산일과해안도로 | Jjw | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Suwolbong_Volcanic_Deposits.JPG) |
+| `drive-sagye.jpg` | 사계해안도로 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sagye_Beach_02.jpg) |
 
-- 사계해안도로: 처음 고른 사진(관광공사 여행 기사 사진)은 자료에 이용 조건(공공누리 유형)이 비어 있어 넣지 않았습니다. 이용 조건이 확인된 사진을 다시 고르면 넣습니다.
+- 사계해안도로: 처음 고른 관광공사 여행 기사 사진은 이용 조건(공공누리 유형)이 비어 있어 쓰지 않고, 사용자가 위키미디어 사진(9번)으로 다시 골랐습니다.
 - 내비 검색 건수(`search_count`)는 확인하지 않아 비워 두었습니다(많이 찾는 곳 순서에서는 뒤에 옵니다).

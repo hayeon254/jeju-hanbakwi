@@ -8,7 +8,6 @@
 --   하귀애월·표선 해안도로도 자료의 좌표가 소수점 4자리라 10m 안팎 차이가 날 수 있습니다.
 -- 해안 드라이브는 물에 들어가는 곳이 아니라 level 은 기본값(beginner)이고, 화면은 난이도·수심·안전 요원 칸을 숨깁니다.
 -- 사진은 사용자가 곳마다 후보 10장 중에서 고른 것입니다(web/public/photos/drive-*.jpg, 출처는 docs/water-spots.md).
--- 사계해안도로는 고른 사진의 이용 조건이 자료에 없어 아직 비워 두었습니다("사진 준비 중").
 
 delete from public.spots where source = 'drive' and source_id not in ('sinchang', 'yongduam', 'dodu-rainbow', 'hagwi-aewol', 'jocheon-hamdeok', 'woljeong-road', 'seongsan-sehwa', 'pyoseon-road', 'sagye', 'gosan-ilgwa');
 
@@ -50,7 +49,7 @@ values
    '제주 남동쪽 표선 바닷가를 따라 표선해수욕장 쪽으로 이어지는 해안도로로, 바다를 아주 가까이서 볼 수 있습니다. 세화2리 해녀의집부터 당케포구까지는 올레 4코스의 휠체어 구간이라 길이 평탄합니다.',
    '표선 바다를 눈앞에 두고 한적하게 달려요.', array['드라이브']::text[], false,
    '남동쪽 해안', 'beginner', '', array['드라이브','올레 4코스','표선해수욕장']::text[], array[]::text[], '연중', array['걷는 사람·자전거가 있으니 천천히 달려요']::text[], false, '064-740-6000', 'https://www.ktriptips.com/kor/leisure/2704452', null, null, null, null, null, ''),
-  ('drive', 'sagye', '사계해안도로', '해안 드라이브', '서귀포시', '제주특별자치도 서귀포시 안덕면 사계리 일대', 33.2298, 126.3086, null, null, null,
+  ('drive', 'sagye', '사계해안도로', '해안 드라이브', '서귀포시', '제주특별자치도 서귀포시 안덕면 사계리 일대', 33.2298, 126.3086, '/photos/drive-sagye.jpg', 'Grapesurgeon · CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Sagye_Beach_02.jpg',
    '산방산이 있는 안덕면 사계리에서 송악산이 있는 대정읍 상모리까지 이어지는 해안도로입니다. 낮은 땅을 따라 달려 바다가 눈높이에 보이고, 형제섬과 멀리 마라도·가파도가 보입니다. 용머리해안과 사계 사람 발자국 화석 발견지(천연기념물)가 가까이 있고 노을도 아름답습니다.',
    '산방산과 송악산 사이, 형제섬을 보며 낮게 달려요.', array['드라이브']::text[], false,
    '남서쪽 해안', 'beginner', '', array['드라이브','노을 감상','용머리해안']::text[], array[]::text[], '연중 (해 질 녘 추천)', array['길가에 차를 세우지 말고 주차장을 이용해요','발자국 화석 발견지는 보호 구역이라 들어가지 않아요']::text[], false, '064-740-6000', 'https://www.ktriptips.com/kor/course/2717306', null, null, null, null, null, '좌표는 사계리 해안 공개 사진의 위치(대략)'),
