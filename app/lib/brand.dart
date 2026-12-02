@@ -1,0 +1,30 @@
+/// 서비스 이름과 화면 문구. 웹의 web/src/lib/brand.ts 와 같은 글을 씁니다. 바꿀 때는 둘 다 고치세요.
+class Brand {
+  static const String name = '윤슬 제주'; // 윤슬: 햇빛이나 달빛에 비쳐 반짝이는 잔물결
+  static const String tagline = '반짝이는 제주 바다 물놀이 길잡이';
+  static const String description = '에메랄드빛 해변부터 해녀·카약·낚시 체험까지, 제주 바다에서 놀기 좋은 곳을 골라 모았어요.';
+  static const String greeting = '오늘은 어느 바다가\n반짝일까요?';
+  static const String searchHint = '해변 이름, 지역, 물놀이 종류로 찾기';
+
+  // 수심·난이도 같은 안내 값이 진짜 측정값처럼 보이지 않게 화면에 항상 밝힙니다.
+  static const String sampleNotice =
+      '이름·주소·전화·시설은 공공 관광 정보에서 확인했고, 수심·난이도·주의 사항은 안내용 예시예요. 개장 기간과 물때는 방문 전에 꼭 확인하세요.';
+  static const String emptyTitle = '조건에 맞는 명소가 없어요';
+  static const String emptyHint = '지역이나 테마를 바꾸거나 검색어를 지워 보세요.';
+  static const String errorTitle = '명소 정보를 불러오지 못했어요';
+  static const String notFoundTitle = '명소를 찾을 수 없어요';
+
+  // 해녀 작업장·마을 어장·보호구역은 들어가거나 해산물을 가져가면 안 되는 곳이라, 필요한 곳에 작게 붙입니다.
+  static const String lookOnlyNotice = '해녀 작업장·마을 어장·보호구역은 눈으로만 봐 주세요. 들어가거나 해산물을 잡아 가져가면 안 돼요.';
+
+  // 모든 화면 맨 아래에 작게 씁니다.
+  static const String learningNotice = '학습용 결과물(공식 안내 아님)';
+
+  // 첫 화면 사진. 파일은 웹(web/public/photos)에 있고, 출처 표기는 꼭 함께 보여 줍니다.
+  static const String heroPhotoPath = '/photos/hero-seongsan-dawn.jpg';
+  static const String heroPhotoCredit = '배경 사진: 성산일출봉의 새벽 · Sukkim1996 · CC BY-SA 4.0';
+  static const String heroPhotoSource = 'https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg';
+
+  static const String popularityNote =
+      '한국관광 데이터랩 인기 관광지 Top100 의 T map 내비게이션 검색 건수(2025년 1~12월) 순서예요. 순위권 밖인 곳은 뒤에 와요.';
+}

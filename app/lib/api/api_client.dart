@@ -1,0 +1,80 @@
+// 서버와 통하는 유일한 문: 화면과 컨트롤러는 http 를 직접 부르지 않고 여기 메서드만 씁니다.
+// 새 서버 주소를 쓰려면 docs/api.md 를 먼저 고치고 이 파일에 메서드를 하나 더하세요.
+
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../config.dart';
+import '../models/sea.dart';
+import '../models/spot.dart';
+
+/// 서버가 돌려준 오류(또는 서버에 닿지 못한 상황)를 한국어 메시지로 담습니다.
+class ApiException implements Exception {
+  final String message;
+  final int? statusCode; // 서버에 닿지 못했으면 null
+
+  const ApiException(this.message, {this.statusCode});
+
+  bool get isNotFound => statusCode == 404;
+
+  @override
+  String toString() => message;
+}
+
+/// 서버(FastAPI)와 통하는 **유일한 문**. docs/api.md 의 주소를 하나씩 메서드로 만들었습니다.
+/// 서버 오류는 모두 한국어 메시지를 담은 [ApiException] 으로 바뀌어 나옵니다.
+/// [client] 를 밖에서 넣을 수 있게 해 두면 테스트에서 가짜 서버를 꽂을 수 있습니다.
+class ApiClient {
+  final http.Client _client;
+  final String baseUrl;
+
+  ApiClient({http.Client? client, String? baseUrl})
+      : _client = client ?? http.Client(),
+        baseUrl = baseUrl ?? Config.apiUrl;
+
+  /// 명소 전체. 웹(lib/api.ts)과 같이 한 번에(최대 50곳) 받아 화면에서 거릅니다.
+  /// 명소가 수십 곳뿐이라 조건마다 서버를 다시 부르는 것보다 빠르고 단순합니다.
+  Future<List<Spot>> getSpots() async {
+    final json = await _get('/spots', query: {'size': '50'}) as Map<String, dynamic>;
+    return (json['items'] as List).map((e) => Spot.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<Spot> getSpot(int id) async => Spot.fromJson(await _get('/spots/$id') as Map<String, dynamic>);
+
+  /// 오늘의 제주 바다. 예보 서비스가 멈추면 서버가 503 을 줍니다.
+  Future<SeaToday> getSeaToday() async => SeaToday.fromJson(await _get('/sea/today') as Map<String, dynamic>);
+
+  // ---- 공통 처리 ----
+
+  Future<dynamic> _get(String path, {Map<String, String>? query}) async {
+    final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
+    final http.Response response;
+    try {
+      response = await _client.get(uri, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 30));
+    } catch (_) {
+      // 서버가 꺼져 있거나 주소가 틀린 경우. 앱이 죽지 않고 안내 문구를 보여 주게 합니다.
+      throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    }
+
+    // 한글이 깨지지 않도록 바이트를 직접 UTF-8 로 풉니다.
+    final text = utf8.decode(response.bodyBytes);
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return jsonDecode(text);
+    }
+    throw ApiException(_detailOf(text, response.statusCode), statusCode: response.statusCode);
+  }
+
+  /// 오류 본문 `{detail: "..."}` 에서 설명을 꺼냅니다. 모양이 다르면 기본 문구.
+  String _detailOf(String text, int status) {
+    try {
+      final json = jsonDecode(text);
+      if (json is Map && json['detail'] is String) return json['detail'] as String;
+    } catch (_) {}
+    if (status == 404) return '찾을 수 없어요.';
+    if (status == 503) return '지금은 이 기능을 쓸 수 없어요. 잠시 후 다시 시도해 주세요.';
+    return '문제가 생겼어요. (오류 $status)';
+  }
+
+  void close() => _client.close();
+}

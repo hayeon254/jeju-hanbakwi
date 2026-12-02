@@ -1,0 +1,38 @@
+name: jeju_hanbakwi
+description: "윤슬 제주 — 제주 바다 물놀이 길잡이 앱"
+# pub.dev 에 실수로 올리지 않게 막습니다.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  # 서버(api)를 부를 때만 씁니다. 부르는 곳은 lib/api/api_client.dart 하나뿐입니다.
+  http: ^1.6.0
+  # OpenStreetMap 지도(키 필요 없음)
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  # 물때·날씨 공식 사이트, 전화 걸기, 사진 원본을 바깥 앱으로 여는 데 씁니다.
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # 한글 글꼴을 앱에 함께 넣습니다. (이유는 assets/fonts/README.md)
+  fonts:
+    - family: Pretendard
+      fonts:
+        - asset: assets/fonts/Pretendard-Regular.otf
+        - asset: assets/fonts/Pretendard-Bold.otf
+          weight: 700

@@ -1,0 +1,95 @@
+import 'package:flutter/material.dart';
+
+import '../models/spot.dart';
+import '../theme.dart';
+import '../water.dart';
+import 'spot_image.dart';
+
+/// 명소 카드: 큰 정사각 사진 + 아래에 이름·난이도, 지역·해안, 한 줄 소개, 내비 검색 건수.
+/// 웹의 SpotCard 처럼 테두리 없이 사진 모서리만 둥글게 하고, 사진 왼쪽 위에 꼬리표를 붙입니다.
+class SpotCard extends StatelessWidget {
+  const SpotCard({super.key, required this.spot, required this.onTap});
+  final Spot spot;
+  final VoidCallback onTap;
+
+  /// 사진 아래 글 네 줄이 차지하는 높이(여유 포함). 카드 높이 = 카드 폭(정사각 사진) + 이 값.
+  static const double textHeight = 104;
+
+  @override
+  Widget build(BuildContext context) {
+    final badge = cardBadge(spot);
+    const muted = TextStyle(color: AppColors.muted, fontSize: 13);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppRadius.card),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(
+            aspectRatio: 1,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.card),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  SpotImage(spot: spot),
+                  if (badge != null)
+                    Positioned(
+                      left: 10,
+                      top: 10,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface.withValues(alpha: 0.95),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                        ),
+                        child: Text(badge, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Text(
+                  spot.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                levelLabel[spot.level] ?? '',
+                style: const TextStyle(color: AppColors.secondary, fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+          Text('${spot.area} · ${spot.coast}', maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+          Text(spot.oneLiner, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+          if (spot.searchCount != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text.rich(
+                TextSpan(
+                  text: '내비 검색 ',
+                  children: [
+                    TextSpan(
+                      text: formatSearchCount(spot.searchCount!),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const TextSpan(text: '건 (2025)'),
+                  ],
+                ),
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

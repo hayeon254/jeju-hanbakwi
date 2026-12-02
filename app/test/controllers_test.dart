@@ -1,0 +1,98 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/controllers/sea_controller.dart';
+import 'package:jeju_hanbakwi/controllers/spot_detail_controller.dart';
+import 'package:jeju_hanbakwi/controllers/spots_controller.dart';
+
+import 'support.dart';
+
+final sample = [
+  spotOf(id: 1, title: '곽지해수욕장', extra: {'search_count': 100}),
+  spotOf(id: 2, title: '논짓물', extra: {'area': '서귀포시', 'theme_tags': ['아이와'], 'search_count': 900}),
+  spotOf(id: 3, title: '하도 해녀', extra: {'category': '물놀이 체험', 'theme_tags': ['해녀 체험']}),
+];
+
+void main() {
+  group('SpotsController', () {
+    test('한 번 받아 두고 조건이 바뀌면 서버를 다시 부르지 않고 거른다', () async {
+      final api = FakeApi(spots: sample);
+      final c = SpotsController(api: api);
+      await c.load();
+      expect(c.visible, hasLength(3));
+
+      c.setCity('서귀포시');
+      expect(c.visible.map((s) => s.id), [2]);
+      c.toggleTheme('아이와');
+      expect(c.visible.map((s) => s.id), [2]);
+      c.toggleTheme('아이와'); // 다시 누르면 풀림
+      expect(c.theme, isNull);
+      c.setQuery('  없는곳 ');
+      expect(c.visible, isEmpty);
+      expect(api.spotCalls, 1);
+    });
+
+    test('홈에서 넘어올 때는 앞의 조건을 지우고 새 조건만 건다', () async {
+      final c = SpotsController(api: FakeApi(spots: sample));
+      await c.load();
+      c.setCity('제주시');
+      c.setQuery('곽지');
+      c.showOnly(theme: '해녀 체험');
+      expect((c.city, c.query, c.theme), (null, '', '해녀 체험'));
+      expect(c.visible.map((s) => s.id), [3]);
+    });
+
+    test('많이 찾는 곳은 검색 건수 순', () async {
+      final c = SpotsController(api: FakeApi(spots: sample));
+      await c.load();
+      expect(c.popular.map((s) => s.id), [2, 1, 3]);
+    });
+
+    test('서버가 꺼져 있으면 오류 문구를 담고 멈추지 않는다', () async {
+      final c = SpotsController(api: FakeApi(failSpots: true));
+      await c.load();
+      expect(c.loading, isFalse);
+      expect(c.error, contains('서버에 연결할 수 없어요'));
+      expect(c.visible, isEmpty);
+    });
+
+    test('화면이 닫힌 뒤 응답이 와도 오류가 나지 않는다', () async {
+      final c = SpotsController(api: FakeApi(spots: sample));
+      final future = c.load();
+      c.dispose();
+      await future;
+    });
+  });
+
+  group('SeaController', () {
+    test('예보를 받으면 sea, 못 받으면 error', () async {
+      final ok = SeaController(api: FakeApi());
+      await ok.load();
+      expect(ok.sea?.areas.single.area, '제주시 앞바다');
+
+      final down = SeaController(api: FakeApi(failSea: true));
+      await down.load();
+      expect(down.sea, isNull);
+      expect(down.error, isNotNull);
+    });
+  });
+
+  group('SpotDetailController', () {
+    test('누른 카드 자료를 먼저 보여 주고 서버 값으로 바꾼다', () async {
+      final fresh = spotOf(id: 1, title: '서버의 최신 이름');
+      final c = SpotDetailController(api: FakeApi(spots: [fresh]), spotId: 1, initial: sample.first);
+      expect(c.spot?.title, '곽지해수욕장');
+      await c.load();
+      expect(c.spot?.title, '서버의 최신 이름');
+    });
+
+    test('404 는 notFound, 그 밖의 실패는 error', () async {
+      final missing = SpotDetailController(api: FakeApi(missingIds: {9}), spotId: 9);
+      await missing.load();
+      expect((missing.notFound, missing.error), (true, null));
+
+      final down = SpotDetailController(api: FakeApi(failSpots: true), spotId: 1);
+      await down.load();
+      expect(down.notFound, isFalse);
+      expect(down.error, isNotNull);
+    });
+  });
+}
