@@ -90,22 +90,43 @@ class _SnorkelMaskPainter extends _LinePainter {
   }
 }
 
-/// 해녀: 물안경 쓴 머리가 물 위로 나오고, 옆에 물에 반쯤 뜬 둥근 테왁(해녀가 붙잡는 부표).
+/// 해녀: 동그란 얼굴, 이마 위에 올린 동그란 수경(빗금 = 유리 반짝임), 앞머리, 눈썹, 웃는 입.
 class _HaenyeoPainter extends _LinePainter {
   _HaenyeoPainter(super.color);
 
   @override
   void draw(Canvas canvas, Paint stroke) {
-    canvas.drawCircle(const Offset(7, 9.6), 3.6, stroke);
-    canvas.drawRRect(RRect.fromLTRBR(4.2, 8.2, 9.8, 10.8, const Radius.circular(1.3)), stroke);
-    final float = Path()
-      ..moveTo(13, 14)
-      ..arcToPoint(const Offset(21, 14), radius: const Radius.circular(4));
-    canvas.drawPath(float, stroke);
-    canvas.drawLine(const Offset(13.6, 12), const Offset(20.4, 12), stroke);
-    canvas.drawLine(const Offset(10.4, 12.3), const Offset(13.2, 12.8), stroke);
-    canvas.drawPath(_wave(2, 14.5, 4.5, 1.5, 4), stroke);
-    canvas.drawPath(_wave(4, 19, 4, 1.4, 3), stroke);
+    canvas.drawCircle(const Offset(12, 12.6), 9.4, stroke);
+    // 앞머리: 양옆으로 내려오는 선
+    final hair = Path()
+      ..moveTo(4.6, 15.4)
+      ..quadraticBezierTo(5.2, 10.6, 9, 9.6)
+      ..moveTo(15, 9.6)
+      ..quadraticBezierTo(18.8, 10.6, 19.4, 15.4);
+    canvas.drawPath(hair, stroke);
+    // 이마 위 수경과 유리 반짝임
+    canvas.drawOval(Rect.fromCenter(center: const Offset(12, 7.4), width: 8.6, height: 6), stroke);
+    canvas.drawLine(const Offset(10.3, 9.2), const Offset(12.9, 5.8), stroke);
+    canvas.drawLine(const Offset(12.9, 9.6), const Offset(14.5, 7.5), stroke);
+    // 눈썹
+    final brows = Path()
+      ..moveTo(8.4, 12.9)
+      ..quadraticBezierTo(9.4, 12.1, 10.4, 12.9)
+      ..moveTo(13.6, 12.9)
+      ..quadraticBezierTo(14.6, 12.1, 15.6, 12.9);
+    canvas.drawPath(brows, stroke);
+    // 눈: 선 굵기만 한 점
+    final dot = Paint()..color = color;
+    canvas.drawCircle(const Offset(9.4, 14.6), stroke.strokeWidth / 2, dot);
+    canvas.drawCircle(const Offset(14.6, 14.6), stroke.strokeWidth / 2, dot);
+    // 살짝 벌린 웃는 입
+    final mouth = Path()
+      ..moveTo(10.9, 17)
+      ..lineTo(13.1, 17)
+      ..quadraticBezierTo(12.9, 18.6, 12, 18.6)
+      ..quadraticBezierTo(11.1, 18.6, 10.9, 17)
+      ..close();
+    canvas.drawPath(mouth, stroke);
   }
 }
 
