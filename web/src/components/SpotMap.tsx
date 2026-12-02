@@ -38,6 +38,25 @@ function markerIcon(number: number | null, label: string, selected: boolean, exp
   });
 }
 
+// 지도를 움직여도 이 네모(제주도 + 우도·마라도와 둘레 바다) 밖으로는 나가지 않습니다. 앱 spot_map.dart 의 jejuBounds 와 같습니다.
+const JEJU_BOUNDS = L.latLngBounds([32.95, 126.0], [33.75, 127.1]);
+// 가장 멀리 줄였을 때 보이는 범위: 제주도 땅 전체. 이보다 더 줄이면 육지·바다만 넓게 보여서 막습니다.
+const JEJU_LAND = L.latLngBounds([33.1, 126.15], [33.57, 126.98]);
+
+// 지도 크기(휴대폰·넓은 화면)에 맞춰 "제주도 전체가 딱 보이는 단계"를 가장 작은 확대 단계로 정합니다.
+function KeepInJeju() {
+  const map = useMap();
+  useEffect(() => {
+    const update = () => map.setMinZoom(map.getBoundsZoom(JEJU_LAND, false));
+    update();
+    map.on("resize", update);
+    return () => {
+      map.off("resize", update);
+    };
+  }, [map]);
+  return null;
+}
+
 // 점이 여러 개면 전부 보이도록 지도 범위를 맞춥니다.
 function FitBounds({ spots }: { spots: MapSpot[] }) {
   const map = useMap();
@@ -73,6 +92,13 @@ export default function SpotMap({ spots, numbered = false, selectedId, className
       zoom={zoom}
       scrollWheelZoom
       wheelPxPerZoomLevel={90}
+      // 확대 단계를 0.5씩: 제주도 전체가 딱 맞는 크기를 고를 수 있게 합니다.
+      zoomSnap={0.5}
+      zoomDelta={0.5}
+      maxZoom={17}
+      // maxBoundsViscosity 1: 끌어도 제주 범위 밖으로 한 치도 밀리지 않게 합니다(0 이면 밀렸다 돌아옴).
+      maxBounds={JEJU_BOUNDS}
+      maxBoundsViscosity={1}
       fadeAnimation={false}
       className={`z-0 rounded-card ${className}`}
     >
@@ -80,6 +106,7 @@ export default function SpotMap({ spots, numbered = false, selectedId, className
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
+      <KeepInJeju />
       <FitBounds spots={spots} />
       {spots.map((spot, index) => (
         <Marker

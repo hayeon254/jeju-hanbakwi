@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/brand.dart';
 import 'package:jeju_hanbakwi/screens/spots_screen.dart';
+import 'package:jeju_hanbakwi/widgets/card_scroller.dart';
 
 import 'support.dart';
 
@@ -42,7 +43,22 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('많이 찾는 곳'), 300, scrollable: mainScroll);
     expect(find.text('많이 찾는 곳'), findsOneWidget);
+    await tester.scrollUntilVisible(find.byType(CardScroller), 300, scrollable: mainScroll);
     expect(find.textContaining('12.2만', findRichText: true), findsWidgets);
+  });
+
+  testWidgets('홈: 많이 찾는 곳은 화살표로 넘기고, 처음에는 앞 화살표가 없다', (tester) async {
+    await pumpApp(tester, FakeApi(spots: sample));
+    await tester.scrollUntilVisible(find.text('많이 찾는 곳'), 300, scrollable: mainScroll);
+    await tester.scrollUntilVisible(find.byType(CardScroller), 300, scrollable: mainScroll);
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('다음 카드 보기'), findsOneWidget);
+    expect(find.byTooltip('앞 카드 보기'), findsNothing);
+
+    await tester.tap(find.byTooltip('다음 카드 보기'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('앞 카드 보기'), findsOneWidget);
   });
 
   testWidgets('홈: 바다 예보가 멈춰도 다른 칸은 보이고 공식 사이트로 안내한다', (tester) async {

@@ -24,6 +24,9 @@ class SpotMap extends StatelessWidget {
   // 제주도 한가운데쯤
   static const _jejuCenter = LatLng(33.37, 126.55);
 
+  /// 지도를 움직이거나 줄여도 이 네모(제주도 + 우도·마라도와 둘레 바다) 밖은 보이지 않게 합니다. 웹 SpotMap 의 JEJU_BOUNDS 와 같습니다.
+  static final jejuBounds = LatLngBounds(const LatLng(32.95, 126.0), const LatLng(33.75, 127.1));
+
   @override
   Widget build(BuildContext context) {
     // 좌표가 없는 곳은 지도에 그릴 수 없으니 뺍니다.
@@ -37,6 +40,19 @@ class SpotMap extends StatelessWidget {
         options: MapOptions(
           initialCenter: single ? LatLng(points.first.lat!, points.first.lng!) : _jejuCenter,
           initialZoom: single ? 12.5 : 9.2,
+          // 점이 여럿이면 첫 화면을 점들에 맞춥니다. 화면이 넓어도 첫 화면이 제주 범위 안에 들어가야
+          // 아래 cameraConstraint 가 지도를 멈춰 세우지 않습니다.
+          initialCameraFit: points.length > 1
+              ? CameraFit.coordinates(
+                  coordinates: [for (final s in points) LatLng(s.lat!, s.lng!)],
+                  padding: const EdgeInsets.all(28),
+                  maxZoom: 13,
+                )
+              : null,
+          // 화면 가장자리가 제주 범위를 넘으려 하면 더 끌거나 줄이지 못하게 막습니다(제주 밖으로 나가지 않기).
+          cameraConstraint: CameraConstraint.contain(bounds: jejuBounds),
+          minZoom: 8,
+          maxZoom: 17,
           interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
         ),
         children: [

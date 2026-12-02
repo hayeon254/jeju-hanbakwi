@@ -4,6 +4,13 @@ class Brand {
   static const String tagline = '반짝이는 제주 바다 물놀이 길잡이';
   static const String description = '에메랄드빛 해변부터 해녀·카약·낚시 체험까지, 제주 바다에서 놀기 좋은 곳을 골라 모았어요.';
   static const String greeting = '오늘은 어느 바다가\n반짝일까요?';
+
+  /// 첫 화면 소개 글: 문단 2개, 문단마다 끊어도 되는 구절들. (웹 brand.ts 의 descriptionParagraphs 와 같은 글)
+  /// 문단이 한 줄에 들어가면 한 줄로, 넘치면 구절 경계에서만 줄을 바꿉니다(hero_text.dart).
+  static const List<List<String>> descriptionParagraphs = [
+    ['에메랄드빛 해변부터', '해녀·카약·낚시 체험까지,'],
+    ['제주 바다에서 놀기 좋은 곳을', '골라 모았어요.'],
+  ];
   static const String searchHint = '해변 이름, 지역, 물놀이 종류로 찾기';
 
   // 수심·난이도 같은 안내 값이 진짜 측정값처럼 보이지 않게 화면에 항상 밝힙니다.

@@ -3,6 +3,9 @@ export const BRAND = {
   name: "윤슬 제주", // 윤슬: 햇빛이나 달빛에 비쳐 반짝이는 잔물결
   tagline: "반짝이는 제주 바다 물놀이 길잡이",
   description: "에메랄드빛 해변부터 해녀·카약·낚시 체험까지, 제주 바다에서 놀기 좋은 곳을 골라 모았어요.",
+  // 첫 화면에서는 소개 글을 두 문단으로 끊어 보여 줍니다. 문단 안의 줄 바꿈은 화면 폭에 맞춰 단어 단위로 고르게 됩니다.
+  // (앱 brand.dart 의 descriptionParagraphs 와 같은 글이어야 합니다)
+  descriptionParagraphs: ["에메랄드빛 해변부터 해녀·카약·낚시 체험까지,", "제주 바다에서 놀기 좋은 곳을 골라 모았어요."],
   greeting: "오늘은 어느 바다가 반짝일까요?",
   searchLabel: "어디로 갈까요?",
   searchPlaceholder: "해변 이름, 지역, 물놀이 종류로 찾기",

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Anchor, ChevronRight, Fish, LifeBuoy, Sailboat, type LucideIcon } from "lucide-react";
+import { CardScroller } from "@/components/CardScroller";
 import { CategoryBar } from "@/components/CategoryBar";
 import { SeaTodayCard } from "@/components/SeaTodayCard";
 import { SearchBar } from "@/components/SearchBar";
@@ -68,8 +69,15 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/45" aria-hidden="true" />
         <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-4 px-5 pb-12 pt-16 text-center text-white md:pb-16 md:pt-24">
           <p className="rounded-pill bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">{BRAND.tagline}</p>
-          <h1 className="text-3xl font-extrabold tracking-tight drop-shadow md:text-5xl">{BRAND.greeting}</h1>
-          <p className="max-w-xl text-sm opacity-95 drop-shadow md:text-base">{BRAND.description}</p>
+          <h1 className="break-keep text-balance text-3xl font-extrabold tracking-tight drop-shadow md:text-5xl">{BRAND.greeting}</h1>
+          {/* 소개 글은 문단마다 한 덩어리로. break-keep: 낱말 중간에서 끊지 않기, text-balance: 줄 길이를 고르게 */}
+          <div className="max-w-xl space-y-0.5 text-sm leading-relaxed opacity-95 drop-shadow md:text-base">
+            {BRAND.descriptionParagraphs.map((line) => (
+              <p key={line} className="break-keep text-balance">
+                {line}
+              </p>
+            ))}
+          </div>
           <div className="mt-2 w-full max-w-xl text-left">
             <SearchBar />
           </div>
@@ -96,17 +104,17 @@ export default async function HomePage() {
             <SpotMapView spots={result.data} numbered className="h-[420px] md:h-[520px]" />
           </section>
 
-          {/* 많이 찾는 곳: 카드를 가로로 넘겨 봅니다(휴대폰에서는 손가락으로 밀기) */}
+          {/* 많이 찾는 곳: 카드를 가로로 넘겨 봅니다(양옆 화살표, 또는 휴대폰에서 손가락으로 밀기) */}
           <section className="space-y-3">
             <SectionTitle title="많이 찾는 곳" href="/spots" more="전체 보기" />
             <p className="text-xs text-muted">{POPULARITY_NOTE}</p>
-            <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 md:-mx-8 md:px-8">
+            <CardScroller label="많이 찾는 곳">
               {popular.map((spot) => (
                 <div key={spot.id} className="w-60 shrink-0 snap-start sm:w-64">
                   <SpotCard spot={spot} />
                 </div>
               ))}
-            </div>
+            </CardScroller>
           </section>
         </>
       ) : (

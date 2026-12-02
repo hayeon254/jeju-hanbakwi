@@ -5,9 +5,11 @@ import '../brand.dart';
 import '../config.dart';
 import '../controllers/sea_controller.dart';
 import '../controllers/spots_controller.dart';
+import '../hero_text.dart';
 import '../models/spot.dart';
 import '../theme.dart';
 import '../water.dart';
+import '../widgets/card_scroller.dart';
 import '../widgets/links.dart';
 import '../widgets/sea_today_card.dart';
 import '../widgets/spot_card.dart';
@@ -103,18 +105,13 @@ class _HomeScreenState extends State<HomeScreen> {
       SectionTitle('많이 찾는 곳', onMore: () => scope.openSpots()),
       const Text(Brand.popularityNote, style: TextStyle(fontSize: 12, color: AppColors.muted)),
       const SizedBox(height: 12),
-      // 카드를 가로로 넘겨 봅니다(손가락으로 밀기).
-      SizedBox(
+      // 카드를 가로로 넘겨 봅니다(양옆 화살표, 또는 손가락으로 밀기). 화살표는 정사각 사진(220)의 가운데에.
+      CardScroller(
         height: 220 + SpotCard.textHeight,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemCount: spots.popular.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 16),
-          itemBuilder: (context, i) => SizedBox(
-            width: 220,
-            child: SpotCard(spot: spots.popular[i], onTap: () => _openDetail(spots.popular[i])),
-          ),
-        ),
+        itemWidth: 220,
+        arrowTop: 110,
+        itemCount: spots.popular.length,
+        itemBuilder: (context, i) => SpotCard(spot: spots.popular[i], onTap: () => _openDetail(spots.popular[i])),
       ),
     ];
   }
@@ -170,11 +167,7 @@ class _Hero extends StatelessWidget {
                   style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800, height: 1.3),
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  Brand.description,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white, fontSize: 14, height: 1.5),
-                ),
+                const _HeroDescription(),
                 const SizedBox(height: 18),
                 SearchPill(controller: search, hint: Brand.searchHint, onSubmitted: onSearch),
               ],
@@ -187,6 +180,39 @@ class _Hero extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// 소개 글 두 문단. 문단이 한 줄에 들어가는지 실제 글자 폭으로 재어 보고, 넘치면 구절 경계에서만 줄을 바꿉니다.
+class _HeroDescription extends StatelessWidget {
+  const _HeroDescription();
+
+  static const _style = TextStyle(color: Colors.white, fontSize: 14, height: 1.5);
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        bool fits(String line) {
+          final painter = TextPainter(
+            text: TextSpan(text: line, style: _style),
+            textDirection: TextDirection.ltr,
+            textScaler: scaler,
+            maxLines: 1,
+          )..layout(maxWidth: constraints.maxWidth);
+          final ok = !painter.didExceedMaxLines;
+          painter.dispose();
+          return ok;
+        }
+
+        return Text(
+          fitParagraphs(Brand.descriptionParagraphs, fits).join('\n'),
+          textAlign: TextAlign.center,
+          style: _style,
+        );
+      },
     );
   }
 }
