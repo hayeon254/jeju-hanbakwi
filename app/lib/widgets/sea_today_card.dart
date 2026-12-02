@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../controllers/sea_controller.dart';
 import '../models/sea.dart';
@@ -35,7 +36,7 @@ class SeaTodayCard extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.end,
                 spacing: 8,
                 children: [
-                  const Text('오늘의 제주 바다', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                  const Text('오늘의 제주 바다', style: TextStyle(fontFamily: AppFonts.title, fontSize: 20, fontWeight: FontWeight.w700)),
                   if (sea != null)
                     Text(
                       '${sea.updatedAt.replaceFirst('T', ' ')} 기준',
@@ -91,11 +92,11 @@ class _Unavailable extends StatelessWidget {
 }
 
 const _weatherIcon = {
-  'sun': Icons.wb_sunny_outlined,
-  'cloud': Icons.cloud_outlined,
-  'rain': Icons.umbrella_outlined,
-  'snow': Icons.ac_unit,
-  'fog': Icons.foggy,
+  'sun': LucideIcons.sun,
+  'cloud': LucideIcons.cloud,
+  'rain': LucideIcons.cloudRain,
+  'snow': LucideIcons.cloudSnow,
+  'fog': LucideIcons.cloudFog,
 };
 
 class _AreaPanel extends StatelessWidget {
@@ -114,21 +115,21 @@ class _AreaPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(area.area, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+          Text(area.area, style: const TextStyle(fontFamily: AppFonts.title, fontWeight: FontWeight.w700, fontSize: 16)),
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: _Row(
-                  icon: _weatherIcon[area.weatherIcon] ?? Icons.cloud_outlined,
+                  icon: _weatherIcon[area.weatherIcon] ?? LucideIcons.cloud,
                   label: '날씨',
                   value: '${area.weatherLabel} ${area.temp}°',
                 ),
               ),
               Expanded(
                 child: _Row(
-                  icon: Icons.air,
+                  icon: LucideIcons.wind,
                   label: '바람',
                   value: '${area.windDirection}풍 ${area.windSpeed}m/s',
                   sub: '${area.windLevel} · 순간 ${area.windGust}m/s',
@@ -138,7 +139,7 @@ class _AreaPanel extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _Row(
-            icon: Icons.waves,
+            icon: LucideIcons.waves,
             label: '파도',
             value: '${area.waveHeight}m',
             sub: '${area.waveLevel} · 주기 ${area.wavePeriod}초',

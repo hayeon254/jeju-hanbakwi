@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
 import '../amenities.dart';
 import '../app_scope.dart';
@@ -76,18 +78,18 @@ class _DetailBody extends StatelessWidget {
     final drive = isDrive(spot);
     final season = spot.season.isEmpty ? '정보 없음' : spot.season;
     final highlights = drive
-        ? [(icon: Icons.calendar_month_outlined, label: '추천 시간', value: season)]
+        ? [(icon: LucideIcons300.calendarDays, label: '추천 시간', value: season)]
         : [
-            (icon: Icons.speed, label: '난이도', value: levelLabel[spot.level] ?? spot.level),
-            (icon: Icons.waves, label: '수심', value: spot.depth.isEmpty ? '정보 없음' : spot.depth),
-            (icon: Icons.support, label: '안전 요원', value: spot.officialBeach ? '개장 기간에 있음' : '없음'),
-            (icon: Icons.calendar_month_outlined, label: '시기', value: season),
+            (icon: LucideIcons300.gauge, label: '난이도', value: levelLabel[spot.level] ?? spot.level),
+            (icon: LucideIcons300.waves, label: '수심', value: spot.depth.isEmpty ? '정보 없음' : spot.depth),
+            (icon: LucideIcons300.lifeBuoy, label: '안전 요원', value: spot.officialBeach ? '개장 기간에 있음' : '없음'),
+            (icon: LucideIcons300.calendarDays, label: '시기', value: season),
           ];
     final recommends = recommendFor(spot);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
       children: [
-        Text(spot.title, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+        Text(spot.title, style: const TextStyle(fontFamily: AppFonts.title, fontSize: 26, fontWeight: FontWeight.w800)),
         Text('${spot.category} · ${spot.area} · ${spot.coast}', style: const TextStyle(color: AppColors.muted)),
         const SizedBox(height: 14),
         ClipRRect(
@@ -103,7 +105,7 @@ class _DetailBody extends StatelessWidget {
                 : Text('사진: ${spot.imageCredit}', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
           ),
         const SizedBox(height: 14),
-        Text(spot.oneLiner, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+        Text(spot.oneLiner, style: const TextStyle(fontFamily: AppFonts.title, fontSize: 19, fontWeight: FontWeight.w700)),
         const _Divider(),
         // 핵심 네 가지: 아이콘 + 이름 + 값
         for (final h in highlights)
@@ -141,7 +143,7 @@ class _DetailBody extends StatelessWidget {
         const _Heading('소개'),
         Text(spot.overview, style: const TextStyle(height: 1.6)),
         const _Divider(),
-        const _Heading('안전 정보', icon: Icons.warning_amber_rounded),
+        const _Heading('안전 정보', icon: LucideIcons.triangleAlert),
         for (final caution in spot.cautions)
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
@@ -190,10 +192,10 @@ class _Amenities extends StatelessWidget {
   final Spot spot;
 
   static const icons = {
-    'parking': Icons.local_parking,
-    'toilet': Icons.wc,
-    'shower': Icons.shower_outlined,
-    'store': Icons.storefront_outlined,
+    'parking': LucideIcons300.car,
+    'toilet': LucideIcons300.toilet,
+    'shower': LucideIcons.showerHead,
+    'store': LucideIcons.store,
   };
 
   @override
@@ -276,7 +278,7 @@ class _BasicInfoCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('기본 정보', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            const Text('기본 정보', style: TextStyle(fontFamily: AppFonts.title, fontSize: 17, fontWeight: FontWeight.w700)),
             const SizedBox(height: 10),
             for (final (label, value) in rows)
               Padding(
@@ -293,7 +295,7 @@ class _BasicInfoCard extends StatelessWidget {
               const SizedBox(height: 8),
               FilledButton.icon(
                 onPressed: () => openLink(context, 'tel:${spot.phone}'),
-                icon: const Icon(Icons.call),
+                icon: const Icon(LucideIcons.phone),
                 label: const Text('전화로 문의하기'),
               ),
             ],
@@ -323,7 +325,7 @@ class _RecommendChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.check, size: 16, color: AppColors.secondary),
+          const Icon(LucideIcons.check, size: 16, color: AppColors.secondary),
           const SizedBox(width: 6),
           Flexible(child: Text(text, style: const TextStyle(fontSize: 14))),
         ],
@@ -344,7 +346,7 @@ class _Heading extends StatelessWidget {
       child: Row(
         children: [
           if (icon != null) ...[Icon(icon, color: AppColors.alert, size: 22), const SizedBox(width: 6)],
-          Text(text, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
+          Text(text, style: const TextStyle(fontFamily: AppFonts.title, fontSize: 19, fontWeight: FontWeight.w700)),
         ],
       ),
     );

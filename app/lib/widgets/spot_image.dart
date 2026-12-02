@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../config.dart';
 import '../models/spot.dart';
@@ -55,7 +56,7 @@ class FallbackArt extends StatelessWidget {
           colors: [AppColors.seaPale, AppColors.sea],
         ),
       ),
-      child: Center(child: Icon(Icons.waves, size: iconSize, color: Colors.white.withValues(alpha: 0.9))),
+      child: Center(child: Icon(LucideIcons.waves, size: iconSize, color: Colors.white.withValues(alpha: 0.9))),
     );
   }
 }

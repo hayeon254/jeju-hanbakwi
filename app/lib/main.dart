@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'api/api_client.dart';
 import 'app.dart';
+import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,8 +16,10 @@ Future<void> main() async {
 }
 
 Future<void> _loadFonts() async {
-  final loader = FontLoader('Pretendard')
-    ..addFont(rootBundle.load('assets/fonts/Pretendard-Regular.otf'))
-    ..addFont(rootBundle.load('assets/fonts/Pretendard-Bold.otf'));
-  await loader.load();
+  // 웹과 같은 글꼴: 본문 고운돋움, 제목 고운바탕
+  final body = FontLoader(AppFonts.body)..addFont(rootBundle.load('assets/fonts/GowunDodum-Regular.ttf'));
+  final title = FontLoader(AppFonts.title)
+    ..addFont(rootBundle.load('assets/fonts/GowunBatang-Regular.ttf'))
+    ..addFont(rootBundle.load('assets/fonts/GowunBatang-Bold.ttf'));
+  await Future.wait([body.load(), title.load()]);
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../brand.dart';
 import '../theme.dart';
@@ -43,7 +44,7 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off, size: 48, color: AppColors.muted),
+            const Icon(LucideIcons.cloudOff, size: 48, color: AppColors.muted),
             const SizedBox(height: 12),
             Text(title, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
@@ -72,7 +73,7 @@ class EmptyView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.search_off, size: 48, color: AppColors.muted),
+            const Icon(LucideIcons.searchX, size: 48, color: AppColors.muted),
             const SizedBox(height: 12),
             Text(title, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)),
             if (hint != null) ...[
@@ -148,7 +149,7 @@ class SectionTitle extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+          child: Text(title, style: const TextStyle(fontFamily: AppFonts.title, fontSize: 20, fontWeight: FontWeight.w700)),
         ),
         if (onMore != null)
           TextButton(
@@ -156,7 +157,7 @@ class SectionTitle extends StatelessWidget {
             style: TextButton.styleFrom(foregroundColor: AppColors.ink),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              children: [Text(moreLabel), const Icon(Icons.chevron_right, size: 20)],
+              children: [Text(moreLabel), const Icon(LucideIcons.chevronRight, size: 20)],
             ),
           ),
       ],
@@ -179,10 +180,12 @@ class SearchPill extends StatelessWidget {
       onSubmitted: onSubmitted,
       decoration: InputDecoration(
         hintText: hint,
-        prefixIcon: const Icon(Icons.search),
+        // 고운돋움은 글자 폭이 넓어 안내 문구가 잘리지 않게 조금 작게(웹 검색창 안내 글자와 비슷한 크기)
+        hintStyle: const TextStyle(fontSize: 14, color: AppColors.muted),
+        prefixIcon: const Icon(LucideIcons.search),
         suffixIcon: IconButton(
           tooltip: '검색',
-          icon: const Icon(Icons.arrow_forward),
+          icon: const Icon(LucideIcons.arrowRight),
           onPressed: () => onSubmitted(controller.text),
         ),
       ),

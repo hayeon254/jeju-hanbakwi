@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../app_scope.dart';
 import '../brand.dart';
 import '../controllers/spots_controller.dart';
 import '../models/spot.dart';
+import '../theme.dart';
 import '../water.dart';
 import '../widgets/spot_card.dart';
 import '../widgets/spot_map.dart';
@@ -79,15 +81,15 @@ class _SpotsScreenState extends State<SpotsScreen> {
                               ),
                             ],
                           ),
-                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                          style: const TextStyle(fontFamily: AppFonts.title, fontSize: 20, fontWeight: FontWeight.w700),
                         ),
                       ),
                       // 목록 ↔ 지도 전환
                       SegmentedButton<bool>(
                         showSelectedIcon: false,
                         segments: const [
-                          ButtonSegment(value: false, icon: Icon(Icons.grid_view), label: Text('목록')),
-                          ButtonSegment(value: true, icon: Icon(Icons.map_outlined), label: Text('지도')),
+                          ButtonSegment(value: false, icon: Icon(LucideIcons.layoutGrid), label: Text('목록')),
+                          ButtonSegment(value: true, icon: Icon(LucideIcons.map), label: Text('지도')),
                         ],
                         selected: {_showMap},
                         onSelectionChanged: (s) => setState(() => _showMap = s.first),

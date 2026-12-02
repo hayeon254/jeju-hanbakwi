@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../brand.dart';
 import '../safety_links.dart';
@@ -12,12 +13,12 @@ class SafetyScreen extends StatelessWidget {
 
   static const _sections = [
     (
-      icon: Icons.backpack_outlined,
+      icon: LucideIcons.backpack,
       title: '준비물',
       items: ['구명조끼(아이는 꼭)', '래시가드(햇볕·해파리 막기)', '아쿠아슈즈(바위·조개껍데기)', '스노클 마스크(스노클링할 때)', '마실 물'],
     ),
     (
-      icon: Icons.waves,
+      icon: LucideIcons.waves,
       title: '물때 보기',
       items: [
         '밀물·썰물 시간은 아래 "물때 확인" 링크에서 확인해요.',
@@ -25,7 +26,7 @@ class SafetyScreen extends StatelessWidget {
       ],
     ),
     (
-      icon: Icons.gpp_maybe_outlined,
+      icon: LucideIcons.shieldAlert,
       title: '들어가지 말아야 할 때',
       items: [
         '풍랑·태풍 특보가 있을 때',
@@ -49,7 +50,7 @@ class SafetyScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
           children: [
-            const Text('안전·준비물', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+            const Text('안전·준비물', style: TextStyle(fontFamily: AppFonts.title, fontSize: 26, fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
             const Text('바다는 날마다 달라요. 들어가기 전에 물때와 날씨를 한 번 더 확인해 주세요.',
                 style: TextStyle(color: AppColors.muted)),
@@ -64,7 +65,7 @@ class SafetyScreen extends StatelessWidget {
                       Row(children: [
                         Icon(s.icon, color: AppColors.secondary, size: 22),
                         const SizedBox(width: 8),
-                        Text(s.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                        Text(s.title, style: const TextStyle(fontFamily: AppFonts.title, fontWeight: FontWeight.w700, fontSize: 16)),
                       ]),
                       const SizedBox(height: 8),
                       for (final item in s.items)
@@ -83,14 +84,14 @@ class SafetyScreen extends StatelessWidget {
               style: TextStyle(fontSize: 12, color: AppColors.muted),
             ),
             const SizedBox(height: 20),
-            const _LinkGroup(icon: Icons.waves, title: '물때 확인', links: tideLinks),
+            const _LinkGroup(icon: LucideIcons.waves, title: '물때 확인', links: tideLinks),
             const SizedBox(height: 20),
-            const _LinkGroup(icon: Icons.wb_cloudy_outlined, title: '날씨 확인', links: weatherLinks),
+            const _LinkGroup(icon: LucideIcons.cloudSun, title: '날씨 확인', links: weatherLinks),
             const SizedBox(height: 20),
             const Row(children: [
-              Icon(Icons.phone, color: AppColors.alert, size: 22),
+              Icon(LucideIcons.phone, color: AppColors.alert, size: 22),
               SizedBox(width: 8),
-              Text('응급 연락처', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
+              Text('응급 연락처', style: TextStyle(fontFamily: AppFonts.title, fontWeight: FontWeight.w700, fontSize: 18)),
             ]),
             const SizedBox(height: 10),
             for (final (number, desc) in _contacts) ...[
@@ -136,7 +137,7 @@ class _LinkGroup extends StatelessWidget {
         Row(children: [
           Icon(icon, color: AppColors.secondary, size: 22),
           const SizedBox(width: 8),
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
+          Text(title, style: const TextStyle(fontFamily: AppFonts.title, fontWeight: FontWeight.w700, fontSize: 18)),
         ]),
         const SizedBox(height: 10),
         for (final link in links) ...[
@@ -167,7 +168,7 @@ class _LinkGroup extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const Icon(Icons.open_in_new, size: 18, color: AppColors.secondary),
+                    const Icon(LucideIcons.externalLink, size: 18, color: AppColors.secondary),
                   ],
                 ),
               ),

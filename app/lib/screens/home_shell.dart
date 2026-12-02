@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../app_scope.dart';
 import '../brand.dart';
@@ -13,9 +14,9 @@ class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
   static const _tabs = [
-    (icon: Icons.home_outlined, selected: Icons.home, label: '홈'),
-    (icon: Icons.beach_access_outlined, selected: Icons.beach_access, label: '명소'),
-    (icon: Icons.health_and_safety_outlined, selected: Icons.health_and_safety, label: '안전·준비물'),
+    (icon: LucideIcons.house, selected: LucideIcons.house, label: '홈'),
+    (icon: LucideIcons.mapPin, selected: LucideIcons.mapPin, label: '명소'),
+    (icon: LucideIcons.lifeBuoy, selected: LucideIcons.lifeBuoy, label: '안전·준비물'),
   ];
 
   @override
@@ -45,7 +46,7 @@ class HomeShell extends StatelessWidget {
                       children: [
                         BrandLogo(size: 40),
                         SizedBox(height: 6),
-                        Text(Brand.name, style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.primary)),
+                        Text(Brand.name, style: TextStyle(fontFamily: AppFonts.title, fontWeight: FontWeight.w800, color: AppColors.primary)),
                       ],
                     ),
                   ),

@@ -59,7 +59,7 @@ class SpotCard extends StatelessWidget {
                   spot.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                  style: const TextStyle(fontFamily: AppFonts.title, fontWeight: FontWeight.w700, fontSize: 15),
                 ),
               ),
               const SizedBox(width: 6),

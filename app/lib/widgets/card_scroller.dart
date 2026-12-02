@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../scroll_math.dart';
 import '../theme.dart';
@@ -96,13 +97,13 @@ class _CardScrollerState extends State<CardScroller> {
             Positioned(
               left: 4,
               top: widget.arrowTop - 20,
-              child: ScrollArrowButton(icon: Icons.chevron_left, label: '앞 카드 보기', onTap: () => _move(-1)),
+              child: ScrollArrowButton(icon: LucideIcons.chevronLeft, label: '앞 카드 보기', onTap: () => _move(-1)),
             ),
           if (_canNext)
             Positioned(
               right: 4,
               top: widget.arrowTop - 20,
-              child: ScrollArrowButton(icon: Icons.chevron_right, label: '다음 카드 보기', onTap: () => _move(1)),
+              child: ScrollArrowButton(icon: LucideIcons.chevronRight, label: '다음 카드 보기', onTap: () => _move(1)),
             ),
         ],
       ),

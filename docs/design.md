@@ -48,7 +48,7 @@
 - 테마 아이콘: 스노쿨링은 스노클 마스크, 해녀 체험은 이마에 동그란 수경을 올린 해녀 얼굴. lucide·Material 에 없어 직접 그렸습니다(웹 `components/ThemeIcons.tsx` ↔ 앱 `widgets/theme_icons.dart`, 같은 24칸 좌표).
 - 모든 화면 맨 아래에 작은 글씨로 "학습용 결과물(공식 안내 아님)".
 - 사진이 없으면 옅은 물빛 → 하늘색 그라데이션 + 물결 아이콘.
-- 앱의 사진은 웹(`web/public/photos`)에 있는 파일을 `WEB_URL` 로 받아 옵니다. 글꼴은 웹이 고운바탕·고운돋움, 앱이 Pretendard 입니다.
+- 앱의 사진은 웹(`web/public/photos`)에 있는 파일을 `WEB_URL` 로 받아 옵니다. 글꼴은 웹과 앱 모두 고운바탕(제목)·고운돋움(본문), 아이콘도 둘 다 Lucide 입니다(앱은 lucide_icons_flutter).
 
 아래는 강사 샘플(`main`)의 화면 기준입니다. my-jeju 에서는 로그인 · AI 플래너 · 내 여행을 쓰지 않습니다.
 

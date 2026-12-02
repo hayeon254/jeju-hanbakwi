@@ -20,6 +20,7 @@ dependencies:
   latlong2: ^0.10.1
   # 물때·날씨 공식 사이트, 전화 걸기, 사진 원본을 바깥 앱으로 여는 데 씁니다.
   url_launcher: ^6.3.2
+  lucide_icons_flutter: ^4.0.5
 
 dev_dependencies:
   flutter_test:
@@ -30,9 +31,13 @@ flutter:
   uses-material-design: true
 
   # 한글 글꼴을 앱에 함께 넣습니다. (이유는 assets/fonts/README.md)
+  # 웹과 같은 글꼴: 본문 고운돋움, 제목 고운바탕 (둘 다 SIL OFL 1.1, assets/fonts/OFL-*.txt)
   fonts:
-    - family: Pretendard
+    - family: GowunDodum
       fonts:
-        - asset: assets/fonts/Pretendard-Regular.otf
-        - asset: assets/fonts/Pretendard-Bold.otf
+        - asset: assets/fonts/GowunDodum-Regular.ttf
+    - family: GowunBatang
+      fonts:
+        - asset: assets/fonts/GowunBatang-Regular.ttf
+        - asset: assets/fonts/GowunBatang-Bold.ttf
           weight: 700

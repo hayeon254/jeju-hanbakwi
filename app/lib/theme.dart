@@ -19,6 +19,13 @@ class AppColors {
   static const sparkle = Color(0xFFFDE68A); // 로고의 윤슬(반짝임)
 }
 
+/// 글꼴 이름(웹 globals.css 의 --font-sans · --font-title 과 같은 글꼴).
+/// 웹에서 제목(h1·h2·h3)에 쓰는 글자는 앱에서도 [title] 을 씁니다.
+class AppFonts {
+  static const body = 'GowunDodum';
+  static const title = 'GowunBatang';
+}
+
 class AppRadius {
   static const double card = 14;
   static const double hero = 28; // 첫 인사 사진
@@ -40,9 +47,9 @@ ThemeData buildTheme() {
     colorScheme: scheme,
     // 웹처럼 흰 바탕에 짙은 글자로 깔끔하게(숙소 예약 앱 느낌)
     scaffoldBackgroundColor: AppColors.surface,
-    // 글꼴은 앱에 함께 넣은 Pretendard 를 씁니다. (pubspec.yaml 의 fonts)
+    // 글꼴은 웹과 같은 고운돋움(본문)·고운바탕(제목). 앱에 함께 넣었습니다(pubspec.yaml 의 fonts).
     // textTheme 은 따로 주지 않습니다. Typography 를 넣으면 Roboto 가 fontFamily 를 덮어써 한글 너비가 틀어집니다.
-    fontFamily: 'Pretendard',
+    fontFamily: AppFonts.body,
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.surface,
       foregroundColor: AppColors.ink,
@@ -82,8 +89,8 @@ ThemeData buildTheme() {
       backgroundColor: AppColors.surface,
       selectedColor: AppColors.ink,
       // 칩 글자 스타일에는 글꼴과 크기를 꼭 함께 적습니다. 색만 적으면 기본 글꼴로 너비를 재서 한글이 잘립니다.
-      labelStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.ink),
-      secondaryLabelStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: Colors.white),
+      labelStyle: const TextStyle(fontFamily: AppFonts.body, fontSize: 14, color: AppColors.ink),
+      secondaryLabelStyle: const TextStyle(fontFamily: AppFonts.body, fontSize: 14, color: Colors.white),
       showCheckmark: false,
     ),
     inputDecorationTheme: InputDecorationTheme(

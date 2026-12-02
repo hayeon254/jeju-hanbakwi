@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 
 import '../app_scope.dart';
 import '../brand.dart';
@@ -169,7 +171,7 @@ class _Hero extends StatelessWidget {
                   child: Text(
                     Brand.greeting,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800, height: 1.25),
+                    style: TextStyle(fontFamily: AppFonts.title, color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800, height: 1.25),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -229,14 +231,14 @@ class _ThemeRow extends StatefulWidget {
   final ValueChanged<String> onTap;
 
   static const icons = {
-    '해수욕': Icons.beach_access,
-    '스노쿨링': Icons.scuba_diving, // 실제로는 직접 그린 스노클 마스크(ThemeIcon)가 나옵니다
-    '아이와': Icons.child_care,
-    '주차 편한': Icons.local_parking,
-    '해녀 체험': Icons.anchor, // 실제로는 직접 그린 해녀 아이콘(ThemeIcon)이 나옵니다
-    '카약·배 체험': Icons.sailing,
-    '낚시 체험': Icons.phishing,
-    '드라이브': Icons.directions_car, // 실제로는 직접 그린 자동차(ThemeIcon)가 나옵니다
+    '해수욕': LucideIcons300.waves,
+    '스노쿨링': LucideIcons300.waves, // 실제로는 직접 그린 스노클 마스크(ThemeIcon)가 나옵니다
+    '아이와': LucideIcons300.baby,
+    '주차 편한': LucideIcons300.squareParking,
+    '해녀 체험': LucideIcons300.anchor, // 실제로는 직접 그린 해녀 아이콘(ThemeIcon)이 나옵니다
+    '카약·배 체험': LucideIcons300.sailboat,
+    '낚시 체험': LucideIcons300.fish,
+    '드라이브': LucideIcons300.car, // 실제로는 직접 그린 자동차(ThemeIcon)가 나옵니다
   };
 
   @override
@@ -287,7 +289,7 @@ class _ThemeRowState extends State<_ThemeRow> {
     // 웹 홈처럼 위에 "카테고리" 제목, 제목과 줄을 가운데에. 줄이 화면보다 길면 화살표로 옆으로 넘깁니다.
     return Column(
       children: [
-        const Text('카테고리', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+        const Text('카테고리', style: TextStyle(fontFamily: AppFonts.title, fontSize: 20, fontWeight: FontWeight.w800)),
         const SizedBox(height: 8),
         SizedBox(
           height: 76,
@@ -316,7 +318,7 @@ class _ThemeRowState extends State<_ThemeRow> {
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                 child: Column(
                                   children: [
-                                    ThemeIcon(theme, fallback: _ThemeRow.icons[theme] ?? Icons.waves, size: 28),
+                                    ThemeIcon(theme, fallback: _ThemeRow.icons[theme] ?? LucideIcons.waves, size: 28),
                                     const SizedBox(height: 6),
                                     Text(theme, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                                   ],
@@ -334,7 +336,7 @@ class _ThemeRowState extends State<_ThemeRow> {
                   left: 0,
                   top: 6,
                   child: ScrollArrowButton(
-                    icon: Icons.chevron_left,
+                    icon: LucideIcons.chevronLeft,
                     label: '앞 카테고리 보기',
                     size: 32,
                     onTap: () => _move(-1),
@@ -345,7 +347,7 @@ class _ThemeRowState extends State<_ThemeRow> {
                   right: 0,
                   top: 6,
                   child: ScrollArrowButton(
-                    icon: Icons.chevron_right,
+                    icon: LucideIcons.chevronRight,
                     label: '다음 카테고리 보기',
                     size: 32,
                     onTap: () => _move(1),
@@ -376,7 +378,7 @@ class _SafetyLinkCard extends StatelessWidget {
               CircleAvatar(
                 radius: 24,
                 backgroundColor: AppColors.alert.withValues(alpha: 0.1),
-                child: const Icon(Icons.support, color: AppColors.alert, size: 26),
+                child: const Icon(LucideIcons.lifeBuoy, color: AppColors.alert, size: 26),
               ),
               const SizedBox(width: 14),
               const Expanded(
@@ -388,7 +390,7 @@ class _SafetyLinkCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.muted),
+              const Icon(LucideIcons.chevronRight, color: AppColors.muted),
             ],
           ),
         ),
@@ -404,7 +406,7 @@ class _ExperienceSection extends StatelessWidget {
   final ValueChanged<Spot> onOpen;
   final ValueChanged<String> onShowAll;
 
-  static const icons = {'해녀 체험': Icons.anchor, '카약·배 체험': Icons.sailing, '낚시 체험': Icons.phishing};
+  static const icons = {'해녀 체험': LucideIcons.anchor, '카약·배 체험': LucideIcons.sailboat, '낚시 체험': LucideIcons.fish};
 
   @override
   Widget build(BuildContext context) {
@@ -429,13 +431,13 @@ class _ExperienceSection extends StatelessWidget {
                         backgroundColor: AppColors.experience.withValues(alpha: 0.1),
                         child: ThemeIcon(
                           group.kind.theme,
-                          fallback: icons[group.kind.theme] ?? Icons.anchor,
+                          fallback: icons[group.kind.theme] ?? LucideIcons.anchor,
                           color: AppColors.experience,
                           size: 20,
                         ),
                       ),
                       const SizedBox(width: 10),
-                      Text(group.kind.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                      Text(group.kind.title, style: const TextStyle(fontFamily: AppFonts.title, fontWeight: FontWeight.w700, fontSize: 16)),
                       const SizedBox(width: 6),
                       Text('${group.spots.length}곳', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
                     ],
@@ -461,7 +463,7 @@ class _ExperienceSection extends StatelessWidget {
                                 TextSpan(text: spot.title),
                               ],
                             ),
-                            style: const TextStyle(fontFamily: 'Pretendard', fontSize: 13),
+                            style: const TextStyle(fontFamily: AppFonts.body, fontSize: 13),
                           ),
                         ),
                     ],
