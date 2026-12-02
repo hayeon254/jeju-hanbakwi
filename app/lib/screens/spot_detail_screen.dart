@@ -72,12 +72,17 @@ class _DetailBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final highlights = [
-      (icon: Icons.speed, label: '난이도', value: levelLabel[spot.level] ?? spot.level),
-      (icon: Icons.waves, label: '수심', value: spot.depth.isEmpty ? '정보 없음' : spot.depth),
-      (icon: Icons.support, label: '안전 요원', value: spot.officialBeach ? '개장 기간에 있음' : '없음'),
-      (icon: Icons.calendar_month_outlined, label: '시기', value: spot.season.isEmpty ? '정보 없음' : spot.season),
-    ];
+    // 해안도로는 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 대신 추천 시간만 보여 줍니다.
+    final drive = isDrive(spot);
+    final season = spot.season.isEmpty ? '정보 없음' : spot.season;
+    final highlights = drive
+        ? [(icon: Icons.calendar_month_outlined, label: '추천 시간', value: season)]
+        : [
+            (icon: Icons.speed, label: '난이도', value: levelLabel[spot.level] ?? spot.level),
+            (icon: Icons.waves, label: '수심', value: spot.depth.isEmpty ? '정보 없음' : spot.depth),
+            (icon: Icons.support, label: '안전 요원', value: spot.officialBeach ? '개장 기간에 있음' : '없음'),
+            (icon: Icons.calendar_month_outlined, label: '시기', value: season),
+          ];
     final recommends = recommendFor(spot);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
@@ -261,7 +266,7 @@ class _BasicInfoCard extends StatelessWidget {
       ('종류', spot.category),
       ('주소', spot.address),
       ('지역', '${spot.area} · ${spot.coast}'),
-      ('물놀이', spot.activities.join(', ')),
+      (isDrive(spot) ? '즐길 거리' : '물놀이', spot.activities.join(', ')),
       ('시설', spot.facilities.join(', ')),
       ('문의', spot.phone),
     ].where((r) => r.$2.isNotEmpty);

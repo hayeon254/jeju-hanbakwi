@@ -2,7 +2,7 @@
 // 테두리 없이 사진 모서리만 둥글게 하고, 사진 위 왼쪽에 "지정 해수욕장"·"체험" 꼬리표를 붙입니다.
 import Link from "next/link";
 import type { Spot } from "@/lib/types";
-import { LEVEL_LABEL, cardBadge, formatCount } from "@/lib/water";
+import { LEVEL_LABEL, cardBadge, formatCount, isDrive } from "@/lib/water";
 import { SpotVisual } from "./SpotVisual";
 
 export function SpotCard({ spot }: { spot: Spot }) {
@@ -26,7 +26,8 @@ export function SpotCard({ spot }: { spot: Spot }) {
       <div className="mt-2.5 space-y-0.5 text-sm">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-semibold">{spot.title}</h3>
-          <span className="shrink-0 text-xs font-semibold text-secondary">{LEVEL_LABEL[spot.level]}</span>
+          {/* 해안도로는 물에 들어가지 않으니 난이도를 쓰지 않습니다 */}
+          {!isDrive(spot) && <span className="shrink-0 text-xs font-semibold text-secondary">{LEVEL_LABEL[spot.level]}</span>}
         </div>
         <p className="text-muted">
           {spot.area} · {spot.coast}

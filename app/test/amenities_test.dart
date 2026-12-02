@@ -57,4 +57,13 @@ void main() {
       expect(many, hasLength(4));
     });
   });
+
+  test('recommendFor — 해안 드라이브: 물놀이 규칙 대신 드라이브·노을·야경으로', () {
+    final drive = {'category': '해안 드라이브', 'theme_tags': ['바다 드라이브']};
+    expect(recommendFor(spotOf(extra: {...drive, 'activities': ['드라이브', '노을 감상']})), [
+      '차로 바다를 따라 달리고 싶은 사람',
+      '노을을 보러 가는 사람',
+    ]);
+    expect(recommendFor(spotOf(extra: {...drive, 'activities': ['드라이브', '야경 감상']})), contains('밤바다 야경을 보고 싶은 사람'));
+  });
 }

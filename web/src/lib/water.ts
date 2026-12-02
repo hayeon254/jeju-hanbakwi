@@ -10,7 +10,15 @@ export const LEVEL_LABEL: Record<Level, string> = {
 
 export const CITIES = ["제주시", "서귀포시"] as const;
 
-export const THEMES = ["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험"];
+export const THEMES = ["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "바다 드라이브"];
+
+/** 바다 드라이브(해안도로)의 종류 이름. 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 칸을 보여 주지 않습니다. */
+export const DRIVE_CATEGORY = "해안 드라이브";
+
+/** 해안도로(바다 드라이브)인가. 지도에서 다른 색 점으로 찍고, 물놀이 칸을 숨기는 데 씁니다. */
+export function isDrive(spot: Pick<Spot, "category">): boolean {
+  return spot.category === DRIVE_CATEGORY;
+}
 
 export type SpotFilter = { city?: string; theme?: string; query?: string };
 
@@ -77,9 +85,10 @@ export function formatCount(count: number): string {
   return count.toLocaleString("ko-KR");
 }
 
-/** 카드 사진 위 작은 꼬리표. 체험이면 "체험", 지정 해수욕장이면 "지정 해수욕장", 둘 다 아니면 없음. */
+/** 카드 사진 위 작은 꼬리표. 체험이면 "체험", 해안도로면 "드라이브", 지정 해수욕장이면 "지정 해수욕장", 아니면 없음. */
 export function cardBadge(spot: Pick<Spot, "category" | "official_beach">): string | null {
   if (spot.category === "물놀이 체험") return "체험";
+  if (isDrive(spot)) return "드라이브";
   if (spot.official_beach) return "지정 해수욕장";
   return null;
 }

@@ -17,6 +17,14 @@ List<String> recommendFor(Spot spot) {
   bool has(String theme) => spot.themeTags.contains(theme);
   bool does(String word) => spot.activities.any((a) => a.contains(word));
   final beginner = spot.level == 'beginner';
+  // 해안도로는 물놀이 규칙(난이도·안전 요원)이 맞지 않아 따로 골라 줍니다(웹 amenities.ts 와 같음).
+  if (spot.category == '해안 드라이브') {
+    return [
+      '차로 바다를 따라 달리고 싶은 사람',
+      if (does('노을')) '노을을 보러 가는 사람',
+      if (does('야경')) '밤바다 야경을 보고 싶은 사람',
+    ];
+  }
   final list = <String>[
     if (has('아이와') && beginner) '아이와 함께 오는 가족',
     if (spot.officialBeach && beginner) '물놀이가 처음인 사람 (개장 기간엔 안전 요원)',

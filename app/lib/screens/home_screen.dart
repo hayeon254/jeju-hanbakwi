@@ -231,6 +231,7 @@ class _ThemeRow extends StatelessWidget {
     '해녀 체험': Icons.anchor, // 실제로는 직접 그린 해녀 아이콘(ThemeIcon)이 나옵니다
     '카약·배 체험': Icons.sailing,
     '낚시 체험': Icons.phishing,
+    '바다 드라이브': Icons.directions_car,
   };
 
   @override

@@ -22,7 +22,7 @@ import { fetchSpot } from "@/lib/api";
 import { amenityRows, recommendFor } from "@/lib/amenities";
 import { BRAND } from "@/lib/brand";
 import { needsLookOnlyNotice } from "@/lib/experiences";
-import { LEVEL_LABEL, parseId } from "@/lib/water";
+import { LEVEL_LABEL, isDrive, parseId } from "@/lib/water";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -50,17 +50,21 @@ export default async function SpotDetailPage({ params }: Props) {
   }
   const spot = result.data;
 
-  const highlights = [
-    { icon: Gauge, label: "난이도", value: LEVEL_LABEL[spot.level] },
-    { icon: Waves, label: "수심", value: spot.depth || "정보 없음" },
-    { icon: LifeBuoy, label: "안전 요원", value: spot.official_beach ? "개장 기간에 있음" : "없음" },
-    { icon: CalendarDays, label: "시기", value: spot.season || "정보 없음" },
-  ];
+  // 해안도로는 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 대신 추천 시간만 보여 줍니다.
+  const drive = isDrive(spot);
+  const highlights = drive
+    ? [{ icon: CalendarDays, label: "추천 시간", value: spot.season || "정보 없음" }]
+    : [
+        { icon: Gauge, label: "난이도", value: LEVEL_LABEL[spot.level] },
+        { icon: Waves, label: "수심", value: spot.depth || "정보 없음" },
+        { icon: LifeBuoy, label: "안전 요원", value: spot.official_beach ? "개장 기간에 있음" : "없음" },
+        { icon: CalendarDays, label: "시기", value: spot.season || "정보 없음" },
+      ];
   const basicInfo = [
     { label: "종류", value: spot.category },
     { label: "주소", value: spot.address },
     { label: "지역", value: `${spot.area} · ${spot.coast}` },
-    { label: "물놀이", value: spot.activities.join(", ") },
+    { label: drive ? "즐길 거리" : "물놀이", value: spot.activities.join(", ") },
     { label: "시설", value: spot.facilities.join(", ") },
     { label: "문의", value: spot.phone },
   ].filter((row) => row.value);

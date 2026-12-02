@@ -138,7 +138,9 @@ class _Pin extends StatelessWidget {
         ? AppColors.primary
         : isExperience(spot)
             ? AppColors.experience
-            : AppColors.secondary;
+            : isDrive(spot)
+                ? AppColors.drive
+                : AppColors.secondary;
     return GestureDetector(
       onTap: onTap,
       // 점이 표시 칸의 맨 아래에 오게 해서, Marker 의 alignment 로 점 가운데를 좌표에 맞춥니다.
@@ -202,6 +204,7 @@ class MapLegend extends StatelessWidget {
       children: [
         dot(AppColors.secondary, '물놀이 명소'),
         dot(AppColors.experience, '체험 (해녀·카약·배·낚시)'),
+        dot(AppColors.drive, '바다 드라이브'),
         const Text('점을 누르면 자세히 볼 수 있어요', style: TextStyle(fontSize: 12, color: AppColors.muted)),
       ],
     );

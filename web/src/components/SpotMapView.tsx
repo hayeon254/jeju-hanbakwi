@@ -5,7 +5,7 @@
 import dynamic from "next/dynamic";
 import { isExperience } from "@/lib/experiences";
 import type { Spot } from "@/lib/types";
-import { shortName, withCoords } from "@/lib/water";
+import { isDrive, shortName, withCoords } from "@/lib/water";
 
 const SpotMap = dynamic(() => import("./SpotMap"), {
   ssr: false,
@@ -26,6 +26,7 @@ export function SpotMapView({ spots, numbered, selectedId, className = "h-80" }:
     lat: spot.lat,
     lng: spot.lng,
     experience: isExperience(spot),
+    drive: isDrive(spot),
     imageUrl: spot.image_url,
     imageCredit: spot.image_credit,
     oneLiner: spot.one_liner,
@@ -40,6 +41,9 @@ export function SpotMapView({ spots, numbered, selectedId, className = "h-80" }:
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-3 w-3 rounded-full bg-experience" aria-hidden="true" /> 체험 (해녀 · 카약·배 · 낚시)
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-3 w-3 rounded-full bg-drive" aria-hidden="true" /> 바다 드라이브
         </span>
       </p>
     </div>

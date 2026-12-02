@@ -58,7 +58,7 @@ void main() {
   });
 
   test('테마는 서버 선택지(GET /meta)와 같은 순서', () {
-    expect(themes, ['해수욕', '스노쿨링', '아이와', '주차 편한', '해녀 체험', '카약·배 체험', '낚시 체험']);
+    expect(themes, ['해수욕', '스노쿨링', '아이와', '주차 편한', '해녀 체험', '카약·배 체험', '낚시 체험', '바다 드라이브']);
   });
 
   group('byPopularity', () {
@@ -90,8 +90,15 @@ void main() {
 
   test('cardBadge: 체험 > 지정 해수욕장 > 없음', () {
     expect(cardBadge(spotOf(extra: {'category': '물놀이 체험', 'official_beach': false})), '체험');
+    expect(cardBadge(spotOf(extra: {'category': '해안 드라이브', 'official_beach': false})), '드라이브');
     expect(cardBadge(spotOf(extra: {'official_beach': true})), '지정 해수욕장');
     expect(cardBadge(spotOf(extra: {'category': '포구', 'official_beach': false})), isNull);
+  });
+
+  test('isDrive: 종류가 해안 드라이브일 때만(지도 보라 점, 물놀이 칸 숨김)', () {
+    expect(isDrive(spotOf(extra: {'category': '해안 드라이브'})), isTrue);
+    expect(isDrive(spotOf(extra: {'category': '해수욕장'})), isFalse);
+    expect(isDrive(spotOf(extra: {'category': '물놀이 체험'})), isFalse);
   });
 
   group('체험', () {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spot } from "./types";
-import { THEMES, byPopularity, cardBadge, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
+import { THEMES, byPopularity, cardBadge, isDrive, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
 
 // 테스트용 명소. 필요한 칸만 바꿔 만듭니다.
 function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}): Spot {
@@ -71,7 +71,7 @@ describe("parseId · firstParam · listHref", () => {
   });
 
   it("테마 칩은 서버 선택지(GET /meta)와 같다", () => {
-    expect(THEMES).toEqual(["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험"]);
+    expect(THEMES).toEqual(["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "바다 드라이브"]);
   });
 });
 
@@ -113,7 +113,16 @@ describe("formatCount", () => {
 describe("cardBadge", () => {
   it("체험 > 지정 해수욕장 > 없음 순서", () => {
     expect(cardBadge({ category: "물놀이 체험", official_beach: false })).toBe("체험");
+    expect(cardBadge({ category: "해안 드라이브", official_beach: false })).toBe("드라이브");
     expect(cardBadge({ category: "해수욕장", official_beach: true })).toBe("지정 해수욕장");
     expect(cardBadge({ category: "포구", official_beach: false })).toBeNull();
+  });
+});
+
+describe("isDrive", () => {
+  it("종류가 해안 드라이브일 때만 드라이브(지도 보라 점, 물놀이 칸 숨김)", () => {
+    expect(isDrive({ category: "해안 드라이브" })).toBe(true);
+    expect(isDrive({ category: "해수욕장" })).toBe(false);
+    expect(isDrive({ category: "물놀이 체험" })).toBe(false);
   });
 });

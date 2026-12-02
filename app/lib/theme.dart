@@ -14,6 +14,7 @@ class AppColors {
   static const seaPale = Color(0xFFEAF5FB); // 옅은 물빛: 꼬리표, 추천 칩
   static const alert = Color(0xFFDC4C3F); // 산호 빨강: 응급 연락처·안전 경고
   static const experience = Color(0xFFC2410C); // 노을 주황: 해녀·카약·배·낚시 체험
+  static const drive = Color(0xFF7C3AED); // 드라이브 보라: 바다 드라이브(해안도로) 지도 점
   static const seaLight = Color(0xFF7DD3FC); // 로고의 위쪽 물결
   static const sparkle = Color(0xFFFDE68A); // 로고의 윤슬(반짝임)
 }

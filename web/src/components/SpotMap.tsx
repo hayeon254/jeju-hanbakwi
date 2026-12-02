@@ -16,6 +16,7 @@ export type MapSpot = {
   lat: number;
   lng: number;
   experience: boolean; // 체험 마을·업체면 다른 색(주황)으로 찍습니다
+  drive: boolean; // 해안도로(바다 드라이브)면 또 다른 색(보라)으로 찍습니다
   imageUrl: string | null; // 점을 누르면 뜨는 작은 창에 보여 줄 사진
   imageCredit: string | null; // 공개 라이선스 사진이라 사진과 함께 출처를 꼭 보여 줍니다
   oneLiner: string;
@@ -27,11 +28,11 @@ function escapeHtml(text: string) {
 }
 
 // Leaflet 기본 핀 이미지는 번들러에서 경로가 깨지기 쉬워서, CSS 로 그린 표시(divIcon)를 씁니다. 모양은 globals.css 의 .spot-marker
-function markerIcon(number: number | null, label: string, selected: boolean, experience: boolean) {
+function markerIcon(number: number | null, label: string, selected: boolean, experience: boolean, drive: boolean) {
   const mark = number == null ? "" : String(number);
   return L.divIcon({
     className: "", // Leaflet 기본 클래스(흰 네모)를 없앱니다
-    html: `<div class="spot-marker${experience ? " is-experience" : ""}${selected ? " is-selected" : ""}"><span class="spot-marker__label">${escapeHtml(label)}</span><span class="spot-marker__dot">${mark}</span></div>`,
+    html: `<div class="spot-marker${experience ? " is-experience" : ""}${drive ? " is-drive" : ""}${selected ? " is-selected" : ""}"><span class="spot-marker__label">${escapeHtml(label)}</span><span class="spot-marker__dot">${mark}</span></div>`,
     iconSize: [0, 0],
     iconAnchor: [0, 0], // 위치는 CSS 에서 점 가운데가 좌표에 오도록 맞춥니다
     popupAnchor: [0, -14],
@@ -112,7 +113,7 @@ export default function SpotMap({ spots, numbered = false, selectedId, className
         <Marker
           key={spot.id}
           position={[spot.lat, spot.lng]}
-          icon={markerIcon(numbered ? index + 1 : null, spot.label, spot.id === selectedId, spot.experience)}
+          icon={markerIcon(numbered ? index + 1 : null, spot.label, spot.id === selectedId, spot.experience, spot.drive)}
           title={spot.title}
         >
           {/* 점을 누르면 사진 · 이름 · 한 줄 소개 · 자세히 보기. 사진이 없으면 SpotVisual 이 대체 그림을 보여 줍니다. */}

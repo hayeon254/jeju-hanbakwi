@@ -63,8 +63,9 @@ class SpotCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
+              // 해안도로는 물에 들어가지 않으니 난이도를 쓰지 않습니다
               Text(
-                levelLabel[spot.level] ?? '',
+                isDrive(spot) ? '' : levelLabel[spot.level] ?? '',
                 style: const TextStyle(color: AppColors.secondary, fontSize: 12, fontWeight: FontWeight.w700),
               ),
             ],
