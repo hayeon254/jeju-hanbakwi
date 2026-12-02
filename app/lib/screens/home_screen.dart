@@ -6,6 +6,7 @@ import '../config.dart';
 import '../controllers/sea_controller.dart';
 import '../controllers/spots_controller.dart';
 import '../hero_text.dart';
+import '../scroll_math.dart';
 import '../models/spot.dart';
 import '../theme.dart';
 import '../water.dart';
@@ -162,10 +163,14 @@ class _Hero extends StatelessWidget {
                       style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
                 ),
                 const SizedBox(height: 14),
-                const Text(
-                  Brand.greeting,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white, fontSize: 28, fontWeight: FontWeight.w800, height: 1.3),
+                // 인사말은 크게(36). 좁은 폰에서 한 줄이 넘치면 줄이 꺾이지 않게 화면 폭에 맞춰 살짝 줄입니다.
+                const FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    Brand.greeting,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w800, height: 1.25),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 const _HeroDescription(),
@@ -219,7 +224,7 @@ class _HeroDescription extends StatelessWidget {
 }
 
 /// 테마 아이콘 줄(웹의 CategoryBar). 누르면 명소 탭에서 그 테마만 보여 줍니다.
-class _ThemeRow extends StatelessWidget {
+class _ThemeRow extends StatefulWidget {
   const _ThemeRow({required this.onTap});
   final ValueChanged<String> onTap;
 
@@ -235,29 +240,121 @@ class _ThemeRow extends StatelessWidget {
   };
 
   @override
+  State<_ThemeRow> createState() => _ThemeRowState();
+}
+
+class _ThemeRowState extends State<_ThemeRow> {
+  final _controller = ScrollController();
+  var _canPrev = false;
+  var _canNext = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_update);
+    // 처음 그린 뒤에야 줄 길이를 알 수 있어서 한 프레임 뒤에 화살표를 정합니다.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _update() {
+    if (!mounted || !_controller.hasClients) return;
+    final edges = scrollEdges(_controller.position.pixels, _controller.position.maxScrollExtent);
+    if (edges.canPrev != _canPrev || edges.canNext != _canNext) {
+      setState(() {
+        _canPrev = edges.canPrev;
+        _canNext = edges.canNext;
+      });
+    }
+  }
+
+  void _move(int direction) {
+    final p = _controller.position;
+    _controller.animateTo(
+      pageOffset(current: p.pixels, viewport: p.viewportDimension, maxExtent: p.maxScrollExtent, direction: direction),
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 76,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: [
-          for (final theme in themes)
-            InkWell(
-              onTap: () => onTap(theme),
-              borderRadius: BorderRadius.circular(AppRadius.card),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                child: Column(
-                  children: [
-                    ThemeIcon(theme, fallback: icons[theme] ?? Icons.waves, size: 28),
-                    const SizedBox(height: 6),
-                    Text(theme, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
-                  ],
+    // 웹 홈처럼 위에 "카테고리" 제목, 제목과 줄을 가운데에. 줄이 화면보다 길면 화살표로 옆으로 넘깁니다.
+    return Column(
+      children: [
+        const Text('카테고리', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 76,
+          child: Stack(
+            children: [
+              NotificationListener<ScrollMetricsNotification>(
+                onNotification: (_) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) => _update());
+                  return false;
+                },
+                child: LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                    controller: _controller,
+                    scrollDirection: Axis.horizontal,
+                    // 줄이 화면보다 짧으면 가운데, 길면 왼쪽부터(앞쪽이 잘리지 않게)
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          for (final theme in themes)
+                            InkWell(
+                              onTap: () => widget.onTap(theme),
+                              borderRadius: BorderRadius.circular(AppRadius.card),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                child: Column(
+                                  children: [
+                                    ThemeIcon(theme, fallback: _ThemeRow.icons[theme] ?? Icons.waves, size: 28),
+                                    const SizedBox(height: 6),
+                                    Text(theme, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
-        ],
-      ),
+              if (_canPrev)
+                Positioned(
+                  left: 0,
+                  top: 6,
+                  child: ScrollArrowButton(
+                    icon: Icons.chevron_left,
+                    label: '앞 카테고리 보기',
+                    size: 32,
+                    onTap: () => _move(-1),
+                  ),
+                ),
+              if (_canNext)
+                Positioned(
+                  right: 0,
+                  top: 6,
+                  child: ScrollArrowButton(
+                    icon: Icons.chevron_right,
+                    label: '다음 카테고리 보기',
+                    size: 32,
+                    onTap: () => _move(1),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

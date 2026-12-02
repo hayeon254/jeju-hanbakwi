@@ -3,7 +3,8 @@ class Brand {
   static const String name = '윤슬 제주'; // 윤슬: 햇빛이나 달빛에 비쳐 반짝이는 잔물결
   static const String tagline = '반짝이는 제주 바다 물놀이 길잡이';
   static const String description = '에메랄드빛 해변부터 해녀·카약·낚시 체험까지, 제주 바다에서 놀기 좋은 곳을 골라 모았어요.';
-  static const String greeting = '오늘은 어느 바다가\n반짝일까요?';
+  // 앱은 인사말을 크게 쓰므로 웹의 휴대폰 화면처럼 "오늘은 어느 / 바다가 반짝일까요?"로 끊습니다.
+  static const String greeting = '오늘은 어느\n바다가 반짝일까요?';
 
   /// 첫 화면 소개 글: 문단 2개, 문단마다 끊어도 되는 구절들. (웹 brand.ts 의 descriptionParagraphs 와 같은 글)
   /// 문단이 한 줄에 들어가면 한 줄로, 넘치면 구절 경계에서만 줄을 바꿉니다(hero_text.dart).

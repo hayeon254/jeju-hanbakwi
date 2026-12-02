@@ -96,13 +96,13 @@ class _CardScrollerState extends State<CardScroller> {
             Positioned(
               left: 4,
               top: widget.arrowTop - 20,
-              child: _Arrow(icon: Icons.chevron_left, label: '앞 카드 보기', onTap: () => _move(-1)),
+              child: ScrollArrowButton(icon: Icons.chevron_left, label: '앞 카드 보기', onTap: () => _move(-1)),
             ),
           if (_canNext)
             Positioned(
               right: 4,
               top: widget.arrowTop - 20,
-              child: _Arrow(icon: Icons.chevron_right, label: '다음 카드 보기', onTap: () => _move(1)),
+              child: ScrollArrowButton(icon: Icons.chevron_right, label: '다음 카드 보기', onTap: () => _move(1)),
             ),
         ],
       ),
@@ -110,12 +110,13 @@ class _CardScrollerState extends State<CardScroller> {
   }
 }
 
-/// 흰 동그라미 화살표 버튼.
-class _Arrow extends StatelessWidget {
-  const _Arrow({required this.icon, required this.label, required this.onTap});
+/// 흰 동그라미 화살표 버튼. 카드 줄과 홈 카테고리 줄이 함께 씁니다.
+class ScrollArrowButton extends StatelessWidget {
+  const ScrollArrowButton({super.key, required this.icon, required this.label, required this.onTap, this.size = 40});
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +130,7 @@ class _Arrow extends StatelessWidget {
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,
-          child: SizedBox(width: 40, height: 40, child: Icon(icon, size: 22, color: AppColors.ink, semanticLabel: label)),
+          child: SizedBox(width: size, height: size, child: Icon(icon, size: size * 0.55, color: AppColors.ink, semanticLabel: label)),
         ),
       ),
     );

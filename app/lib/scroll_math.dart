@@ -18,3 +18,12 @@ double nextOffset({
   final index = (current / itemExtent).round() + cards * direction;
   return (index * itemExtent).clamp(0.0, maxExtent);
 }
+
+/// 폭이 제각각인 줄(홈 카테고리)에서 화살표 한 번에 갈 위치: 보이는 폭의 70% 만큼, 처음과 끝을 넘지 않게.
+double pageOffset({
+  required double current,
+  required double viewport,
+  required double maxExtent,
+  required int direction, // 1 = 다음, -1 = 앞
+}) =>
+    (current + viewport * 0.7 * direction).clamp(0.0, maxExtent);

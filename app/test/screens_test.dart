@@ -48,6 +48,19 @@ void main() {
     expect(find.textContaining('12.2만', findRichText: true), findsWidgets);
   });
 
+  testWidgets('홈: 카테고리 제목, 폰 폭에서는 다음 화살표로 줄을 넘긴다', (tester) async {
+    await pumpApp(tester, FakeApi(spots: sample));
+    await tester.pumpAndSettle();
+    expect(find.text('카테고리'), findsOneWidget);
+    expect(find.byTooltip('다음 카테고리 보기'), findsOneWidget);
+    expect(find.byTooltip('앞 카테고리 보기'), findsNothing);
+    await tester.tap(find.byTooltip('다음 카테고리 보기'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('앞 카테고리 보기'), findsOneWidget);
+    // 화살표를 눌러도 아래 카테고리가 같이 눌려 명소 탭으로 넘어가면 안 됩니다
+    expect(find.byType(SpotsScreen), findsNothing);
+  });
+
   testWidgets('홈: 많이 찾는 곳은 화살표로 넘기고, 처음에는 앞 화살표가 없다', (tester) async {
     await pumpApp(tester, FakeApi(spots: sample));
     await tester.scrollUntilVisible(find.text('많이 찾는 곳'), 300, scrollable: mainScroll);

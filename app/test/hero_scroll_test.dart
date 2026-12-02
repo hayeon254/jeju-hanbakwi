@@ -59,4 +59,10 @@ void main() {
       expect(nextOffset(current: 100, viewport: 1000, itemExtent: 236, maxExtent: 2000, direction: -1), 0);
     });
   });
+
+  test('pageOffset: 카테고리 줄은 보이는 폭의 70% 씩, 처음과 끝을 넘지 않는다', () {
+    expect(pageOffset(current: 0, viewport: 300, maxExtent: 500, direction: 1), 210);
+    expect(pageOffset(current: 400, viewport: 300, maxExtent: 500, direction: 1), 500);
+    expect(pageOffset(current: 100, viewport: 300, maxExtent: 500, direction: -1), 0);
+  });
 }
