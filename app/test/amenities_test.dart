@@ -59,7 +59,7 @@ void main() {
   });
 
   test('recommendFor — 해안 드라이브: 물놀이 규칙 대신 드라이브·노을·야경으로', () {
-    final drive = {'category': '해안 드라이브', 'theme_tags': ['바다 드라이브']};
+    final drive = {'category': '해안 드라이브', 'theme_tags': ['드라이브']};
     expect(recommendFor(spotOf(extra: {...drive, 'activities': ['드라이브', '노을 감상']})), [
       '차로 바다를 따라 달리고 싶은 사람',
       '노을을 보러 가는 사람',

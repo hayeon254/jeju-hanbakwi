@@ -49,4 +49,18 @@ export function Haenyeo(props: Props) {
   );
 }
 
+/** 드라이브: 동글동글한 작은 자동차(옆모습), 창문 두 칸과 앞 전조등 점 (사용자가 고른 1번 시안) */
+export function DriveCar(props: Props) {
+  return (
+    <Base {...props}>
+      <path d="M4.6 17H3.4v-3.1a2.6 2.6 0 0 1 2-2.5l1.8-.5 2.4-4A2.6 2.6 0 0 1 11.8 5.6h1.6a2.6 2.6 0 0 1 2.1 1.1l2.9 4.1 1.5.5a2.2 2.2 0 0 1 1.5 2.1V17h-1.1" />
+      <path d="M9.6 17h4.8" />
+      <circle cx="7.1" cy="17" r="2.2" />
+      <circle cx="16.9" cy="17" r="2.2" />
+      <path d="M8.3 11h9.4M12.8 6v5" />
+      <path d="M19.6 13.6h.01" />
+    </Base>
+  );
+}
+
 export type ThemeIcon = (props: Props) => React.ReactNode;

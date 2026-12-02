@@ -48,7 +48,7 @@ describe("recommendFor", () => {
 
 describe("recommendFor — 해안 드라이브", () => {
   it("물놀이 규칙 대신 드라이브·노을·야경으로 고른다", () => {
-    const drive = { ...base, category: "해안 드라이브", theme_tags: ["바다 드라이브"] };
+    const drive = { ...base, category: "해안 드라이브", theme_tags: ["드라이브"] };
     expect(recommendFor({ ...drive, activities: ["드라이브", "노을 감상"] })).toEqual([
       "차로 바다를 따라 달리고 싶은 사람",
       "노을을 보러 가는 사람",

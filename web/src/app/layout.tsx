@@ -7,8 +7,10 @@ import { BRAND } from "@/lib/brand";
 // 글꼴: 제목은 고운바탕(부드러운 명조), 본문은 고운돋움(둥근 고딕). 둘 다 무료 글꼴(OFL)입니다.
 // next/font 가 빌드할 때 받아 우리 서버에서 내주므로, 보는 사람의 브라우저는 구글에 요청하지 않습니다.
 // 한글은 글자가 많아 미리 받지 않고(preload: false) 필요한 글자 묶음만 그때그때 받습니다.
-const bodyFont = Gowun_Dodum({ weight: "400", variable: "--font-gowun-dodum", preload: false, display: "swap" });
-const titleFont = Gowun_Batang({ weight: ["400", "700"], variable: "--font-gowun-batang", preload: false, display: "swap" });
+// display "block": 글자 묶음을 받는 동안 기본 글꼴(맑은 고딕 등)을 먼저 보여 주지 않고 잠깐 기다립니다.
+// ("swap" 이었을 때는 기본 글꼴이 보였다가 고운 글꼴로 바뀌어, 글꼴이 자꾸 바뀌는 것처럼 보였습니다)
+const bodyFont = Gowun_Dodum({ weight: "400", variable: "--font-gowun-dodum", preload: false, display: "block" });
+const titleFont = Gowun_Batang({ weight: ["400", "700"], variable: "--font-gowun-batang", preload: false, display: "block" });
 
 export const metadata: Metadata = {
   title: { default: `${BRAND.name} - ${BRAND.tagline}`, template: `%s | ${BRAND.name}` },

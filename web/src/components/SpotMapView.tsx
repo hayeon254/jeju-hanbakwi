@@ -43,7 +43,7 @@ export function SpotMapView({ spots, numbered, selectedId, className = "h-80" }:
           <span className="inline-block h-3 w-3 rounded-full bg-experience" aria-hidden="true" /> 체험 (해녀 · 카약·배 · 낚시)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-3 w-3 rounded-full bg-drive" aria-hidden="true" /> 바다 드라이브
+          <span className="inline-block h-3 w-3 rounded-full bg-drive" aria-hidden="true" /> 드라이브
         </span>
       </p>
     </div>

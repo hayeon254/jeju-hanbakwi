@@ -18,6 +18,7 @@ class ThemeIcon extends StatelessWidget {
     final painter = switch (theme) {
       '스노쿨링' => _SnorkelMaskPainter(color),
       '해녀 체험' => _HaenyeoPainter(color),
+      '드라이브' => _CarPainter(color),
       _ => null,
     };
     if (painter == null) return Icon(fallback, size: size, color: color);
@@ -127,6 +128,37 @@ class _HaenyeoPainter extends _LinePainter {
       ..quadraticBezierTo(11.1, 18.6, 10.9, 17)
       ..close();
     canvas.drawPath(mouth, stroke);
+  }
+}
+
+/// 드라이브: 동글동글한 작은 자동차(옆모습), 창문 두 칸과 앞 전조등 점.
+class _CarPainter extends _LinePainter {
+  _CarPainter(super.color);
+
+  @override
+  void draw(Canvas canvas, Paint stroke) {
+    final body = Path()
+      ..moveTo(4.6, 17)
+      ..lineTo(3.4, 17)
+      ..lineTo(3.4, 13.9)
+      ..arcToPoint(const Offset(5.4, 11.4), radius: const Radius.circular(2.6))
+      ..lineTo(7.2, 10.9)
+      ..lineTo(9.6, 6.9)
+      ..arcToPoint(const Offset(11.8, 5.6), radius: const Radius.circular(2.6))
+      ..lineTo(13.4, 5.6)
+      ..arcToPoint(const Offset(15.5, 6.7), radius: const Radius.circular(2.6))
+      ..lineTo(18.4, 10.8)
+      ..lineTo(19.9, 11.3)
+      ..arcToPoint(const Offset(21.4, 13.4), radius: const Radius.circular(2.2))
+      ..lineTo(21.4, 17)
+      ..lineTo(20.3, 17);
+    canvas.drawPath(body, stroke);
+    canvas.drawLine(const Offset(9.6, 17), const Offset(14.4, 17), stroke);
+    canvas.drawCircle(const Offset(7.1, 17), 2.2, stroke);
+    canvas.drawCircle(const Offset(16.9, 17), 2.2, stroke);
+    canvas.drawLine(const Offset(8.3, 11), const Offset(17.7, 11), stroke);
+    canvas.drawLine(const Offset(12.8, 6), const Offset(12.8, 11), stroke);
+    canvas.drawCircle(const Offset(19.6, 13.6), stroke.strokeWidth / 2, Paint()..color = color);
   }
 }
 

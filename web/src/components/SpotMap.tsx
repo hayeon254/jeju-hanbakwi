@@ -16,7 +16,7 @@ export type MapSpot = {
   lat: number;
   lng: number;
   experience: boolean; // 체험 마을·업체면 다른 색(주황)으로 찍습니다
-  drive: boolean; // 해안도로(바다 드라이브)면 또 다른 색(보라)으로 찍습니다
+  drive: boolean; // 해안도로(드라이브)면 또 다른 색(보라)으로 찍습니다
   imageUrl: string | null; // 점을 누르면 뜨는 작은 창에 보여 줄 사진
   imageCredit: string | null; // 공개 라이선스 사진이라 사진과 함께 출처를 꼭 보여 줍니다
   oneLiner: string;

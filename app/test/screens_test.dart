@@ -72,6 +72,12 @@ void main() {
     expect(find.byIcon(Icons.anchor), findsNothing);
   });
 
+  testWidgets('드라이브 테마는 직접 그린 자동차 아이콘(테마 줄 끝이라 따로 띄워 확인)', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ThemeIcon('드라이브', fallback: Icons.directions_car)));
+    expect(find.descendant(of: find.byType(ThemeIcon), matching: find.byType(CustomPaint)), findsOneWidget);
+    expect(find.byIcon(Icons.directions_car), findsNothing);
+  });
+
   testWidgets('넓은 화면: 왼쪽 메뉴 위에 로고와 이름', (tester) async {
     tester.view.physicalSize = const Size(1200, 900);
     tester.view.devicePixelRatio = 1;
