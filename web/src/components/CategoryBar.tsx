@@ -18,25 +18,29 @@ const THEME_ICON: Record<string, ThemeIcon> = {
 
 export type CategoryItem = { label: string; href: string; selected?: boolean };
 
-export function CategoryBar({ items }: { items: CategoryItem[] }) {
+/** centered: 아이콘 줄을 가운데에 둡니다(홈). 화면보다 길면 처음부터 보이도록 왼쪽부터 놓고 옆으로 넘깁니다. */
+export function CategoryBar({ items, centered = false }: { items: CategoryItem[]; centered?: boolean }) {
   return (
-    <nav aria-label="테마로 찾기" className="no-scrollbar -mx-4 flex gap-7 overflow-x-auto px-4 sm:gap-9">
-      {items.map((item) => {
-        const Icon = THEME_ICON[item.label] ?? Waves;
-        return (
-          <Link
-            key={item.label}
-            href={item.href}
-            aria-current={item.selected ? "true" : undefined}
-            className={`flex shrink-0 flex-col items-center gap-1.5 border-b-2 pb-2.5 pt-1 text-xs font-semibold transition-colors ${
-              item.selected ? "border-ink text-ink" : "border-transparent text-muted hover:border-line hover:text-ink"
-            }`}
-          >
-            <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
-            {item.label}
-          </Link>
-        );
-      })}
+    <nav aria-label="테마로 찾기" className="no-scrollbar -mx-4 overflow-x-auto px-4">
+      {/* w-max + mx-auto: 줄이 화면보다 짧을 때만 가운데로 옵니다(justify-center 는 넘칠 때 앞쪽이 잘려서 쓰지 않음) */}
+      <div className={`flex w-max gap-7 sm:gap-9 ${centered ? "mx-auto" : ""}`}>
+        {items.map((item) => {
+          const Icon = THEME_ICON[item.label] ?? Waves;
+          return (
+            <Link
+              key={item.label}
+              href={item.href}
+              aria-current={item.selected ? "true" : undefined}
+              className={`flex shrink-0 flex-col items-center gap-1.5 border-b-2 pb-2.5 pt-1 text-xs font-semibold transition-colors ${
+                item.selected ? "border-ink text-ink" : "border-transparent text-muted hover:border-line hover:text-ink"
+              }`}
+            >
+              <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+              {item.label}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }

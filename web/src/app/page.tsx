@@ -93,7 +93,13 @@ export default async function HomePage() {
         </a>
       </section>
 
-      <CategoryBar items={THEMES.map((theme) => ({ label: theme, href: listHref({ theme }) }))} />
+      {/* 테마 아이콘 줄: 위에 "카테고리" 제목, 제목과 줄 모두 가운데 */}
+      <section aria-labelledby="category-title" className="space-y-3">
+        <h2 id="category-title" className="text-center text-xl font-bold tracking-tight">
+          카테고리
+        </h2>
+        <CategoryBar centered items={THEMES.map((theme) => ({ label: theme, href: listHref({ theme }) }))} />
+      </section>
 
       <SeaTodayCard result={sea} />
 
