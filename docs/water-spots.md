@@ -33,7 +33,8 @@
 26곳 모두 사진이 있습니다(2026-12-02). 두 곳에서 가져왔습니다.
 
 - **위키미디어 공용**의 공개 라이선스 사진(CC0 · CC BY · CC BY-SA): 저작자와 라이선스를 표시합니다.
-- **플리커 자유 이용 사진**(CC BY-SA, [Openverse](https://openverse.org) 로 찾음): 저작자와 라이선스를 표시합니다.
+- **플리커 자유 이용 사진**([Openverse](https://openverse.org) 로 찾음): 저작자와 라이선스를 표시합니다.
+  - 삼양해수욕장 사진은 **CC BY-NC(비영리만 허용)** 입니다. 자유 이용 사진 중 모래와 바다가 함께 보이는 것을 사용자가 골랐고, 학습용(비영리) 결과물이라 쓸 수 있습니다. 상업적으로 쓰게 되면 다른 사진으로 바꿔야 합니다.
 - **한국관광공사 TourAPI 사진**(공공누리): 각 명소의 `info_url` 페이지에 실린 사진과 사진마다 적힌 이용 조건(`cpyrhtDivCd`)을 확인했습니다.
   - 공공누리 1유형: 출처만 밝히면 자유롭게 쓸 수 있습니다.
   - 공공누리 3유형: 출처를 밝히고, **사진을 고치면 안 됩니다**. 그래서 내려받은 원본을 크기도 줄이지 않고 그대로 넣었습니다(화면에서 잘라 보이는 것은 파일을 고친 것이 아닙니다). 사진 귀퉁이의 관광공사 표시도 지우지 않습니다.
@@ -45,7 +46,7 @@
 | `gwakji.jpg` | 곽지해수욕장 | Jeong seolah | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg) |
 | `hamdeok.jpg` | 함덕해수욕장 | Hong Da Hyeon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg) |
 | `sehwa.jpg` | 세화해변 | Bohyunlee | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%84%B8%ED%99%94%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A52.JPG) |
-| `samyang.jpg` | 삼양해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/47/3039547_image2_1.jpeg) |
+| `samyang.jpg` | 삼양해수욕장 | gadgetdan | CC BY-NC 2.0 (플리커, 비영리만) | [보기](https://www.flickr.com/photos/35187642@N00/5775987654) |
 | `hero-seongsan-dawn.jpg` | 홈 첫 인사 배경 (성산일출봉의 새벽 바다) | Sukkim1996 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg) |
 | `panpo.jpg` | 판포포구 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/14/2792114_image2_1.jpg) |
 | `beophwan.jpg` | 법환포구 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/16/3550916_image2_1.jpg) |

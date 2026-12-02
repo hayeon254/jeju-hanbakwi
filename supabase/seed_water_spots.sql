@@ -74,7 +74,7 @@ values
    '흰 모래와 검은 현무암, 맑은 초록빛 바다가 어우러진 해변입니다. 벨롱장과 세화민속오일장이 바로 옆에 있습니다.',
    '흰 모래와 검은 현무암, 초록빛 바다가 어우러진 해변이에요.', array['스노쿨링','아이와']::text[], false,
    '동쪽 해안', 'beginner', '0.5~2m', array['물놀이','스노클링']::text[], array['공중화장실']::text[], '7~8월', array['지정 해수욕장이 아니라 안전 요원이 없어요','현무암 바위가 미끄러워요']::text[], false, '064-740-6000', 'https://www.ktriptips.com/eng/tourspot/2481968', 16551, null, true, null, null, ''),
-  ('water', 'samyang', '삼양해수욕장', '해수욕장', '제주시', '제주특별자치도 제주시 삼양이동', 33.5254971286, 126.5852430307, '/photos/samyang.jpg', '한국관광공사 · 공공누리 3유형', 'https://tong.visitkorea.or.kr/cms/resource/47/3039547_image2_1.jpeg',
+  ('water', 'samyang', '삼양해수욕장', '해수욕장', '제주시', '제주특별자치도 제주시 삼양이동', 33.5254971286, 126.5852430307, '/photos/samyang.jpg', 'gadgetdan · CC BY-NC 2.0', 'https://www.flickr.com/photos/35187642@N00/5775987654',
    '화산 쇄설물과 광물이 섞인 검은 모래 해변입니다. 뜨거운 검은 모래로 하는 모래찜질이 널리 알려져 있습니다.',
    '검은 모래가 깔린 제주 시내 가까운 해수욕장이에요.', array['해수욕','주차 편한']::text[], false,
    '북쪽 해안', 'beginner', '0.5~2m', array['해수욕','모래찜질']::text[], array['주차장','화장실']::text[], '6월 말~8월 말 무렵 개장 (해마다 제주도가 공고)', array['안전 요원은 개장 기간·시간에만 있어요. 그 밖에는 들어가지 마세요','한낮의 검은 모래는 아주 뜨거워요. 신발을 신어요']::text[], true, '064-728-3991', 'https://www.ktriptips.com/kor/tourspot/129401', 26334, true, true, null, null, ''),
