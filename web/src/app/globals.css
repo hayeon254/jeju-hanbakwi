@@ -96,3 +96,19 @@ h3 {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* 지도 점을 눌렀을 때 뜨는 작은 창: 사진이 꽉 차 보이도록 Leaflet 기본 여백을 줄입니다. */
+.spot-popup .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-card);
+  padding: 0;
+}
+.spot-popup .leaflet-popup-content {
+  margin: 10px;
+}
+.spot-popup a.leaflet-popup-close-button {
+  z-index: 1;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.9);
+  top: 14px;
+  right: 14px;
+}

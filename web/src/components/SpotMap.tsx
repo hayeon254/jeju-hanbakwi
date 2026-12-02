@@ -7,6 +7,7 @@ import L from "leaflet";
 import Link from "next/link";
 import { useEffect } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
+import { SpotVisual } from "./SpotVisual";
 
 export type MapSpot = {
   id: number;
@@ -15,6 +16,9 @@ export type MapSpot = {
   lat: number;
   lng: number;
   experience: boolean; // 체험 마을·업체면 다른 색(주황)으로 찍습니다
+  imageUrl: string | null; // 점을 누르면 뜨는 작은 창에 보여 줄 사진
+  imageCredit: string | null; // 공개 라이선스 사진이라 사진과 함께 출처를 꼭 보여 줍니다
+  oneLiner: string;
 };
 
 // 이름은 우리 데이터지만, HTML 로 넣으므로 꺾쇠 같은 글자는 바꿔 둡니다.
@@ -63,10 +67,12 @@ export default function SpotMap({ spots, numbered = false, selectedId, className
 
   return (
     // fadeAnimation 을 끕니다: 탭이 뒤에 있으면 흐려지는 효과가 멈춰 지도가 회색으로 남을 때가 있어서입니다.
+    // scrollWheelZoom: 마우스 휠로 지도를 키우고 줄입니다(휴대폰은 두 손가락으로 벌리고 오므리기).
     <MapContainer
       center={center}
       zoom={zoom}
-      scrollWheelZoom={false}
+      scrollWheelZoom
+      wheelPxPerZoomLevel={90}
       fadeAnimation={false}
       className={`z-0 rounded-card ${className}`}
     >
@@ -82,11 +88,19 @@ export default function SpotMap({ spots, numbered = false, selectedId, className
           icon={markerIcon(numbered ? index + 1 : null, spot.label, spot.id === selectedId, spot.experience)}
           title={spot.title}
         >
-          <Popup>
-            <strong>{spot.title}</strong>
-            <br />
-            <Link href={`/spots/${spot.id}`} className="text-secondary underline">
-              자세히 보기
+          {/* 점을 누르면 사진 · 이름 · 한 줄 소개 · 자세히 보기. 사진이 없으면 SpotVisual 이 대체 그림을 보여 줍니다. */}
+          <Popup minWidth={220} maxWidth={240} className="spot-popup">
+            <Link href={`/spots/${spot.id}`} className="block w-[220px] text-ink no-underline">
+              <SpotVisual
+                name={spot.title}
+                src={spot.imageUrl}
+                credit={spot.imageCredit}
+                className="h-36 w-full rounded-lg"
+                sizes="240px"
+              />
+              <strong className="mt-2 block text-sm">{spot.title}</strong>
+              <span className="mt-0.5 line-clamp-2 block text-xs text-muted">{spot.oneLiner}</span>
+              <span className="mt-1.5 inline-block text-xs font-semibold text-secondary underline">자세히 보기</span>
             </Link>
           </Popup>
         </Marker>

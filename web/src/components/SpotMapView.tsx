@@ -26,6 +26,9 @@ export function SpotMapView({ spots, numbered, selectedId, className = "h-80" }:
     lat: spot.lat,
     lng: spot.lng,
     experience: isExperience(spot),
+    imageUrl: spot.image_url,
+    imageCredit: spot.image_credit,
+    oneLiner: spot.one_liner,
   }));
   return (
     <div role="region" aria-label="제주 물놀이 명소 지도">

@@ -72,7 +72,7 @@ export default async function SpotListPage({ searchParams }: { searchParams: Pro
           {/* 넓은 화면에서는 지도가 오른쪽에 붙어 따라오고, 좁은 화면에서는 목록 아래로 내려갑니다. */}
           <aside aria-label="지도" className="lg:sticky lg:top-24 lg:self-start">
             <SpotMapView spots={spots} className="h-96 lg:h-[520px]" />
-            <p className="mt-2 text-xs text-muted">점을 누르면 이름과 ‘자세히 보기’가 나와요. 지도: OpenStreetMap</p>
+            <p className="mt-2 text-xs text-muted">점을 누르면 사진과 이름이 나와요. 마우스 휠(휴대폰은 두 손가락)로 지도를 키우고 줄여요. 지도: OpenStreetMap</p>
           </aside>
         </div>
       )}

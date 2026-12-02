@@ -90,7 +90,7 @@ export default async function SpotDetailPage({ params }: Props) {
         {spot.image_source_url && (
           <figcaption className="text-right text-xs text-muted">
             <a href={spot.image_source_url} target="_blank" rel="noreferrer" className="underline">
-              사진 원본 · 라이선스 보기 (위키미디어 공용)
+              사진 원본 보기
             </a>
           </figcaption>
         )}
