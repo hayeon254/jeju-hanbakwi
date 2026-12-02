@@ -25,6 +25,7 @@ services:
       - ../supabase/migrations/004_search_count.sql:/docker-entrypoint-initdb.d/04_search_count.sql:ro
       - ../supabase/migrations/005_amenities.sql:/docker-entrypoint-initdb.d/05_amenities.sql:ro
       - ../supabase/seed_water_spots.sql:/docker-entrypoint-initdb.d/06_seed_water_spots.sql:ro
+      - ../supabase/seed_drive_spots.sql:/docker-entrypoint-initdb.d/07_seed_drive_spots.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s

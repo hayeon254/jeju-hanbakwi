@@ -72,3 +72,25 @@
 | `donnaeko.jpg` | 돈내코 (원앙폭포) | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/23/1620323_image2_1.jpg) |
 
 구글 이미지 검색에 나오는 사진은 대부분 저작권이 있어 쓰지 않았습니다. `web/public/photos/` 의 다른 사진(용머리해안·송악산·수월봉)은 지금 명소 목록에 없는 곳이라 쓰지 않습니다.
+
+## 바다 드라이브 (해안도로 10곳, 2026-12-02)
+
+데이터: [`supabase/seed_drive_spots.sql`](../supabase/seed_drive_spots.sql) — 물놀이 명소와 섞이지 않게 `source = 'drive'`, 종류는 "해안 드라이브", 테마는 "바다 드라이브"입니다. 섬 둘레를 고르게 돌도록 골랐습니다.
+
+| 이름 | 지역 · 해안 | 확인한 자료 |
+|---|---|---|
+| 신창풍차해안도로 | 제주시 · 서쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2663250) |
+| 용두암해안도로(용담해안도로) | 제주시 · 북쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/3061701) |
+| 도두동 무지개해안도로 | 제주시 · 북쪽 | [TourAPI(영문)](https://ktriptips.com/eng/tourspot/2949197) — 좌표는 같은 자료의 불어판 |
+| 하귀애월해안도로 | 제주시 · 북쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2791501) — 좌표 소수점 4자리 |
+| 조천함덕 해안도로 | 제주시 · 북동쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2792568) |
+| 월정리해안도로(김녕-오조) | 제주시 · 북동쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2738701) |
+| 성산세화해안도로 | 제주시 · 동쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2791450) |
+| 표선해안도로 | 서귀포시 · 남동쪽 | [TourAPI](https://www.ktriptips.com/kor/leisure/2704452) — 좌표 소수점 4자리 |
+| 사계해안도로 | 서귀포시 · 남서쪽 | [TourAPI 여행 기사](https://www.ktriptips.com/kor/course/2717306) — 좌표가 없어 사계리 해안 공개 사진의 위치(대략)를 씀 |
+| 고산일과해안도로(노을해안로) | 서귀포시 · 서쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2779522) |
+
+- 소개 글은 자료를 읽고 우리 말로 다시 썼습니다. 길이·볼거리·주차는 자료에 적힌 것만 썼습니다.
+- 해안 드라이브는 물에 들어가는 곳이 아니라 화면에서 난이도·수심·안전 요원 칸을 숨기고 "추천 시간"만 보여 줍니다. 지도 점은 보라색(드라이브 보라)입니다.
+- 사진은 아직 없습니다("사진 준비 중"). 사진은 고른 뒤 넣습니다.
+- 내비 검색 건수(`search_count`)는 확인하지 않아 비워 두었습니다(많이 찾는 곳 순서에서는 뒤에 옵니다).
