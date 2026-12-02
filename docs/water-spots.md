@@ -92,5 +92,19 @@
 
 - 소개 글은 자료를 읽고 우리 말로 다시 썼습니다. 길이·볼거리·주차는 자료에 적힌 것만 썼습니다.
 - 해안 드라이브는 물에 들어가는 곳이 아니라 화면에서 난이도·수심·안전 요원 칸을 숨기고 "추천 시간"만 보여 줍니다. 지도 점은 보라색(드라이브 보라)입니다.
-- 사진은 아직 없습니다("사진 준비 중"). 사진은 고른 뒤 넣습니다.
+- 사진은 사용자가 곳마다 후보 10장(도두는 무지개 돌담 사진이 5장뿐) 중에서 골랐습니다. 공공누리 3유형은 원본 그대로 넣었습니다.
+
+| 파일 | 해안도로 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `drive-sinchang.jpg` | 신창풍차해안도로 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/23/2665323_image2_1.jpg) |
+| `drive-yongduam.jpg` | 용두암해안도로 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/90/3061690_image2_1.jpg) |
+| `drive-dodu-rainbow.jpg` | 도두동 무지개해안도로 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/01/2800201_image2_1.jpg) |
+| `drive-hagwi-aewol.jpg` | 하귀애월해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/44/4073544_image2_1.jpg) |
+| `drive-jocheon-hamdeok.jpg` | 조천함덕 해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/87/4130887_image2_1.jpg) |
+| `drive-woljeong-road.jpg` | 월정리해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/01/3553601_image2_1.jpg) |
+| `drive-seongsan-sehwa.jpg` | 성산세화해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/33/3355633_image2_1.jpg) |
+| `drive-pyoseon-road.jpg` | 표선해안도로 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/52/3528452_image2_1.jpg) |
+| `drive-gosan-ilgwa.jpg` | 고산일과해안도로 | Jjw | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Suwolbong_Volcanic_Deposits.JPG) |
+
+- 사계해안도로: 처음 고른 사진(관광공사 여행 기사 사진)은 자료에 이용 조건(공공누리 유형)이 비어 있어 넣지 않았습니다. 이용 조건이 확인된 사진을 다시 고르면 넣습니다.
 - 내비 검색 건수(`search_count`)는 확인하지 않아 비워 두었습니다(많이 찾는 곳 순서에서는 뒤에 옵니다).
