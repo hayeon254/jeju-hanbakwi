@@ -33,6 +33,7 @@
 26곳 모두 사진이 있습니다(2026-12-02). 두 곳에서 가져왔습니다.
 
 - **위키미디어 공용**의 공개 라이선스 사진(CC0 · CC BY · CC BY-SA): 저작자와 라이선스를 표시합니다.
+- **플리커 자유 이용 사진**(CC BY-SA, [Openverse](https://openverse.org) 로 찾음): 저작자와 라이선스를 표시합니다.
 - **한국관광공사 TourAPI 사진**(공공누리): 각 명소의 `info_url` 페이지에 실린 사진과 사진마다 적힌 이용 조건(`cpyrhtDivCd`)을 확인했습니다.
   - 공공누리 1유형: 출처만 밝히면 자유롭게 쓸 수 있습니다.
   - 공공누리 3유형: 출처를 밝히고, **사진을 고치면 안 됩니다**. 그래서 내려받은 원본을 크기도 줄이지 않고 그대로 넣었습니다(화면에서 잘라 보이는 것은 파일을 고친 것이 아닙니다). 사진 귀퉁이의 관광공사 표시도 지우지 않습니다.
@@ -44,14 +45,14 @@
 | `gwakji.jpg` | 곽지해수욕장 | Jeong seolah | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Gwakji_Beach_in_Jeju_Island,_2022.jpg) |
 | `hamdeok.jpg` | 함덕해수욕장 | Hong Da Hyeon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Hamdeok_Beach.jpg) |
 | `sehwa.jpg` | 세화해변 | Bohyunlee | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:%EC%84%B8%ED%99%94%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A52.JPG) |
-| `samyang.jpg` | 삼양해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/07/3039507_image2_1.jpg) |
+| `samyang.jpg` | 삼양해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/47/3039547_image2_1.jpeg) |
 | `hero-seongsan-dawn.jpg` | 홈 첫 인사 배경 (성산일출봉의 새벽 바다) | Sukkim1996 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg) |
 | `panpo.jpg` | 판포포구 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/14/2792114_image2_1.jpg) |
 | `beophwan.jpg` | 법환포구 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/16/3550916_image2_1.jpg) |
 | `segial.jpg` | 세기알해변 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/73/3535973_image2_1.jpg) |
 | `hwangwooji.jpg` | 황우지해안 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/37/3585237_image2_1.jpg) |
 | `nonjitmul.jpg` | 논짓물 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/60/2740560_image2_1.jpg) |
-| `hwasun.jpg` | 화순금모래해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/49/3023849_image2_1.jpg) |
+| `hwasun.jpg` | 화순금모래해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/35/197735_image2_1.jpg) |
 | `hado-haenyeo.jpg` | 하도어촌체험마을 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/28/2502728_image2_1.jpg) |
 | `city-haenyeo.jpg` | 도시해녀 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/19/2759019_image2_1.jpg) |
 | `handam-kayak.jpg` | 한담해변 투명카약 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/44/3037944_image2_1.jpg) |
@@ -60,13 +61,13 @@
 | `gueom.jpg` | 구엄어촌체험마을 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/09/3384809_image2_1.jpg) |
 | `gimnyeong.jpg` | 김녕해수욕장 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/52/3011852_image2_1.jpg) |
 | `hyeopjae.jpg` | 협재해수욕장 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/17/3096517_image2_1.jpg) |
-| `geumneung.jpg` | 금능해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/59/2877159_image2_1.jpg) |
-| `iho.jpg` | 이호테우해수욕장 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/43/4096643_image2_1.jpg) |
+| `geumneung.jpg` | 금능해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/55/2877155_image2_1.jpg) |
+| `iho.jpg` | 이호테우해수욕장 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/39/4096639_image2_1.jpg) |
 | `woljeong.jpg` | 월정리해수욕장 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/41/3011841_image2_1.jpg) |
 | `udo.jpg` | 우도 산호해변(서빈백사) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/75/3011875_image2_1.jpg) |
 | `sinyang.jpg` | 신양섭지해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/51/1617251_image2_1.jpg) |
-| `pyoseon.jpg` | 표선해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/05/3034605_image2_1.jpg) |
-| `jungmun.jpg` | 중문색달해수욕장 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/17/3552517_image2_1.jpg) |
+| `pyoseon.jpg` | 표선해수욕장 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/13/3034613_image2_1.jpg) |
+| `jungmun.jpg` | 중문색달해수욕장 | mia! | CC BY-SA 2.0 (플리커) | [보기](https://www.flickr.com/photos/12383598@N00/49278935547) |
 | `donnaeko.jpg` | 돈내코 (원앙폭포) | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/23/1620323_image2_1.jpg) |
 
 구글 이미지 검색에 나오는 사진은 대부분 저작권이 있어 쓰지 않았습니다. `web/public/photos/` 의 다른 사진(용머리해안·송악산·수월봉)은 지금 명소 목록에 없는 곳이라 쓰지 않습니다.
