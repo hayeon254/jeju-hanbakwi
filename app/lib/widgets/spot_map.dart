@@ -24,8 +24,8 @@ class SpotMap extends StatelessWidget {
   // 제주도 한가운데쯤
   static const _jejuCenter = LatLng(33.37, 126.55);
 
-  /// 지도를 움직이거나 줄여도 이 네모(제주도 + 우도·마라도와 둘레 바다) 밖은 보이지 않게 합니다. 웹 SpotMap 의 JEJU_BOUNDS 와 같습니다.
-  static final jejuBounds = LatLngBounds(const LatLng(32.95, 126.0), const LatLng(33.75, 127.1));
+  /// 지도를 끌어도 화면 가운데가 이 네모(제주도 땅) 밖으로 나가지 않게 합니다.
+  static final jejuLand = LatLngBounds(const LatLng(33.1, 126.15), const LatLng(33.57, 126.98));
 
   @override
   Widget build(BuildContext context) {
@@ -40,8 +40,7 @@ class SpotMap extends StatelessWidget {
         options: MapOptions(
           initialCenter: single ? LatLng(points.first.lat!, points.first.lng!) : _jejuCenter,
           initialZoom: single ? 12.5 : 9.2,
-          // 점이 여럿이면 첫 화면을 점들에 맞춥니다. 화면이 넓어도 첫 화면이 제주 범위 안에 들어가야
-          // 아래 cameraConstraint 가 지도를 멈춰 세우지 않습니다.
+          // 점이 여럿이면 첫 화면을 점들에 맞춥니다.
           initialCameraFit: points.length > 1
               ? CameraFit.coordinates(
                   coordinates: [for (final s in points) LatLng(s.lat!, s.lng!)],
@@ -49,9 +48,10 @@ class SpotMap extends StatelessWidget {
                   maxZoom: 13,
                 )
               : null,
-          // 화면 가장자리가 제주 범위를 넘으려 하면 더 끌거나 줄이지 못하게 막습니다(제주 밖으로 나가지 않기).
-          cameraConstraint: CameraConstraint.contain(bounds: jejuBounds),
-          minZoom: 8,
+          // 제주 밖으로 나가지 않기: 화면 "가운데"만 제주 땅 안에 묶고, 너무 멀리 줄이지 못하게 합니다.
+          // (화면 "가장자리"를 묶는 contain 은 폰 화면 비율에서 첫 화면부터 범위를 넘어 지도가 멈춰 버려서 쓰지 않습니다)
+          cameraConstraint: CameraConstraint.containCenter(bounds: jejuLand),
+          minZoom: 8.5,
           maxZoom: 17,
           interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
         ),
