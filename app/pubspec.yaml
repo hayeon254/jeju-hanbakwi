@@ -21,6 +21,8 @@ dependencies:
   # 물때·날씨 공식 사이트, 전화 걸기, 사진 원본을 바깥 앱으로 여는 데 씁니다.
   url_launcher: ^6.3.2
   lucide_icons_flutter: ^4.0.5
+  # 윤슬 도우미에 넣은 "내 Gemini 키"를 폰의 안전한 저장소(안드로이드 Keystore)에 암호화해 둡니다.
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:

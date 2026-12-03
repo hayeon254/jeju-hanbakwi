@@ -48,8 +48,10 @@ class ApiClient {
 
   /// 윤슬 도우미 챗봇. 지난 대화를 함께 보냅니다(서버는 대화를 저장하지 않음).
   /// Gemini 키는 서버에만 있고, 앱은 우리 서버 주소만 부릅니다.
-  Future<ChatReply> postChat(List<Map<String, String>> messages) async =>
-      ChatReply.fromJson(await _post('/chat', {'messages': messages}) as Map<String, dynamic>);
+  /// [userKey]: 사용자가 넣은 본인 Gemini 키. 있으면 X-Gemini-Key 머리글로만 보냅니다(서버는 저장하지 않음).
+  Future<ChatReply> postChat(List<Map<String, String>> messages, {String? userKey}) async => ChatReply.fromJson(
+      await _post('/chat', {'messages': messages}, headers: {if (userKey != null) 'X-Gemini-Key': userKey})
+          as Map<String, dynamic>);
 
   // ---- 공통 처리 ----
 
@@ -58,11 +60,11 @@ class ApiClient {
     return _send(() => _client.get(uri, headers: {'Accept': 'application/json'}));
   }
 
-  Future<dynamic> _post(String path, Object body) async {
+  Future<dynamic> _post(String path, Object body, {Map<String, String> headers = const {}}) async {
     final uri = Uri.parse('$baseUrl$path');
     return _send(() => _client.post(
           uri,
-          headers: {'Accept': 'application/json', 'Content-Type': 'application/json; charset=utf-8'},
+          headers: {'Accept': 'application/json', 'Content-Type': 'application/json; charset=utf-8', ...headers},
           body: utf8.encode(jsonEncode(body)),
         ));
   }

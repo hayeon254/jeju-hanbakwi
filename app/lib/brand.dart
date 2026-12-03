@@ -38,7 +38,12 @@ class Brand {
     '오늘 제주 바다 파도 어때?',
   ];
   static const String chatRuleBadge = '간단 답변';
-  static const String chatRuleHint = 'AI 를 쓸 수 없어 낱말 찾기로 답했어요.';
+  static const String chatRuleHint = 'AI 대신 낱말 찾기로 답했어요.';
+  // 내 Gemini 키 (웹 brand.ts 의 chatKey… 와 같은 뜻. 앱에는 로그인이 없어 키로만 AI 를 씁니다)
+  static const String chatKeyTitle = '내 Gemini 키';
+  static const String chatKeyPitch = '내 Gemini 키를 넣으면 AI 로 답해 드려요.';
+  static const String chatKeyHelp = '키는 이 폰에만 암호화해 저장되고, 서버는 질문할 때만 쓰고 저장하지 않아요.';
+  static const String chatKeyLink = 'https://aistudio.google.com/apikey';
   static const String chatErrorTitle = '답을 받지 못했어요';
   static const String chatNotice = 'AI 답은 틀릴 수 있어요. 개장 기간·물때·통제 여부는 방문 전에 꼭 확인하세요. 사고·응급은 119, 바다 사고는 122.';
 

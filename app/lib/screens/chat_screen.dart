@@ -8,6 +8,7 @@ import '../models/chat.dart';
 import '../models/spot.dart';
 import '../tags.dart';
 import '../theme.dart';
+import '../widgets/links.dart';
 import '../widgets/state_views.dart';
 import '../widgets/trip_tags.dart';
 import 'spot_detail_screen.dart';
@@ -74,6 +75,8 @@ class _ChatScreenState extends State<ChatScreen> {
                     const Text(Brand.chatName, style: TextStyle(fontFamily: AppFonts.title, fontSize: 26, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 4),
                     const Text(Brand.chatIntro, style: TextStyle(color: AppColors.muted)),
+                    const SizedBox(height: 12),
+                    _KeyBar(controller: c),
                     const SizedBox(height: 16),
                     if (c.turns.isEmpty) _Suggestions(onTap: _submit),
                     for (final turn in c.turns) _Bubble(turn: turn),
@@ -92,6 +95,107 @@ class _ChatScreenState extends State<ChatScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// 위쪽 "내 Gemini 키" 막대: 저장한 키(앞뒤 4자만) · 넣기 · 지우기. 앱에는 로그인이 없어 키로만 AI 를 씁니다.
+class _KeyBar extends StatefulWidget {
+  const _KeyBar({required this.controller});
+  final ChatController controller;
+
+  @override
+  State<_KeyBar> createState() => _KeyBarState();
+}
+
+class _KeyBarState extends State<_KeyBar> {
+  final _draft = TextEditingController();
+  bool _open = false;
+  String? _message;
+
+  @override
+  void dispose() {
+    _draft.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final error = await widget.controller.saveKey(_draft.text);
+    if (!mounted) return;
+    setState(() {
+      _message = error ?? '저장했어요. 다음 질문부터 내 키로 물어봐요.';
+      if (error == null) _draft.clear(); // 넣은 키를 입력 칸에 남겨 두지 않습니다
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(AppRadius.card)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  c.hasKey ? '내 Gemini 키로 AI 답변 중' : Brand.chatKeyPitch,
+                  style: TextStyle(fontWeight: c.hasKey ? FontWeight.w700 : FontWeight.w400, color: c.hasKey ? AppColors.primary : AppColors.muted),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => setState(() => _open = !_open),
+                icon: const Icon(LucideIcons.keyRound, size: 16),
+                label: Text(c.maskedKey == null ? Brand.chatKeyTitle : '${Brand.chatKeyTitle} (${c.maskedKey})'),
+              ),
+            ],
+          ),
+          if (_open) ...[
+            const Divider(),
+            const Text(Brand.chatKeyHelp, style: TextStyle(fontSize: 13, color: AppColors.muted)),
+            TextButton(
+              onPressed: () => openLink(context, Brand.chatKeyLink),
+              style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+              child: const Text('키 받으러 가기'),
+            ),
+            if (c.hasKey)
+              Row(
+                children: [
+                  Text('저장한 키 ${c.maskedKey}'),
+                  TextButton(
+                    onPressed: () async {
+                      await c.clearKey();
+                      if (mounted) setState(() => _message = '이 폰에서 키를 지웠어요.');
+                    },
+                    child: const Text('지우기'),
+                  ),
+                ],
+              )
+            else
+              Row(
+                children: [
+                  Expanded(
+                    // obscureText: 옆 사람이 화면으로 키를 보지 않게 가립니다
+                    child: TextField(
+                      controller: _draft,
+                      obscureText: true,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      decoration: const InputDecoration(hintText: 'AI Studio 에서 받은 키 붙여 넣기', isDense: true),
+                      onSubmitted: (_) => _save(),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(onPressed: _save, child: const Text('저장')),
+                ],
+              ),
+            if (_message != null)
+              Padding(padding: const EdgeInsets.only(top: 6), child: Text(_message!, style: const TextStyle(fontSize: 13, color: AppColors.muted))),
+          ],
+        ],
       ),
     );
   }
@@ -187,6 +291,12 @@ class _Bubble extends StatelessWidget {
                   const Padding(
                     padding: EdgeInsets.only(top: 6),
                     child: Text('${Brand.chatRuleBadge} · ${Brand.chatRuleHint}', style: TextStyle(fontSize: 12, color: AppColors.muted)),
+                  ),
+                // 서버 안내: 키를 넣어 주세요 · 넣은 키를 쓸 수 없어요 등
+                if (turn.notice != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(turn.notice!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.secondary)),
                   ),
                 for (final spot in turn.spots) _SpotLink(spot: spot),
               ],

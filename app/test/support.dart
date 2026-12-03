@@ -87,10 +87,12 @@ class FakeApi extends ApiClient {
   /// 챗봇: [failChat] 이면 서버에 닿지 못한 척, 아니면 받은 대화를 기록하고 첫 명소를 추천합니다.
   bool failChat = false;
   final List<List<Map<String, String>>> chatCalls = [];
+  final List<String?> chatKeys = []; // 질문마다 보낸 본인 키(없으면 null)
 
   @override
-  Future<ChatReply> postChat(List<Map<String, String>> messages) async {
+  Future<ChatReply> postChat(List<Map<String, String>> messages, {String? userKey}) async {
     chatCalls.add(messages);
+    chatKeys.add(userKey);
     if (failChat) throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
     return ChatReply(
       mode: 'rule',
