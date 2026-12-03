@@ -25,7 +25,7 @@ class Settings:
     # Gemini (AI 챗봇). Google AI Studio 에서 받은 키. 비어 있으면 챗봇은 낱말 찾기로만 답합니다.
     gemini_api_key = _env("GEMINI_API_KEY")
     # 모델 이름은 바뀔 수 있어 코드 대신 .env 에서 바꿉니다.
-    gemini_model = _env("GEMINI_MODEL") or "gemini-2.5-flash"  # .env 에 빈 칸으로 있어도 기본값
+    gemini_model = _env("GEMINI_MODEL") or "gemini-3.8-flash"  # .env 에 빈 칸으로 있어도 기본값 (2.5-flash 는 2026-12-01 종료)
 
     # 이 서버를 불러도 되는 화면 주소들(쉼표로 구분). 배포한 웹·앱 주소를 여기에 추가합니다.
     allowed_origins = [o.strip() for o in _env("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
