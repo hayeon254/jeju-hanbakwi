@@ -5,11 +5,12 @@ import '../app_scope.dart';
 import '../brand.dart';
 import '../theme.dart';
 import '../widgets/theme_icons.dart';
+import 'chat_screen.dart';
 import 'home_screen.dart';
 import 'safety_screen.dart';
 import 'spots_screen.dart';
 
-/// 탭 3개(웹의 메뉴와 같음): 홈 · 명소 · 안전. 좁은 화면은 하단 탭, 넓은 화면(태블릿·웹)은 왼쪽 메뉴.
+/// 탭 4개(웹의 메뉴와 같음): 홈 · 명소 · 안전 · 윤슬 도우미. 좁은 화면은 하단 탭, 넓은 화면(태블릿·웹)은 왼쪽 메뉴.
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
@@ -17,6 +18,8 @@ class HomeShell extends StatelessWidget {
     (icon: LucideIcons.house, selected: LucideIcons.house, label: '홈'),
     (icon: LucideIcons.mapPin, selected: LucideIcons.mapPin, label: '명소'),
     (icon: LucideIcons.lifeBuoy, selected: LucideIcons.lifeBuoy, label: '안전·준비물'),
+    // 맨 뒤에 둡니다. 앞에 끼우면 홈·상세의 "안전 탭으로 가기"(2번)가 다른 탭을 열게 됩니다.
+    (icon: LucideIcons.bot, selected: LucideIcons.bot, label: Brand.chatName),
   ];
 
   @override
@@ -28,7 +31,7 @@ class HomeShell extends StatelessWidget {
         // IndexedStack: 탭을 바꿔도 각 화면이 상태(스크롤 위치, 입력 중인 글)를 유지합니다.
         final body = IndexedStack(
           index: shell.tab,
-          children: const [HomeScreen(), SpotsScreen(), SafetyScreen()],
+          children: const [HomeScreen(), SpotsScreen(), SafetyScreen(), ChatScreen()],
         );
         final wide = MediaQuery.sizeOf(context).width >= 768;
         if (wide) {

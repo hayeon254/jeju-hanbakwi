@@ -13,6 +13,7 @@ import '../widgets/links.dart';
 import '../widgets/spot_image.dart';
 import '../widgets/spot_map.dart';
 import '../widgets/state_views.dart';
+import '../widgets/trip_tags.dart';
 
 /// 상세 화면(웹의 /spots/[id]). 순서도 웹과 같습니다:
 /// 제목 → 큰 사진(+출처) → 한 줄 소개 → 핵심 네 가지 → 편의시설 → 추천 대상 → 소개 → 안전 정보 → 위치 → 기본 정보
@@ -91,7 +92,10 @@ class _DetailBody extends StatelessWidget {
       children: [
         Text(spot.title, style: const TextStyle(fontFamily: AppFonts.title, fontSize: 26, fontWeight: FontWeight.w800)),
         Text('${spot.category} · ${spot.area} · ${spot.coast}', style: const TextStyle(color: AppColors.muted)),
-        const SizedBox(height: 14),
+        // 누구랑 · 뭐할 때 · 위치 · 물을 제목 바로 아래에 두어 "나한테 맞는 곳인지" 먼저 보이게 합니다(웹과 같은 자리).
+        const SizedBox(height: 10),
+        TripTags(spot: spot),
+        const SizedBox(height: 8),
         ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.photo),
           child: AspectRatio(aspectRatio: 16 / 10, child: SpotImage(spot: spot, iconSize: 56)),

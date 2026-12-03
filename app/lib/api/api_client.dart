@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../models/chat.dart';
 import '../models/sea.dart';
 import '../models/spot.dart';
 
@@ -45,13 +46,32 @@ class ApiClient {
   /// 오늘의 제주 바다. 예보 서비스가 멈추면 서버가 503 을 줍니다.
   Future<SeaToday> getSeaToday() async => SeaToday.fromJson(await _get('/sea/today') as Map<String, dynamic>);
 
+  /// 윤슬 도우미 챗봇. 지난 대화를 함께 보냅니다(서버는 대화를 저장하지 않음).
+  /// Gemini 키는 서버에만 있고, 앱은 우리 서버 주소만 부릅니다.
+  Future<ChatReply> postChat(List<Map<String, String>> messages) async =>
+      ChatReply.fromJson(await _post('/chat', {'messages': messages}) as Map<String, dynamic>);
+
   // ---- 공통 처리 ----
 
   Future<dynamic> _get(String path, {Map<String, String>? query}) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
+    return _send(() => _client.get(uri, headers: {'Accept': 'application/json'}));
+  }
+
+  Future<dynamic> _post(String path, Object body) async {
+    final uri = Uri.parse('$baseUrl$path');
+    return _send(() => _client.post(
+          uri,
+          headers: {'Accept': 'application/json', 'Content-Type': 'application/json; charset=utf-8'},
+          body: utf8.encode(jsonEncode(body)),
+        ));
+  }
+
+  /// 보내고 응답을 JSON 으로 풉니다. GET·POST 가 같은 오류 처리를 쓰게 한 곳에 모았습니다.
+  Future<dynamic> _send(Future<http.Response> Function() request) async {
     final http.Response response;
     try {
-      response = await _client.get(uri, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 30));
+      response = await request().timeout(const Duration(seconds: 30));
     } catch (_) {
       // 서버가 꺼져 있거나 주소가 틀린 경우. 앱이 죽지 않고 안내 문구를 보여 주게 합니다.
       throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');

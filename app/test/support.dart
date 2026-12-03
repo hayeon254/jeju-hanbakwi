@@ -1,4 +1,5 @@
 import 'package:jeju_hanbakwi/api/api_client.dart';
+import 'package:jeju_hanbakwi/models/chat.dart';
 import 'package:jeju_hanbakwi/models/sea.dart';
 import 'package:jeju_hanbakwi/models/spot.dart';
 
@@ -81,6 +82,22 @@ class FakeApi extends ApiClient {
     if (missingIds.contains(id)) throw const ApiException('관광지를 찾을 수 없어요.', statusCode: 404);
     if (failSpots) throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
     return spots.firstWhere((s) => s.id == id);
+  }
+
+  /// 챗봇: [failChat] 이면 서버에 닿지 못한 척, 아니면 받은 대화를 기록하고 첫 명소를 추천합니다.
+  bool failChat = false;
+  final List<List<Map<String, String>>> chatCalls = [];
+
+  @override
+  Future<ChatReply> postChat(List<Map<String, String>> messages) async {
+    chatCalls.add(messages);
+    if (failChat) throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    return ChatReply(
+      mode: 'rule',
+      reply: '#연인과 #드라이브 #서쪽 조건으로 찾은 곳이에요.',
+      conditions: const ['연인과', '드라이브', '서쪽'],
+      spots: spots.take(1).toList(),
+    );
   }
 
   @override

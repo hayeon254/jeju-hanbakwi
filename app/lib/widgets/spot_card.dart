@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/spot.dart';
+import '../tags.dart';
 import '../theme.dart';
 import '../water.dart';
 import 'spot_image.dart';
@@ -12,12 +13,14 @@ class SpotCard extends StatelessWidget {
   final Spot spot;
   final VoidCallback onTap;
 
-  /// 사진 아래 글 네 줄이 차지하는 높이(여유 포함). 카드 높이 = 카드 폭(정사각 사진) + 이 값.
-  static const double textHeight = 104;
+  /// 사진 아래 글 다섯 줄(이름·위치·소개·#꼬리표·검색 건수)이 차지하는 높이(여유 포함).
+  /// 카드 높이 = 카드 폭(정사각 사진) + 이 값.
+  static const double textHeight = 122;
 
   @override
   Widget build(BuildContext context) {
     final badge = cardBadge(spot);
+    final tags = cardHashtags(spot);
     const muted = TextStyle(color: AppColors.muted, fontSize: 13);
     return InkWell(
       onTap: onTap,
@@ -72,6 +75,14 @@ class SpotCard extends StatelessWidget {
           ),
           Text('${spot.area} · ${spot.coast}', maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
           Text(spot.oneLiner, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+          // 누구랑·뭐할 때 꼬리표 3개까지 (예: #연인과 #친구와 #드라이브)
+          if (tags.isNotEmpty)
+            Text(
+              tags.join(' '),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: AppColors.secondary, fontSize: 12, fontWeight: FontWeight.w700),
+            ),
           if (spot.searchCount != null)
             Padding(
               padding: const EdgeInsets.only(top: 2),

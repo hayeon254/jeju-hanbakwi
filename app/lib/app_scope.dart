@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'api/api_client.dart';
 import 'controllers/spots_controller.dart';
 
-/// 탭 이동을 맡는 작은 컨트롤러. 0 = 홈, 1 = 명소, 2 = 안전
+/// 탭 이동을 맡는 작은 컨트롤러. 0 = 홈, 1 = 명소, 2 = 안전, 3 = 윤슬 도우미
 class ShellController extends ChangeNotifier {
   int tab = 0;
 

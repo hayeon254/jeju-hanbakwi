@@ -34,6 +34,12 @@ class Spot {
   final bool? hasStore;
   final String amenityNote;
 
+  // 여행 꼬리표(docs/api.md): 누구랑 · 뭐할 때 · 한라산 기준 서쪽/동쪽 · 물
+  final List<String> companions; // 부모님과 · 아이랑 · 가족과 · 연인과 · 친구와
+  final List<String> purposes; // 드라이브 · 물놀이 · 해수욕 · 산책 · 스노쿨링 · 해녀체험 · 낚시체험 · 카약체험 · 계곡
+  final String side; // 서쪽 · 동쪽
+  final String? waterType; // 해수 · 담수 · 해수+담수. 드라이브는 null
+
   const Spot({
     required this.id,
     required this.title,
@@ -64,6 +70,10 @@ class Spot {
     this.hasShower,
     this.hasStore,
     this.amenityNote = '',
+    this.companions = const [],
+    this.purposes = const [],
+    this.side = '',
+    this.waterType,
   });
 
   bool get hasLocation => lat != null && lng != null;
@@ -102,6 +112,11 @@ class Spot {
       hasShower: json['has_shower'] as bool?,
       hasStore: json['has_store'] as bool?,
       amenityNote: text('amenity_note'),
+      // 새로 생긴 칸이라, 아직 바뀌지 않은 서버가 주지 않아도 빈 값으로 받습니다.
+      companions: strings('companions'),
+      purposes: strings('purposes'),
+      side: text('side'),
+      waterType: json['water_type'] as String?,
     );
   }
 }
