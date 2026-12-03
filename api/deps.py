@@ -5,7 +5,8 @@ FastAPI 의 Depends(...) 에 넣는 함수입니다. 주소는 "무엇이 필요
 
   DB          → repo.get_repo
   오늘의 바다 → get_sea_service (테스트에서는 가짜 함수로 바꿉니다)
-  챗봇 AI     → get_chat_ai     (키가 없으면 None)
+  챗봇 AI     → get_chat_ai     (테스트에서는 가짜 AI 로 바꿉니다)
+  로그인 확인 → auth.get_optional_user
 
 앞으로 주소들이 함께 쓸 것이 생기면 여기에 함수를 더합니다.
 """
@@ -19,8 +20,7 @@ def get_sea_service():
 
 
 def get_chat_ai():
-    """챗봇이 쓸 AI 부르기 함수. 키가 없으면 None → 챗봇은 낱말 찾기 규칙으로만 답합니다."""
-    from config import settings
+    """챗봇이 쓸 AI 부르기 함수 ask(system, messages, api_key). 서버 키를 쓸지 본인 키를 쓸지는 services/chat_limits.py 가 정합니다."""
     from services.gemini import ask_gemini
 
-    return ask_gemini if settings.gemini_api_key else None
+    return ask_gemini

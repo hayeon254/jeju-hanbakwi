@@ -6,6 +6,7 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
+  add_chat_usage(row) · count_chat_usage(since, user_id, key_source, mode) → 챗봇 사용 기록
 """
 
 from functools import lru_cache
@@ -38,6 +39,22 @@ class SupabaseRepo:
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
         return result.data[0] if result.data else None
+
+    # ---------- 챗봇 사용 기록 (chat_usage) ----------
+    def add_chat_usage(self, row: dict) -> None:
+        """한 줄 적기. row = {user_id, key_source, mode}"""
+        self.db.table("chat_usage").insert(row).execute()
+
+    def count_chat_usage(self, since: str, user_id: str | None = None, key_source: str | None = None, mode: str | None = None) -> int:
+        """since(ISO 시각) 이후의 줄 수. 주어진 조건만 붙여 셉니다. (줄 내용은 받지 않고 개수만)"""
+        query = self.db.table("chat_usage").select("id", count="exact").gte("created_at", since)
+        if user_id is not None:
+            query = query.eq("user_id", user_id)
+        if key_source is not None:
+            query = query.eq("key_source", key_source)
+        if mode is not None:
+            query = query.eq("mode", mode)
+        return query.limit(1).execute().count or 0
 
 
 def get_repo() -> SupabaseRepo:

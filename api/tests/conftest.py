@@ -21,6 +21,16 @@ def no_real_keys(monkeypatch):
     monkeypatch.setattr(settings, "gemini_api_key", "")
 
 
+@pytest.fixture(autouse=True)
+def fresh_ip_counter():
+    """로그인 안 한 사람의 1분 횟수(IP별, 메모리)는 테스트마다 비웁니다. 안 비우면 앞 테스트 횟수가 쌓여 429 가 납니다."""
+    from services import chat_limits
+
+    chat_limits._recent_by_ip.clear()
+    yield
+    chat_limits._recent_by_ip.clear()
+
+
 @pytest.fixture
 def repo():
     return FakeRepo()

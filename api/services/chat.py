@@ -13,7 +13,11 @@ AI 부르기(ask_ai)와 예보(get_sea)는 밖에서 넣어 줍니다. 그래서
 """
 
 import logging
+from datetime import datetime
 from typing import Callable
+
+from config import settings
+from services import chat_limits as limits
 
 from services.conditions import find_spots, labels, read_conditions
 from services.gemini import GeminiUnavailable
@@ -208,17 +212,57 @@ def answer(messages: list[dict], spots: list[dict], sea: dict | None, ask_ai: As
             # 화면은 규칙 답으로 이어 가지만, 왜 AI 를 못 썼는지는 서버 기록(Vercel Logs)에 남깁니다.
             # 메시지에는 상태 번호·모양 오류만 있고 키는 들어 있지 않습니다(services/gemini.py).
             log.warning("Gemini 를 쓰지 못해 규칙으로 답합니다: %s", error)
-    else:
-        log.warning("GEMINI_API_KEY 가 없어 규칙으로 답합니다.")
+    # ask_ai 가 None 이면 로그인 안 함·무료 다 씀 등 정해진 이유라 기록하지 않습니다(services/chat_limits.py).
     result = rule_reply(question, spots, sea, (wanted, found, dropped))
     return {"mode": "rule", "reply": result["reply"], "conditions": wanted, "spots": pick_spots(result["spot_ids"], spots)}
 
 
-def chat(messages: list[dict], repo, get_sea: Callable[[], dict], ask_ai: AskAi | None) -> dict:
-    """주소(/chat)가 부르는 곳. 자료를 모아 answer 에 넘깁니다."""
+def chat(
+    messages: list[dict],
+    repo,
+    get_sea: Callable[[], dict],
+    ask_ai: Callable[..., dict],
+    user_id: str | None = None,
+    user_key: str | None = None,
+    ip: str = "unknown",
+    now: datetime | None = None,
+) -> dict:
+    """주소(/chat)가 부르는 곳. 횟수를 확인하고 쓸 키를 정한 뒤, 자료를 모아 answer 에 넘깁니다.
+
+    ask_ai(system, messages, api_key) — api_key 가 None 이면 서버 키로 묻습니다.
+    """
+    now = now or limits.now_utc()
+    if user_id is None:
+        limits.check_ip_rate(ip)
+    else:
+        limits.check_user_rate(repo, user_id, now)
+    plan = limits.decide(repo, user_id, user_key, has_server_key=bool(settings.gemini_api_key), now=now)
+    source = plan["key_source"]
+
+    bound = None
+    if source != "none":
+        key = user_key if source == "user" else None
+        bound = lambda system, turns: ask_ai(system, turns, key)  # noqa: E731 — 이번 질문에 쓸 키를 묶어 둡니다
+
     spots, _ = repo.list_spots(page=1, size=200)  # 명소가 100곳이 안 되어 한 번에 받습니다
     try:
         sea = get_sea()
     except SeaUnavailable:
         sea = None  # 예보가 없어도 명소 추천은 할 수 있습니다
-    return answer(messages, spots, sea, ask_ai)
+    result = answer(messages, spots, sea, bound)
+
+    limits.record(repo, user_id, source, result["mode"])
+    used = source if result["mode"] == "ai" else "none"  # AI 를 부르지 못했으면 키를 쓰지 않은 것
+    left, notice = plan["free_left"], plan["notice"]
+    if used == "server" and left is not None:
+        left -= 1
+    if source == "user" and used == "none":
+        notice = limits.BAD_USER_KEY
+    result["usage"] = {
+        "logged_in": user_id is not None,
+        "key_source": used,
+        "free_total": limits.FREE_CHATS,
+        "free_left": left,
+        "notice": notice,
+    }
+    return result

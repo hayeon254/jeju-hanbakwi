@@ -6,7 +6,10 @@ import httpx
 import pytest
 
 import main
+from auth import get_optional_user
+from config import settings as main_settings
 from deps import get_chat_ai, get_sea_service
+from schemas import User
 from services import gemini
 from services.chat import answer, build_system_prompt, pick_spots, rule_reply, sea_lines, spot_line
 from services.gemini import GeminiUnavailable, build_request, read_reply
@@ -95,9 +98,7 @@ def test_answer_logs_why_ai_was_not_used(caplog):
 
     with caplog.at_level("WARNING"):
         answer(ask("안녕"), SPOTS, None, broken_ai)
-        answer(ask("안녕"), SPOTS, None, None)
     assert "404" in caplog.text  # 배포 서버 기록에서 원인을 볼 수 있게
-    assert "GEMINI_API_KEY 가 없어" in caplog.text
 
 
 # ---------- 규칙 답 (키가 없을 때) ----------
@@ -178,23 +179,28 @@ def no_sea():
     main.app.dependency_overrides.pop(get_sea_service, None)
 
 
-def test_chat_without_key_uses_rule(client, no_sea):
+def test_chat_without_login_uses_rule(client, no_sea):
     response = client.post("/chat", json={"messages": ask("아이랑 갈 해수욕장 알려줘")})
     assert response.status_code == 200
     body = response.json()
     assert body["mode"] == "rule"
     assert 1 <= len(body["spots"]) <= 3
     assert "아이와" in body["spots"][0]["theme_tags"]
+    assert body["usage"]["logged_in"] is False and "로그인" in body["usage"]["notice"]
 
 
-def test_chat_with_fake_ai(client, no_sea):
-    main.app.dependency_overrides[get_chat_ai] = lambda: lambda system, messages: {"reply": "판포포구요.", "spot_ids": [1]}
+def test_chat_with_fake_ai(client, no_sea, monkeypatch):
+    monkeypatch.setattr(main_settings, "gemini_api_key", "server-key")
+    main.app.dependency_overrides[get_chat_ai] = lambda: lambda system, messages, key: {"reply": "판포포구요.", "spot_ids": [1]}
+    main.app.dependency_overrides[get_optional_user] = lambda: User(id="u1")
     try:
         body = client.post("/chat", json={"messages": ask("스노쿨링")}).json()
     finally:
         main.app.dependency_overrides.pop(get_chat_ai, None)
+        main.app.dependency_overrides.pop(get_optional_user, None)
     assert body["mode"] == "ai" and body["reply"] == "판포포구요."
     assert body["spots"][0]["title"] == "판포포구"
+    assert body["usage"] == {"logged_in": True, "key_source": "server", "free_total": 3, "free_left": 2, "notice": None}
 
 
 @pytest.mark.parametrize(

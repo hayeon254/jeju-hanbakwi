@@ -61,13 +61,13 @@ def read_reply(body: dict) -> dict:
     return {"reply": reply, "spot_ids": ids}
 
 
-def ask_gemini(system: str, messages: list[dict]) -> dict:
-    """Gemini 에게 묻고 {"reply", "spot_ids"} 를 돌려줍니다."""
+def ask_gemini(system: str, messages: list[dict], api_key: str | None = None) -> dict:
+    """Gemini 에게 묻고 {"reply", "spot_ids"} 를 돌려줍니다. api_key 를 주면(사용자 본인 키) 그 키로 묻습니다."""
     try:
         response = _http.post(
             URL.format(model=settings.gemini_model),
             # 키는 주소(쿼리)가 아니라 머리글로 보냅니다. 주소는 기록(로그)에 남기 쉽기 때문입니다.
-            headers={"x-goog-api-key": settings.gemini_api_key},
+            headers={"x-goog-api-key": api_key or settings.gemini_api_key},
             json=build_request(system, messages),
         )
         response.raise_for_status()

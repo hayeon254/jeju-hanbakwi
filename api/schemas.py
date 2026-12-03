@@ -117,8 +117,22 @@ class ChatRequest(BaseModel):
         return self
 
 
+class User(BaseModel):
+    id: str
+    email: str | None = None
+
+
+class ChatUsage(BaseModel):
+    logged_in: bool
+    key_source: Literal["server", "user", "none"]  # 이번 답에 쓴 키: 서버 키 · 본인 키 · 안 씀(낱말 찾기)
+    free_total: int
+    free_left: int | None = None  # 로그인 안 했거나 셀 수 없으면 None
+    notice: str | None = None     # 화면이 답 아래 보여 줄 안내
+
+
 class ChatReply(BaseModel):
     mode: Literal["ai", "rule"]
     reply: str
     conditions: list[str] = []  # 질문에서 알아들은 조건 (예: 연인과, 드라이브, 서쪽)
     spots: list[Spot]
+    usage: ChatUsage

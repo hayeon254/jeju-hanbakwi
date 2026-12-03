@@ -1,5 +1,7 @@
 """테스트용 가짜 DB. repo.SupabaseRepo 와 같은 함수를 메모리 안에서 흉내 냅니다."""
 
+from datetime import datetime, timezone
+
 
 def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: list[str], level: str, official_beach: bool) -> dict:
     """필드는 schemas.Spot 과 같습니다. (물놀이 명소)"""
@@ -82,6 +84,7 @@ SPOTS[7]["search_count"] = 121832
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
+        self.chat_usage: list[dict] = []  # 줄마다 created_at(지금 시각)을 붙입니다
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size
@@ -89,3 +92,18 @@ class FakeRepo:
 
     def get_spot(self, spot_id):
         return next((s for s in self.spots if s["id"] == spot_id), None)
+
+    # ---------- 챗봇 사용 기록 ----------
+    def add_chat_usage(self, row):
+        self.chat_usage.append({**row, "created_at": datetime.now(timezone.utc).isoformat()})
+
+    def count_chat_usage(self, since, user_id=None, key_source=None, mode=None):
+        rows = self.chat_usage
+        return sum(
+            1
+            for r in rows
+            if r["created_at"] >= since
+            and (user_id is None or r["user_id"] == user_id)
+            and (key_source is None or r["key_source"] == key_source)
+            and (mode is None or r["mode"] == mode)
+        )
