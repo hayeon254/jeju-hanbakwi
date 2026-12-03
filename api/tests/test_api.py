@@ -32,7 +32,8 @@ def test_spots_default_page(client):
     assert set(first) == {"id", "title", "category", "area", "address", "lat", "lng", "image_url", "image_credit", "image_source_url", "overview", "one_liner", "theme_tags", "indoor",
                           "coast", "level", "depth", "activities", "facilities", "season", "cautions",
                           "official_beach", "phone", "info_url", "search_count",
-                          "has_parking", "has_toilet", "has_shower", "has_store", "amenity_note"}
+                          "has_parking", "has_toilet", "has_shower", "has_store", "amenity_note",
+                          "companions", "purposes", "side", "water_type"}
 
 
 def test_spots_paging(client):
