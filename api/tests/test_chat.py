@@ -129,6 +129,7 @@ def test_build_request_maps_roles_and_asks_json():
     assert body["systemInstruction"]["parts"][0]["text"] == "지시"
     assert [c["role"] for c in body["contents"]] == ["user", "model"]
     assert body["generationConfig"]["responseMimeType"] == "application/json"
+    assert body["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low"}  # 20초 안에 답하게
 
 
 def test_read_reply_skips_thought_parts():

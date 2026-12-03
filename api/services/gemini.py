@@ -37,6 +37,8 @@ def build_request(system: str, messages: list[dict]) -> dict:
         "contents": [{"role": m["role"], "parts": [{"text": m["text"]}]} for m in messages],
         "generationConfig": {
             "temperature": 0.4,  # 낮을수록 목록 밖 이야기를 덜 지어냅니다
+            # 3.x 모델은 답하기 전에 '생각'을 오래 해서 20초를 넘깁니다. 명소 고르기엔 낮은 단계로 충분합니다.
+            "thinkingConfig": {"thinkingLevel": "low"},
             "responseMimeType": "application/json",
             "responseSchema": REPLY_SCHEMA,
         },
