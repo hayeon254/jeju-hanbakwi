@@ -35,6 +35,11 @@ export type Spot = {
   has_shower: boolean | null;
   has_store: boolean | null;
   amenity_note: string;
+  // 여행 꼬리표 (docs/api.md): 누구랑 · 뭐할 때 · 한라산 기준 서쪽/동쪽 · 물
+  companions: string[]; // 부모님과 · 아이랑 · 가족과 · 연인과 · 친구와
+  purposes: string[]; // 드라이브 · 물놀이 · 해수욕 · 산책 · 스노쿨링 · 해녀체험 · 낚시체험 · 카약체험 · 계곡
+  side: string; // 서쪽 · 동쪽
+  water_type: "해수" | "담수" | "해수+담수" | null; // 드라이브는 null
 };
 
 export type SpotList = { items: Spot[]; total: number; page: number; size: number };
@@ -50,3 +55,8 @@ export type SeaArea = {
 };
 
 export type SeaToday = { updated_at: string; source: string; areas: SeaArea[] };
+
+// POST /chat — 윤슬 도우미 챗봇 (docs/api.md)
+export type ChatRole = "user" | "model"; // user = 사람, model = 챗봇
+export type ChatMessage = { role: ChatRole; text: string };
+export type ChatReply = { mode: "ai" | "rule"; reply: string; conditions: string[]; spots: Spot[] };

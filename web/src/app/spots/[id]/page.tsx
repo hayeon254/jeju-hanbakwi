@@ -23,6 +23,7 @@ import { amenityRows, recommendFor } from "@/lib/amenities";
 import { BRAND } from "@/lib/brand";
 import { needsLookOnlyNotice } from "@/lib/experiences";
 import { LEVEL_LABEL, isDrive, parseId } from "@/lib/water";
+import { TripTags } from "@/components/TripTags";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -81,6 +82,10 @@ export default async function SpotDetailPage({ params }: Props) {
         <p className="text-sm text-muted">
           {spot.category} · {spot.area} · {spot.coast}
         </p>
+        {/* 누구랑 · 뭐할 때 · 위치 · 물을 제목 바로 아래에 두어 "나한테 맞는 곳인지" 먼저 보이게 합니다 */}
+        <div className="pt-2">
+          <TripTags spot={spot} />
+        </div>
       </header>
 
       <figure className="space-y-1">

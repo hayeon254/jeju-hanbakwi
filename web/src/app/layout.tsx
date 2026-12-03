@@ -35,6 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/spots" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
                 명소 둘러보기
               </Link>
+              <Link href="/chat" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
+                {BRAND.chatName}
+              </Link>
               <Link href="/safety" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
                 안전·준비물
               </Link>

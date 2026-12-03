@@ -3,10 +3,12 @@
 import Link from "next/link";
 import type { Spot } from "@/lib/types";
 import { LEVEL_LABEL, cardBadge, formatCount, isDrive } from "@/lib/water";
+import { cardHashtags } from "@/lib/tags";
 import { SpotVisual } from "./SpotVisual";
 
 export function SpotCard({ spot }: { spot: Spot }) {
   const badge = cardBadge(spot);
+  const tags = cardHashtags(spot);
   return (
     <Link href={`/spots/${spot.id}`} className="group block">
       <div className="relative">
@@ -33,6 +35,8 @@ export function SpotCard({ spot }: { spot: Spot }) {
           {spot.area} · {spot.coast}
         </p>
         <p className="line-clamp-1 text-muted">{spot.one_liner}</p>
+        {/* 누구랑·뭐할 때 꼬리표 3개까지 (예: #연인과 #친구와 #드라이브) */}
+        {tags.length > 0 && <p className="line-clamp-1 pt-0.5 text-xs font-semibold text-secondary">{tags.join(" ")}</p>}
         {spot.search_count != null && (
           <p className="pt-0.5 text-xs text-ink">
             내비 검색 <span className="font-semibold">{formatCount(spot.search_count)}</span>건 (2025)
