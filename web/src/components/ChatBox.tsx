@@ -4,7 +4,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Bot, MapPin, RotateCcw, Send } from "lucide-react";
+import { ChatAccess } from "@/components/ChatAccess";
+import { useAiKey } from "@/hooks/useAiKey";
 import { useChat } from "@/hooks/useChat";
+import { useLogin } from "@/hooks/useLogin";
 import { BRAND } from "@/lib/brand";
 import { MAX_TEXT, type ChatTurn } from "@/lib/chat";
 import { cardHashtags, hashtag, placeLabel } from "@/lib/tags";
@@ -61,6 +64,8 @@ function Bubble({ turn }: { turn: ChatTurn }) {
             {BRAND.chatRuleHint}
           </p>
         )}
+        {/* 서버 안내: 로그인하세요 · 무료를 다 썼어요(키를 넣어 주세요) · 넣은 키를 쓸 수 없어요 */}
+        {turn.notice && <p className="text-xs font-semibold text-secondary">{turn.notice}</p>}
         {turn.spots && turn.spots.length > 0 && (
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {turn.spots.map((spot) => (
@@ -74,7 +79,9 @@ function Bubble({ turn }: { turn: ChatTurn }) {
 }
 
 export function ChatBox() {
-  const { turns, loading, error, send, retry } = useChat();
+  const login = useLogin();
+  const aiKey = useAiKey();
+  const { turns, loading, error, usage, send, retry } = useChat({ token: login.token, userKey: aiKey.key });
   const [text, setText] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -91,6 +98,7 @@ export function ChatBox() {
 
   return (
     <div className="flex flex-col gap-4">
+      <ChatAccess login={login} aiKey={aiKey} usage={usage} />
       <div className="min-h-[320px] space-y-4 rounded-card border border-line bg-surface p-4" aria-live="polite">
         {turns.length === 0 && (
           // 첫 화면(대화 없음): 눌러서 바로 물어볼 수 있는 예시 질문

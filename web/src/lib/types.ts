@@ -59,4 +59,13 @@ export type SeaToday = { updated_at: string; source: string; areas: SeaArea[] };
 // POST /chat — 윤슬 도우미 챗봇 (docs/api.md)
 export type ChatRole = "user" | "model"; // user = 사람, model = 챗봇
 export type ChatMessage = { role: ChatRole; text: string };
-export type ChatReply = { mode: "ai" | "rule"; reply: string; conditions: string[]; spots: Spot[] };
+/** 이번 답에 쓴 키와 남은 무료 횟수 (docs/api.md POST /chat) */
+export type ChatUsage = {
+  logged_in: boolean;
+  key_source: "server" | "user" | "none";
+  free_total: number;
+  free_left: number | null;
+  notice: string | null;
+};
+// usage 는 이용 규칙이 생긴 뒤의 서버만 줍니다. 옛 서버와도 화면이 죽지 않게 선택 칸으로 둡니다.
+export type ChatReply = { mode: "ai" | "rule"; reply: string; conditions: string[]; spots: Spot[]; usage?: ChatUsage };

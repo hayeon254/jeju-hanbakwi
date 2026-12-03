@@ -28,7 +28,14 @@ export const BRAND = {
   // 누구랑(남자친구·부모님·아이…) · 뭐할 때(드라이브·물놀이…) · 서쪽/동쪽 같은 낱말을 넣으면 그 조건으로 찾아 줍니다.
   chatSuggestions: ["남자친구랑 서쪽 드라이브하고 싶어", "아이랑 동쪽에서 물놀이할 곳", "부모님과 산책하기 좋은 바다", "오늘 제주 바다 파도 어때?"],
   chatRuleBadge: "간단 답변",
-  chatRuleHint: "AI 를 쓸 수 없어 낱말 찾기로 답했어요.",
+  chatRuleHint: "AI 대신 낱말 찾기로 답했어요.",
+  // 이용 규칙: 로그인하면 AI 3번 무료, 그 뒤는 본인 Gemini 키
+  chatLoginButton: "구글로 로그인",
+  chatLoginPitch: "로그인하면 AI 답변을 3번 무료로 써 볼 수 있어요.",
+  chatLoginNotReady: "로그인 준비 중이에요. 지금은 간단 답변(낱말 찾기)으로 답해요.",
+  chatKeyTitle: "내 Gemini 키",
+  chatKeyHelp: "무료 3번을 다 쓰면 본인 키로 계속 AI 답변을 받을 수 있어요. 키는 이 브라우저에만 저장되고, 서버는 질문할 때만 쓰고 저장하지 않아요.",
+  chatKeyLink: "https://aistudio.google.com/apikey",
   chatErrorTitle: "답을 받지 못했어요",
   chatNotice: "AI 답은 틀릴 수 있어요. 개장 기간·물때·통제 여부는 방문 전에 꼭 확인하세요. 사고·응급은 119, 바다 사고는 122.",
   // 모든 화면 맨 아래에 작게 씁니다.
