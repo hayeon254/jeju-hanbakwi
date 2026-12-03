@@ -12,11 +12,14 @@ AI 를 쓰든 안 쓰든 먼저 그 조건에 맞는 명소를 서버가 직접 
 AI 부르기(ask_ai)와 예보(get_sea)는 밖에서 넣어 줍니다. 그래서 테스트는 인터넷 없이 가짜로 돌립니다.
 """
 
+import logging
 from typing import Callable
 
 from services.conditions import find_spots, labels, read_conditions
 from services.gemini import GeminiUnavailable
 from services.sea import SeaUnavailable
+
+log = logging.getLogger(__name__)
 
 MAX_SPOTS = 3  # 한 번에 추천하는 명소 수. 많으면 고르기 어렵습니다.
 MAX_TURNS = 10  # AI 에게 보내는 최근 대화 수. 길수록 느리고 사용량이 늘어납니다.
@@ -201,8 +204,12 @@ def answer(messages: list[dict], spots: list[dict], sea: dict | None, ask_ai: As
             if wanted and found and not picked:
                 picked = found[:MAX_SPOTS]  # AI 가 고르지 않았어도 조건에 맞는 곳은 보여 줍니다
             return {"mode": "ai", "reply": result["reply"], "conditions": wanted, "spots": picked}
-        except GeminiUnavailable:
-            pass  # 아래 규칙으로 답합니다
+        except GeminiUnavailable as error:
+            # 화면은 규칙 답으로 이어 가지만, 왜 AI 를 못 썼는지는 서버 기록(Vercel Logs)에 남깁니다.
+            # 메시지에는 상태 번호·모양 오류만 있고 키는 들어 있지 않습니다(services/gemini.py).
+            log.warning("Gemini 를 쓰지 못해 규칙으로 답합니다: %s", error)
+    else:
+        log.warning("GEMINI_API_KEY 가 없어 규칙으로 답합니다.")
     result = rule_reply(question, spots, sea, (wanted, found, dropped))
     return {"mode": "rule", "reply": result["reply"], "conditions": wanted, "spots": pick_spots(result["spot_ids"], spots)}
 

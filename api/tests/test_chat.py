@@ -89,6 +89,17 @@ def test_answer_falls_back_to_rule_when_ai_fails():
     assert result["spots"]  # 그래도 추천은 나옵니다
 
 
+def test_answer_logs_why_ai_was_not_used(caplog):
+    def broken_ai(system, messages):
+        raise GeminiUnavailable("Gemini 가 404 을(를) 돌려줬습니다.")
+
+    with caplog.at_level("WARNING"):
+        answer(ask("안녕"), SPOTS, None, broken_ai)
+        answer(ask("안녕"), SPOTS, None, None)
+    assert "404" in caplog.text  # 배포 서버 기록에서 원인을 볼 수 있게
+    assert "GEMINI_API_KEY 가 없어" in caplog.text
+
+
 # ---------- 규칙 답 (키가 없을 때) ----------
 def test_rule_reply_matches_theme_and_place():
     result = rule_reply("서귀포에서 스노쿨링 할 곳", SPOTS, None)
