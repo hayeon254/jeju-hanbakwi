@@ -79,8 +79,9 @@ describe("이용 규칙(로그인 · 본인 키)", () => {
     });
   });
 
-  it("usageLabel: 로그인 전엔 없음, 키가 있으면 내 키, 아니면 남은 무료 횟수", () => {
+  it("usageLabel: 키가 있으면 로그인과 상관없이 내 키, 로그인 전엔 없음, 아니면 남은 무료 횟수", () => {
     expect(usageLabel(usage, false, false)).toBeNull();
+    expect(usageLabel(null, true, false)).toBe("내 Gemini 키로 AI 답변 중"); // 로그인 없이도 키는 씀
     expect(usageLabel(usage, true, true)).toBe("내 Gemini 키로 AI 답변 중");
     expect(usageLabel(usage, false, true)).toBe("무료 AI 답변 2/3번 남음");
     expect(usageLabel(null, false, true)).toBe("AI 답변 3번 무료");

@@ -39,6 +39,10 @@ export function ChatAccess({ login, aiKey, usage }: Props) {
             <span className="font-semibold">{login.email}</span>
             {label && <span className="ml-2 rounded-pill bg-sea-pale px-2.5 py-0.5 font-semibold text-primary">{label}</span>}
           </p>
+        ) : label ? (
+          <p>
+            <span className="rounded-pill bg-sea-pale px-2.5 py-0.5 font-semibold text-primary">{label}</span>
+          </p>
         ) : (
           <p className="text-muted">{BRAND.chatLoginPitch}</p>
         )}
@@ -75,7 +79,6 @@ export function ChatAccess({ login, aiKey, usage }: Props) {
               키 받으러 가기
             </a>
           </p>
-          {!loggedIn && <p className="text-muted">키를 넣어도 로그인해야 AI 가 답해요.</p>}
           {aiKey.masked ? (
             <p className="flex items-center gap-2">
               저장한 키 <span className="font-mono">{aiKey.masked}</span>

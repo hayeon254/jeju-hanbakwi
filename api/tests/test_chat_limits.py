@@ -59,6 +59,13 @@ def test_not_logged_in_never_calls_ai(server_key):
     assert result["usage"]["notice"] == limits.NEED_LOGIN and result["usage"]["free_left"] is None
 
 
+def test_user_key_works_without_login(server_key):
+    repo, ai = FakeRepo(), FakeAi()
+    result = run(repo, ai, user_id=None, user_key=USER_KEY)
+    assert ai.keys == [USER_KEY] and result["mode"] == "ai"
+    assert result["usage"]["key_source"] == "user" and result["usage"]["logged_in"] is False
+
+
 def test_three_free_answers_then_asks_for_key(server_key):
     repo, ai = FakeRepo(), FakeAi()
     lefts = [run(repo, ai)["usage"]["free_left"] for _ in range(3)]

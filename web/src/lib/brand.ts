@@ -34,7 +34,7 @@ export const BRAND = {
   chatLoginPitch: "로그인하면 AI 답변을 3번 무료로 써 볼 수 있어요.",
   chatLoginNotReady: "로그인 준비 중이에요. 지금은 간단 답변(낱말 찾기)으로 답해요.",
   chatKeyTitle: "내 Gemini 키",
-  chatKeyHelp: "무료 3번을 다 쓰면 본인 키로 계속 AI 답변을 받을 수 있어요. 키는 이 브라우저에만 저장되고, 서버는 질문할 때만 쓰고 저장하지 않아요.",
+  chatKeyHelp: "내 키를 넣으면 로그인하지 않아도 바로 AI 답변을 받아요. 키는 이 브라우저에만 저장되고, 서버는 질문할 때만 쓰고 저장하지 않아요.",
   chatKeyLink: "https://aistudio.google.com/apikey",
   chatErrorTitle: "답을 받지 못했어요",
   chatNotice: "AI 답은 틀릴 수 있어요. 개장 기간·물때·통제 여부는 방문 전에 꼭 확인하세요. 사고·응급은 119, 바다 사고는 122.",

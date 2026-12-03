@@ -1,7 +1,7 @@
 """윤슬 도우미를 누가 · 어떤 키로 · 얼마나 쓸 수 있는지 정합니다. (docs/api.md 의 POST /chat 표)
 
+  본인 키 있음(로그인 무관)   → 본인 키로 AI (무료 횟수 안 줄어듦)
   로그인 안 함                → 낱말 찾기 + 로그인 안내
-  로그인 + 본인 키            → 본인 키로 AI (무료 횟수 안 줄어듦)
   로그인 + 무료 남음(3번)     → 서버 키로 AI
   무료 다 씀 · 서버 하루 한도 → 낱말 찾기 + 키 입력 안내
 
@@ -94,6 +94,9 @@ def decide(repo, user_id: str | None, user_key: str | None, has_server_key: bool
     key_source: "user"(본인 키) · "server"(서버 키) · "none"(AI 안 씀, 낱말 찾기)
     """
     if user_id is None:
+        # 본인 키는 우리 비용이 들지 않아 로그인 없이도 씁니다(1분 10번 제한은 IP 로 그대로).
+        if user_key:
+            return {"key_source": "user", "free_left": None, "notice": None}
         return {"key_source": "none", "free_left": None, "notice": NEED_LOGIN}
     try:
         left = free_left(repo, user_id)

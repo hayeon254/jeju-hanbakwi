@@ -23,8 +23,9 @@ export function chatHeaders(token: string | null, userKey: string | null): Recor
 
 /** 위쪽 막대에 보여 줄 AI 이용 상태 한 줄. 아직 모르면(첫 질문 전) null. */
 export function usageLabel(usage: ChatUsage | null, hasKey: boolean, loggedIn: boolean): string | null {
-  if (!loggedIn) return null;
+  // 본인 키는 로그인 없이도 씁니다(서버 규칙). 그래서 키부터 봅니다.
   if (hasKey) return "내 Gemini 키로 AI 답변 중";
+  if (!loggedIn) return null;
   if (!usage || usage.free_left === null) return `AI 답변 ${usage?.free_total ?? 3}번 무료`;
   return `무료 AI 답변 ${usage.free_left}/${usage.free_total}번 남음`;
 }
