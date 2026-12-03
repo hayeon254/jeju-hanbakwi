@@ -1,7 +1,17 @@
 // Supabase 는 "로그인"에만 씁니다. 데이터는 전부 API 서버를 거칩니다.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+/** 주소 뒤에 /rest/v1/ 같은 꼬리가 붙어 들어와도 "https://xxx.supabase.co" 앞부분만 씁니다. 틀린 글이면 undefined. */
+export function toProjectUrl(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  try {
+    return new URL(raw.trim()).origin;
+  } catch {
+    return undefined;
+  }
+}
+
+const url = toProjectUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 /** 설정 값이 둘 다 있으면 true. 없으면 로그인 기능만 꺼지고 앱은 그대로 동작합니다. */
