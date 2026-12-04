@@ -115,6 +115,8 @@ flutter build apk --dart-define-from-file=env.json
 
 `env.json` 의 `API_URL` 을 배포한 서버 주소로 바꾼 뒤 빌드합니다. 결과는 `build/app/outputs/flutter-apk/app-release.apk` 입니다.
 
+구글 플레이 · 앱 스토어에 올리는 방법(가입 조건·비용·서명·심사)은 [store-release.md](store-release.md) 에 있습니다.
+
 ## 6. 올린 뒤 확인
 
 내 PC 에서 배포한 서버를 실측 점검합니다.
