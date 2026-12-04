@@ -18,3 +18,6 @@ Thumbs.db
 # 도구가 만드는 작업 폴더
 .omc/
 .claude/
+
+# 로컬 실행 기록(start.cmd 가 만듦)
+.run/
