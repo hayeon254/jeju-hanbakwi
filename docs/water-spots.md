@@ -58,7 +58,7 @@
 | `city-haenyeo.jpg` | 도시해녀 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/19/2759019_image2_1.jpg) |
 | `handam-kayak.jpg` | 한담해변 투명카약 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/44/3037944_image2_1.jpg) |
 | `gwideok-kayak.jpg` | 귀덕바다투명카약 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/33/3066933_image2_1.jpg) |
-| `soesokkak.jpg` | 쇠소깍 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/02/3536102_image2_1.jpg) |
+| `soesokkak.jpg` | 쇠소깍 (테우) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/02/3536102_image2_1.jpg) |
 | `gueom.jpg` | 구엄어촌체험마을 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/09/3384809_image2_1.jpg) |
 | `gimnyeong.jpg` | 김녕해수욕장 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/52/3011852_image2_1.jpg) |
 | `hyeopjae.jpg` | 협재해수욕장 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/17/3096517_image2_1.jpg) |
@@ -71,7 +71,45 @@
 | `jungmun.jpg` | 중문색달해수욕장 | mia! | CC BY-SA 2.0 (플리커) | [보기](https://www.flickr.com/photos/12383598@N00/49278935547) |
 | `donnaeko.jpg` | 돈내코 (원앙폭포) | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/23/1620323_image2_1.jpg) |
 
-구글 이미지 검색에 나오는 사진은 대부분 저작권이 있어 쓰지 않았습니다. `web/public/photos/` 의 다른 사진(용머리해안·송악산·수월봉)은 지금 명소 목록에 없는 곳이라 쓰지 않습니다.
+구글 이미지 검색에 나오는 사진은 대부분 저작권이 있어 쓰지 않았습니다. `web/public/photos/` 의 다른 사진(송악산·수월봉, 예전 용머리해안 사진)은 쓰지 않습니다. 용머리해안은 아래 "바다 체험·풍경"에서 사용자가 고른 새 사진을 씁니다.
+
+## 바다 체험·풍경 (12곳, 2026-12-04)
+
+데이터: [`supabase/seed_sea_spots.sql`](../supabase/seed_sea_spots.sql) — 다른 시드의 정리(delete)에 지워지지 않게 `source = 'sea'` 입니다. 배·요트·잠수함 체험은 테마 "카약·배 체험", 해녀는 "해녀 체험", 풍경 4곳(광치기해변·산방산·사계항·용머리해안)은 테마 "바다 풍경"입니다. 물에 들어가지 않는 곳(풍경 4곳과 보기만 하는 해녀 물질 시연)은 물 종류(`water_type`)를 비워 난이도·수심·안전 요원 칸을 숨깁니다. 산방산·용머리해안의 종류는 "지질 명소"입니다.
+
+| 이름 | 종류 · 지역 | 확인한 자료 |
+|---|---|---|
+| 성산일출봉 해녀 물질 시연 | 물놀이 체험 · 서귀포시 | [자료](https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000013390) |
+| 법환해녀체험센터 | 물놀이 체험 · 서귀포시 | [자료](https://cms.seantour.com/beophwan/index.do) |
+| 월정리 투명카약 | 물놀이 체험 · 제주시 | [자료](https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018444) |
+| 김녕 요트투어 | 물놀이 체험 · 제주시 | [자료](http://www.gimnyeongyacht.co.kr/) |
+| 서귀포 잠수함 | 물놀이 체험 · 서귀포시 | [자료](https://www.submarine.co.kr/submarine/egovSubmarineList.do) |
+| 서귀포 유람선 | 물놀이 체험 · 서귀포시 | [자료](https://seogwipocruise.com/) |
+| 중문 요트투어 | 물놀이 체험 · 서귀포시 | [자료](https://www.resom.co.kr/pacific/) |
+| 중문 제트보트 | 물놀이 체험 · 서귀포시 | [자료](http://www.resom.co.kr/pacific/jetboat/divingzet.asp) |
+| 광치기해변 | 해변 · 서귀포시 | [자료](https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018413) |
+| 산방산 | 지질 명소 · 서귀포시 | [자료](https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500285) |
+| 사계항 | 포구 · 서귀포시 | [자료](https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021530) |
+| 용머리해안 | 지질 명소 · 서귀포시 | [자료](https://eticket.seogwipo.go.kr/contents?bmcode=dragon) |
+
+- 요금·운영 시간은 자주 바뀌어 넣지 않고 정보 주소로 안내합니다. 법환해녀체험센터는 공식 사이트에 체험 종료 안내가 올라온 적이 있어 "가기 전에 꼭 전화로 확인"을 주의에 넣었습니다.
+- 좌표는 자료에 없으면 오픈스트리트맵 위치(대략)를 썼습니다.
+- 사진은 사용자가 곳마다 번호 붙인 후보 중에서 골랐습니다(공공누리 1유형 · CC0 만). 체험 업체 사진은 모두 공공누리 3유형 이상(제한)이라, 체험하는 곳·출발하는 곳의 사진으로 대신한 곳은 괄호에 적었습니다. 1유형은 고쳐도 되어 가로 960px 이하로 줄였습니다.
+
+| 파일 | 명소 (사진 속 장소) | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `sea-seongsan-haenyeo.jpg` | 성산일출봉 해녀 물질 시연 (우뭇개해안(시연 장소)) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/74/4058174_image2_1.jpg) |
+| `sea-beophwan-haenyeo.jpg` | 법환해녀체험센터 (법환포구) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/10/3550910_image2_1.jpg) |
+| `sea-woljeong-kayak.jpg` | 월정리 투명카약 (월정리해변) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/93/4075293_image2_1.jpg) |
+| `sea-gimnyeong-yacht.jpg` | 김녕 요트투어 (김녕해변) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/48/3011848_image2_1.jpg) |
+| `sea-seogwipo-submarine.jpg` | 서귀포 잠수함 (서귀포항(출발 항구)) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/44/3550944_image2_1.jpg) |
+| `sea-seogwipo-cruise.jpg` | 서귀포 유람선 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/39/3551839_image2_1.jpg) |
+| `sea-jungmun-yacht.jpg` | 중문 요트투어 (대포주상절리(투어에서 보이는 곳)) | Bernard Gagnon | CC0 | [보기](https://commons.wikimedia.org/wiki/File:Daepo_Jusangjeolli_Cliff_03.jpg) |
+| `sea-jungmun-jetboat.jpg` | 중문 제트보트 (중문색달해변) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/13/3552513_image2_1.jpg) |
+| `sea-gwangchigi.jpg` | 광치기해변 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/98/4098398_image2_1.JPG) |
+| `sea-sanbangsan.jpg` | 산방산 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/61/3536261_image2_1.jpg) |
+| `sea-sagye-port.jpg` | 사계항 (형제해안도로(사계항 옆)) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/76/3552076_image2_1.jpg) |
+| `sea-yongmeori.jpg` | 용머리해안 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/12/3011812_image2_1.jpg) |
 
 ## 드라이브 (해안도로 10곳, 2026-12-02)
 
@@ -85,7 +123,7 @@
 | 하귀애월해안도로 | 제주시 · 북쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2791501) — 좌표 소수점 4자리 |
 | 조천함덕 해안도로 | 제주시 · 북동쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2792568) |
 | 월정리해안도로(김녕-오조) | 제주시 · 북동쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2738701) |
-| 성산세화해안도로 | 제주시 · 동쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2791450) |
+| 종달리해안도로 (해맞이해안로) | 제주시 · 동쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2791450) |
 | 표선해안도로 | 서귀포시 · 남동쪽 | [TourAPI](https://www.ktriptips.com/kor/leisure/2704452) — 좌표 소수점 4자리 |
 | 사계해안도로 | 서귀포시 · 남서쪽 | [TourAPI 여행 기사](https://www.ktriptips.com/kor/course/2717306) — 좌표가 없어 사계리 해안 공개 사진의 위치(대략)를 씀 |
 | 고산일과해안도로(노을해안로) | 서귀포시 · 서쪽 | [TourAPI](https://www.ktriptips.com/kor/tourspot/2779522) |
@@ -102,7 +140,7 @@
 | `drive-hagwi-aewol.jpg` | 하귀애월해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/44/4073544_image2_1.jpg) |
 | `drive-jocheon-hamdeok.jpg` | 조천함덕 해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/87/4130887_image2_1.jpg) |
 | `drive-woljeong-road.jpg` | 월정리해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/01/3553601_image2_1.jpg) |
-| `drive-seongsan-sehwa.jpg` | 성산세화해안도로 | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/33/3355633_image2_1.jpg) |
+| `drive-seongsan-sehwa.jpg` | 종달리해안도로 (해맞이해안로) | 한국관광공사 | 공공누리 1유형 | [보기](https://tong.visitkorea.or.kr/cms/resource/33/3355633_image2_1.jpg) |
 | `drive-pyoseon-road.jpg` | 표선해안도로 | 한국관광공사 | 공공누리 3유형 (변경 금지) | [보기](https://tong.visitkorea.or.kr/cms/resource/52/3528452_image2_1.jpg) |
 | `drive-gosan-ilgwa.jpg` | 고산일과해안도로 | Jjw | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Suwolbong_Volcanic_Deposits.JPG) |
 | `drive-sagye.jpg` | 사계해안도로 | Grapesurgeon | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sagye_Beach_02.jpg) |

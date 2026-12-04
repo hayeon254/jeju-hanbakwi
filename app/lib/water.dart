@@ -6,13 +6,17 @@ const levelLabel = {'beginner': '초보', 'intermediate': '중급', 'advanced': 
 
 const cities = ['제주시', '서귀포시'];
 
-const themes = ['해수욕', '스노쿨링', '아이와', '주차 편한', '해녀 체험', '카약·배 체험', '낚시 체험', '드라이브'];
+const themes = ['해수욕', '스노쿨링', '아이와', '주차 편한', '해녀 체험', '카약·배 체험', '낚시 체험', '바다 풍경', '드라이브'];
 
 /// 드라이브(해안도로)의 종류 이름. 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 칸을 보여 주지 않습니다.
 const driveCategory = '해안 드라이브';
 
 /// 해안도로(드라이브)인가. 지도에서 보라 점으로 찍고, 물놀이 칸을 숨기는 데 씁니다(웹 isDrive 와 같음).
 bool isDrive(Spot spot) => spot.category == driveCategory;
+
+/// 물에 들어가지 않는 곳인가(해안도로, 산방산·광치기해변 같은 바다 풍경). 웹 isDry 와 같음.
+/// 서버가 물 종류(water_type)를 비워 보내는 곳이라 난이도·수심·안전 요원 칸을 숨깁니다.
+bool isDry(Spot spot) => isDrive(spot) || spot.waterType == null;
 
 /// 지역·테마·검색어를 모두 만족하는 명소만 남깁니다. 비어 있는(null·빈 글자) 조건은 건너뜁니다.
 List<Spot> filterSpots(List<Spot> spots, {String? city, String? theme, String? query}) {

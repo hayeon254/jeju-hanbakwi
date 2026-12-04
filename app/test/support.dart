@@ -35,6 +35,7 @@ Map<String, dynamic> spotJson({int id = 1, String title = '곽지해수욕장', 
       'has_shower': null,
       'has_store': null,
       'amenity_note': '',
+      'water_type': '해수', // 물에 들어가는 곳(바닷물). 드라이브·바다 풍경은 extra 로 null 을 넣습니다
       ...extra,
     };
 

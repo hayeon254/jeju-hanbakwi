@@ -75,8 +75,8 @@ class _DetailBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 해안도로는 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 대신 추천 시간만 보여 줍니다.
-    final drive = isDrive(spot);
+    // 해안도로·바다 풍경은 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 대신 추천 시간만 보여 줍니다.
+    final drive = isDry(spot);
     final season = spot.season.isEmpty ? '정보 없음' : spot.season;
     final highlights = drive
         ? [(icon: LucideIcons300.calendarDays, label: '추천 시간', value: season)]
@@ -272,7 +272,7 @@ class _BasicInfoCard extends StatelessWidget {
       ('종류', spot.category),
       ('주소', spot.address),
       ('지역', '${spot.area} · ${spot.coast}'),
-      (isDrive(spot) ? '즐길 거리' : '물놀이', spot.activities.join(', ')),
+      (isDry(spot) ? '즐길 거리' : '물놀이', spot.activities.join(', ')),
       ('시설', spot.facilities.join(', ')),
       ('문의', spot.phone),
     ].where((r) => r.$2.isNotEmpty);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spot } from "./types";
-import { THEMES, byPopularity, cardBadge, isDrive, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
+import { THEMES, byPopularity, cardBadge, isDrive, isDry, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
 
 // 테스트용 명소. 필요한 칸만 바꿔 만듭니다.
 function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}): Spot {
@@ -72,7 +72,7 @@ describe("parseId · firstParam · listHref", () => {
   });
 
   it("테마 칩은 서버 선택지(GET /meta)와 같다", () => {
-    expect(THEMES).toEqual(["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "드라이브"]);
+    expect(THEMES).toEqual(["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "바다 풍경", "드라이브"]);
   });
 });
 
@@ -125,5 +125,14 @@ describe("isDrive", () => {
     expect(isDrive({ category: "해안 드라이브" })).toBe(true);
     expect(isDrive({ category: "해수욕장" })).toBe(false);
     expect(isDrive({ category: "물놀이 체험" })).toBe(false);
+  });
+});
+
+describe("isDry", () => {
+  it("해안도로와 물 종류가 빈 바다 풍경은 물에 들어가지 않는 곳", () => {
+    expect(isDry({ category: "해안 드라이브", water_type: null })).toBe(true);
+    expect(isDry({ category: "지질 명소", water_type: null })).toBe(true);
+    expect(isDry({ category: "해수욕장", water_type: "해수" })).toBe(false);
+    expect(isDry({ category: "물놀이 체험", water_type: "해수" })).toBe(false);
   });
 });

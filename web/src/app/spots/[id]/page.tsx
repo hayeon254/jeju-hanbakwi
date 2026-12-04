@@ -22,7 +22,7 @@ import { fetchSpot } from "@/lib/api";
 import { amenityRows, recommendFor } from "@/lib/amenities";
 import { BRAND } from "@/lib/brand";
 import { needsLookOnlyNotice } from "@/lib/experiences";
-import { LEVEL_LABEL, isDrive, parseId } from "@/lib/water";
+import { LEVEL_LABEL, isDry, parseId } from "@/lib/water";
 import { TripTags } from "@/components/TripTags";
 
 type Props = { params: Promise<{ id: string }> };
@@ -51,8 +51,8 @@ export default async function SpotDetailPage({ params }: Props) {
   }
   const spot = result.data;
 
-  // 해안도로는 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 대신 추천 시간만 보여 줍니다.
-  const drive = isDrive(spot);
+  // 해안도로·바다 풍경은 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 대신 추천 시간만 보여 줍니다.
+  const drive = isDry(spot);
   const highlights = drive
     ? [{ icon: CalendarDays, label: "추천 시간", value: spot.season || "정보 없음" }]
     : [

@@ -58,7 +58,7 @@ void main() {
   });
 
   test('테마는 서버 선택지(GET /meta)와 같은 순서', () {
-    expect(themes, ['해수욕', '스노쿨링', '아이와', '주차 편한', '해녀 체험', '카약·배 체험', '낚시 체험', '드라이브']);
+    expect(themes, ['해수욕', '스노쿨링', '아이와', '주차 편한', '해녀 체험', '카약·배 체험', '낚시 체험', '바다 풍경', '드라이브']);
   });
 
   group('byPopularity', () {
@@ -99,6 +99,12 @@ void main() {
     expect(isDrive(spotOf(extra: {'category': '해안 드라이브'})), isTrue);
     expect(isDrive(spotOf(extra: {'category': '해수욕장'})), isFalse);
     expect(isDrive(spotOf(extra: {'category': '물놀이 체험'})), isFalse);
+  });
+
+  test('isDry: 해안도로와 물 종류가 빈 바다 풍경은 물에 들어가지 않는 곳', () {
+    expect(isDry(spotOf(extra: {'category': '해안 드라이브', 'water_type': null})), isTrue);
+    expect(isDry(spotOf(extra: {'category': '지질 명소', 'water_type': null})), isTrue);
+    expect(isDry(spotOf(extra: {'category': '해수욕장', 'water_type': '해수'})), isFalse);
   });
 
   group('체험', () {

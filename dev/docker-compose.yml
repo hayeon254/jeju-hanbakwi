@@ -29,6 +29,8 @@ services:
       # 명소 데이터를 넣은 뒤에 꼬리표(누구랑·뭐할 때·서쪽/동쪽·해수/담수)를 붙입니다.
       - ../supabase/migrations/006_trip_tags.sql:/docker-entrypoint-initdb.d/08_trip_tags.sql:ro
       - ../supabase/migrations/007_chat_usage.sql:/docker-entrypoint-initdb.d/09_chat_usage.sql:ro
+      # 바다 체험·풍경 12곳(source = 'sea'). 006 의 칸(누구랑·뭐할 때·물)을 쓰므로 그 뒤에 넣습니다.
+      - ../supabase/seed_sea_spots.sql:/docker-entrypoint-initdb.d/10_seed_sea_spots.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s

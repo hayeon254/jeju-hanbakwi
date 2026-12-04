@@ -43,7 +43,7 @@ values
    '정식 이름은 김녕-오조 해안도로로, 김녕에서 성산 오조리까지 길게 이어집니다. 월정리 바닷가의 풍차와 에메랄드빛 바다를 보며 달릴 수 있고, 월정리 카페 거리 주변만 붐비고 나머지 구간은 한적한 편입니다.',
    '풍차와 에메랄드빛 바다를 보며 동쪽 해안을 달려요.', array['드라이브']::text[], false,
    '북동쪽 해안', 'beginner', '', array['드라이브','카페','풍차']::text[], array[]::text[], '연중', array['월정리 카페 거리 주변은 붐벼요. 길가에 차를 세우지 말아요']::text[], false, '064-740-6000', 'https://www.ktriptips.com/kor/tourspot/2738701', null, null, null, null, null, ''),
-  ('drive', 'seongsan-sehwa', '성산세화해안도로', '해안 드라이브', '제주시', '제주특별자치도 제주시 구좌읍 종달리 112-1 (시작점)', 33.5100596893, 126.9065135348, '/photos/drive-seongsan-sehwa.jpg', '한국관광공사 · 공공누리 1유형', 'https://tong.visitkorea.or.kr/cms/resource/33/3355633_image2_1.jpg',
+  ('drive', 'seongsan-sehwa', '종달리해안도로 (해맞이해안로)', '해안 드라이브', '제주시', '제주특별자치도 제주시 구좌읍 종달리 112-1 (시작점)', 33.5100596893, 126.9065135348, '/photos/drive-seongsan-sehwa.jpg', '한국관광공사 · 공공누리 1유형', 'https://tong.visitkorea.or.kr/cms/resource/33/3355633_image2_1.jpg',
    '구좌읍 세화리에서 서귀포시 성산읍 성산리까지 섬 동쪽 끝을 따라가는 해안도로로, 길이 15.8km로 제주 해안도로 가운데 가장 깁니다. 해맞이해안로의 일부이고, 우도와 성산일출봉이 번갈아 보입니다. 자전거 전용도로도 있습니다.',
    '우도와 성산일출봉을 번갈아 보며 가장 긴 해안도로를 달려요.', array['드라이브']::text[], false,
    '동쪽 해안', 'beginner', '', array['드라이브','자전거','해돋이']::text[], array[]::text[], '연중 (해 뜰 무렵 추천, 종달리 수국은 5월 말~6월)', array['자전거 도로와 함께 쓰는 구간이 있어 자전거를 조심해요','길가에 차를 세우지 말아요']::text[], false, '064-740-6000', 'https://www.ktriptips.com/kor/tourspot/2791450', null, null, null, null, null, ''),

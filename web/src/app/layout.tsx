@@ -35,11 +35,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/spots" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
                 명소 둘러보기
               </Link>
-              <Link href="/chat" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
-                {BRAND.chatName}
-              </Link>
               <Link href="/safety" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
                 안전·준비물
+              </Link>
+              {/* 앱 아래 탭과 같은 순서(명소 → 안전 → 도우미)로 둬서 웹·앱을 오가도 헷갈리지 않게 합니다. */}
+              <Link href="/chat" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
+                {BRAND.chatName}
               </Link>
             </nav>
           </div>

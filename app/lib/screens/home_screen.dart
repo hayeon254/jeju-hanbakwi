@@ -238,6 +238,7 @@ class _ThemeRow extends StatefulWidget {
     '해녀 체험': LucideIcons300.anchor, // 실제로는 직접 그린 해녀 아이콘(ThemeIcon)이 나옵니다
     '카약·배 체험': LucideIcons300.sailboat,
     '낚시 체험': LucideIcons300.fish,
+    '바다 풍경': LucideIcons300.mountain,
     '드라이브': LucideIcons300.car, // 실제로는 직접 그린 자동차(ThemeIcon)가 나옵니다
   };
 

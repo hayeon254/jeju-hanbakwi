@@ -10,7 +10,7 @@ export const LEVEL_LABEL: Record<Level, string> = {
 
 export const CITIES = ["제주시", "서귀포시"] as const;
 
-export const THEMES = ["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "드라이브"];
+export const THEMES = ["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "바다 풍경", "드라이브"];
 
 /** 드라이브(해안도로)의 종류 이름. 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 칸을 보여 주지 않습니다. */
 export const DRIVE_CATEGORY = "해안 드라이브";
@@ -18,6 +18,14 @@ export const DRIVE_CATEGORY = "해안 드라이브";
 /** 해안도로(드라이브)인가. 지도에서 다른 색 점으로 찍고, 물놀이 칸을 숨기는 데 씁니다. */
 export function isDrive(spot: Pick<Spot, "category">): boolean {
   return spot.category === DRIVE_CATEGORY;
+}
+
+/**
+ * 물에 들어가지 않는 곳인가(해안도로, 산방산·광치기해변 같은 바다 풍경).
+ * 서버가 물 종류(water_type)를 비워 보내는 곳이라, 난이도·수심·안전 요원 칸을 숨기는 데 씁니다.
+ */
+export function isDry(spot: Pick<Spot, "category" | "water_type">): boolean {
+  return isDrive(spot) || spot.water_type == null;
 }
 
 export type SpotFilter = { city?: string; theme?: string; query?: string };

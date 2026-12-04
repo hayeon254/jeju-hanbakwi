@@ -11,7 +11,7 @@ def test_health_and_meta(client):
     assert "다이빙" not in meta["themes"]
     assert "계곡" in meta["categories"]
     # 테마 칩 순서: 물놀이 테마 먼저, 체험 테마는 뒤에
-    assert meta["themes"] == ["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "드라이브"]
+    assert meta["themes"] == ["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "바다 풍경", "드라이브"]
     # 해녀·카약 체험을 따로 찾을 수 있게 테마와 종류를 더했습니다.
     assert {"해녀 체험", "카약·배 체험", "낚시 체험"} <= set(meta["themes"])
     assert "물놀이 체험" in meta["categories"]

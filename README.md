@@ -24,8 +24,8 @@ app (Flutter) ─┘                  ├▶ Gemini (윤슬 도우미 AI 답)
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 포트폴리오 PPT | [portfolio/yunseul_portfolio.pptx](portfolio/yunseul_portfolio.pptx) (⏳ 준비 중 — 이 이름으로 `portfolio/` 에 넣으면 링크가 열립니다) |
-| 2 | 기능 소개 영상 | [portfolio/yunseul_intro.mp4](portfolio/yunseul_intro.mp4) (⏳ 준비 중 — 위와 같음) |
+| 1 | 포트폴리오 PPT | [portfolio/yunseul_portfolio.pptx](portfolio/yunseul_portfolio.pptx) (13장 · 바다를 즐기는 다섯 가지 방법) · 기획: [스토리 가이드라인](portfolio/story-guide.md) |
+| 2 | 기능 소개 영상 | [portfolio/yunseul_intro.mp4](portfolio/yunseul_intro.mp4) (1분 46초 · 다섯 가지 방법 · 화면 + 자막 + 한국어 기계 음성) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-water-flax.vercel.app> · 서버 <https://jeju-water-api-sand.vercel.app/docs> · [QR 그림](portfolio/qr_web.png) |
 
 휴대폰 카메라로 찍으면 웹으로 갑니다.

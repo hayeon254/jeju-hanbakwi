@@ -4,7 +4,7 @@
 // 테마 이름은 lib/water.ts 의 THEMES 와 같아야 하고, 아이콘이 없는 테마는 물결 아이콘을 씁니다.
 // 화살표로 넘기려면 스크롤 위치를 알아야 해서 브라우저에서 동작하는 컴포넌트입니다("use client").
 import Link from "next/link";
-import { Baby, ChevronLeft, ChevronRight, Fish, Sailboat, SquareParking, Waves } from "lucide-react";
+import { Baby, ChevronLeft, ChevronRight, Fish, Mountain, Sailboat, SquareParking, Waves } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { scrollEdges } from "@/lib/scroll";
 import { DriveCar, Haenyeo, SnorkelMask, type ThemeIcon } from "./ThemeIcons";
@@ -18,6 +18,7 @@ const THEME_ICON: Record<string, ThemeIcon> = {
   "해녀 체험": Haenyeo,
   "카약·배 체험": Sailboat,
   "낚시 체험": Fish,
+  "바다 풍경": Mountain,
   드라이브: DriveCar,
 };
 
