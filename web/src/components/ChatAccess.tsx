@@ -1,8 +1,11 @@
 "use client";
 // 윤슬 도우미 위쪽 막대: 로그인 상태 · 남은 무료 횟수 · 내 Gemini 키 넣기.
 // 상태는 부모(ChatBox)가 훅에서 받아 넘겨 주고, 여기서는 그리기와 입력만 합니다.
+// 로그인(회원 가입) 전 필수 동의만은 이 막대 안에서 끝나는 일이라 useConsent 를 여기서 씁니다.
 import { useState } from "react";
+import Link from "next/link";
 import { KeyRound, LogIn, LogOut } from "lucide-react";
+import { useConsent } from "@/hooks/useConsent";
 import { BRAND } from "@/lib/brand";
 import { usageLabel } from "@/lib/chat";
 import type { SaveResult } from "@/lib/aiKey";
@@ -18,7 +21,10 @@ export function ChatAccess({ login, aiKey, usage }: Props) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [message, setMessage] = useState<string | null>(null);
+  const [consentError, setConsentError] = useState(false);
+  const consent = useConsent();
   const loggedIn = login.email !== null;
+  const showConsent = login.configured && !login.loading && !loggedIn;
   const label = usageLabel(usage, aiKey.masked !== null, loggedIn);
 
   function saveDraft() {
@@ -54,7 +60,12 @@ export function ChatAccess({ login, aiKey, usage }: Props) {
                 <LogOut size={14} aria-hidden="true" /> 로그아웃
               </button>
             ) : (
-              <button type="button" onClick={login.signIn} className="inline-flex items-center gap-1 rounded-pill bg-primary px-3 py-1.5 font-semibold text-white hover:bg-primary-dark">
+              <button
+                type="button"
+                onClick={login.signIn}
+                disabled={!consent.agreed}
+                className="inline-flex items-center gap-1 rounded-pill bg-primary px-3 py-1.5 font-semibold text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+              >
                 <LogIn size={14} aria-hidden="true" /> {BRAND.chatLoginButton}
               </button>
             )
@@ -70,6 +81,30 @@ export function ChatAccess({ login, aiKey, usage }: Props) {
           </button>
         </div>
       </div>
+
+      {showConsent && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3">
+          <label className="inline-flex cursor-pointer items-center gap-2">
+            <input
+              type="checkbox"
+              checked={consent.agreed}
+              onChange={(e) => {
+                setConsentError(!consent.setAgreed(e.target.checked));
+              }}
+              className="size-4 accent-primary"
+            />
+            {BRAND.chatConsentLabel}
+          </label>
+          <Link href="/privacy" className="font-semibold text-secondary underline">
+            내용 보기
+          </Link>
+          {consentError ? (
+            <span className="text-alert">이 브라우저에 동의를 저장할 수 없어요. 사생활 보호 창이면 일반 창에서 열어 주세요.</span>
+          ) : (
+            !consent.agreed && <span className="text-muted">{BRAND.chatConsentNeeded}</span>
+          )}
+        </div>
+      )}
 
       {open && (
         <div className="space-y-2 border-t border-line pt-3">

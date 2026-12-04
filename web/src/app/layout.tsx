@@ -50,7 +50,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>
               {BRAND.name} · {BRAND.tagline}
             </span>
-            <span>{BRAND.learningNotice}</span>
+            <span>
+              <Link href="/privacy" className="font-semibold underline">
+                {BRAND.privacyTitle}
+              </Link>{" "}
+              · {BRAND.learningNotice}
+            </span>
           </div>
         </footer>
       </body>

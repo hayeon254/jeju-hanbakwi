@@ -33,6 +33,12 @@ export const BRAND = {
   chatLoginButton: "구글로 로그인",
   chatLoginPitch: "로그인하면 AI 답변을 3번 무료로 써 볼 수 있어요.",
   chatLoginNotReady: "로그인 준비 중이에요. 지금은 간단 답변(낱말 찾기)으로 답해요.",
+  // 개인정보: 로그인(회원 가입) 전에 받는 필수 동의와 처리방침 화면(/privacy)
+  chatConsentLabel: "[필수] 개인정보 수집·이용에 동의합니다",
+  chatConsentNeeded: "로그인하려면 먼저 개인정보 수집·이용에 동의해 주세요.",
+  privacyTitle: "개인정보 처리방침",
+  // 이용자가 열람·삭제를 요청할 곳. 배포 전에 운영자 연락처(이메일 등)로 바꿔 주세요.
+  privacyContact: "운영자 연락처 준비 중",
   chatKeyTitle: "내 Gemini 키",
   chatKeyHelp: "내 키를 넣으면 로그인하지 않아도 바로 AI 답변을 받아요. 키는 이 브라우저에만 저장되고, 서버는 질문할 때만 쓰고 저장하지 않아요.",
   chatKeyLink: "https://aistudio.google.com/apikey",
