@@ -374,3 +374,9 @@ step-1 위에 웹 화면만 더했습니다. 서버가 아직 없어 자료는 `
 | 상세 화면 오늘 물때 | 서버 그대로(`/sea/today`). 웹 `lib/tide.ts`(`seaAreaFor` 제주시·서귀포 앞바다 고르기, `nextTide`, `koreaTime`)·`components/SpotTide.tsx`, 앱 `tide.dart`·`SpotDetailController.sea`·`seaFailed`·`_TideSection`. 물에 들어가지 않는 곳은 안 보임, 예보가 꺼져 있으면 안내 + 국립해양조사원 링크 | ✅ vitest 102 · lint · tsc · build / flutter test 103 · analyze 0 | ✅ 로컬 웹 곽지 상세: 제주시 앞바다 간조 03:00·만조 09:00·간조 16:00·만조 21:00, 다음 물때 간조 16:00 · ✅ 에뮬레이터(배포 서버) 판포포구 상세: 같은 물때·다음 물때 표시 · ⏳ 서귀포 쪽 명소 화면은 안 봄(테스트로 확인) |
 | 가까운 순 — 앱 | 패키지 `geolocator`(허락받고 설치), Android 대략 위치 권한(ACCESS_COARSE_LOCATION)만. `location.dart`(`deviceLocation`: 한 번 묻고, 못 받으면 마지막 위치, 그래도 없으면 null), `SpotsController.locate`·`sortByNear`·`clearNear`·`distanceTo`, `distanceKm`·`sortByDistance`·`formatDistance`(water.dart), 명소 탭 단추·카드 거리. 카드 글 높이 142(개장 철 줄 포함) | ✅ flutter test 105 · analyze 0 · `flutter build web` | ✅ 에뮬레이터(배포 서버, 위치를 서귀포시청으로 흉내): 황우지해안 2.4km → 서귀포 잠수함 2.5km 순, 위치를 못 받을 때 빨간 안내 · Android 대략 위치라 웹보다 수백 m~1km 다름 · ⏳ 실제 폰은 안 해 봄 |
 | 폰 폭 웹 머리말 | `app/layout.tsx`: 640px 미만에서는 메뉴를 로고 아래 줄로 내림(넘치면 옆으로 밀기). 전에는 375px 에서 "윤슬 도우미"가 잘리고 "관리자"가 화면 밖으로 밀림 | ✅ lint · tsc · vitest 102 · build | ✅ 로컬 웹 375px(가짜 관리자): 메뉴 4개 모두 화면 안(오른쪽 끝 296px / 375px) · 1280px: 예전처럼 한 줄(머리말 높이 65px) |
+
+## 보안 진단 조치 (my-jeju, 2026-12-07, `docs/security-review.md`)
+
+| 항목 | 한 일 | 검사 | 실제로 켜서 본 것 |
+|---|---|---|---|
+| #1 웹 보안 머리글 | `lib/securityHeaders.ts`(CSP·X-Frame-Options·nosniff·Referrer-Policy·Permissions-Policy) → `next.config.ts` `headers()`, `poweredByHeader: false` | ✅ vitest 107 · lint · tsc · build | ✅ 로컬 dev: 머리글 5개, 홈 사진·지도 타일·목록·상세·윤슬 도우미·관리자 콘솔 오류 0 · ⏳ 배포 웹 머리글(배포 뒤 확인) · ⏳ 진짜 구글 로그인 왕복 |
