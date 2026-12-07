@@ -75,6 +75,10 @@ class SpotCard extends StatelessWidget {
           ),
           Text('${spot.area} · ${spot.coast}', maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
           Text(spot.oneLiner, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+          // 개장(이용) 철: 철이면 청록 글씨로 "지금 개장 철", 아니면 회색으로 개장 달
+          if (seasonNote(spot, koreaMonth()) case final season?)
+            Text(season.text,
+                style: TextStyle(color: season.now ? AppColors.secondary : AppColors.muted, fontSize: 12, fontWeight: FontWeight.w700)),
           // 누구랑·뭐할 때 꼬리표 3개까지 (예: #연인과 #친구와 #드라이브)
           if (tags.isNotEmpty)
             Text(

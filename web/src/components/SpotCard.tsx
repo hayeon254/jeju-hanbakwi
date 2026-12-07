@@ -2,13 +2,14 @@
 // 테두리 없이 사진 모서리만 둥글게 하고, 사진 위 왼쪽에 "지정 해수욕장"·"체험" 꼬리표를 붙입니다.
 import Link from "next/link";
 import type { Spot } from "@/lib/types";
-import { LEVEL_LABEL, cardBadge, formatCount, isDry } from "@/lib/water";
+import { LEVEL_LABEL, cardBadge, formatCount, isDry, koreaMonth, seasonNote } from "@/lib/water";
 import { cardHashtags } from "@/lib/tags";
 import { SpotVisual } from "./SpotVisual";
 
 export function SpotCard({ spot }: { spot: Spot }) {
   const badge = cardBadge(spot);
   const tags = cardHashtags(spot);
+  const season = seasonNote(spot, koreaMonth());
   return (
     <Link href={`/spots/${spot.id}`} className="group block">
       <div className="relative">
@@ -35,6 +36,8 @@ export function SpotCard({ spot }: { spot: Spot }) {
           {spot.area} · {spot.coast}
         </p>
         <p className="line-clamp-1 text-muted">{spot.one_liner}</p>
+        {/* 개장(이용) 철: 철이면 청록 글씨로 "지금 개장 철", 아니면 회색으로 개장 달 */}
+        {season && <p className={`text-xs font-semibold ${season.now ? "text-secondary" : "text-muted"}`}>{season.text}</p>}
         {/* 누구랑·뭐할 때 꼬리표 3개까지 (예: #연인과 #친구와 #드라이브) */}
         {tags.length > 0 && <p className="line-clamp-1 pt-0.5 text-xs font-semibold text-secondary">{tags.join(" ")}</p>}
         {spot.search_count != null && (

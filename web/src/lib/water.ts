@@ -108,3 +108,22 @@ export function cardBadge(spot: Pick<Spot, "category" | "official_beach">): stri
   if (spot.official_beach) return "지정 해수욕장";
   return null;
 }
+
+/** 한국 시각으로 지금 몇 월인지(1~12). 서버가 외국 시간대에서 돌아도 제주 기준 달을 씁니다. */
+export function koreaMonth(date = new Date()): number {
+  return Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", month: "numeric" }).format(date));
+}
+
+/**
+ * 카드에 붙일 "개장 철" 한 줄. season 글자("6월 말~8월 말 무렵 개장", "4~10월 09:00~18:00")의 맨 앞 달 범위만 읽습니다.
+ * 연중 여는 곳이나 달을 읽을 수 없는 곳은 null(표시 안 함). 날짜는 해마다 바뀌어 "철"이라고만 씁니다.
+ */
+export function seasonNote(spot: Pick<Spot, "season" | "official_beach">, month: number): { text: string; now: boolean } | null {
+  const match = /^(\d{1,2})월?\s*(?:초|중순|말)?\s*~\s*(\d{1,2})월/.exec(spot.season.trim());
+  if (!match) return null;
+  const from = Number(match[1]);
+  const to = Number(match[2]);
+  const now = from <= to ? month >= from && month <= to : month >= from || month <= to;
+  const word = spot.official_beach ? "개장" : "이용";
+  return now ? { text: `지금 ${word} 철`, now } : { text: `${word} ${from}~${to}월`, now };
+}

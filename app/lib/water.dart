@@ -84,6 +84,22 @@ String? cardBadge(Spot spot) {
   return null;
 }
 
+/// 한국 시각으로 지금 몇 월인지(1~12). 폰 시간대가 달라도 제주 기준 달을 씁니다(한국은 서머타임 없이 UTC+9).
+int koreaMonth([DateTime? now]) => (now ?? DateTime.now()).toUtc().add(const Duration(hours: 9)).month;
+
+final _seasonRange = RegExp(r'^(\d{1,2})월?\s*(?:초|중순|말)?\s*~\s*(\d{1,2})월');
+
+/// 카드에 붙일 "개장 철" 한 줄(웹 seasonNote 와 같음). season 맨 앞의 달 범위만 읽고,
+/// 연중 여는 곳이나 달을 읽을 수 없는 곳은 null. 날짜는 해마다 바뀌어 "철"이라고만 씁니다.
+({String text, bool now})? seasonNote(Spot spot, int month) {
+  final m = _seasonRange.firstMatch(spot.season.trim());
+  if (m == null) return null;
+  final from = int.parse(m.group(1)!), to = int.parse(m.group(2)!);
+  final now = from <= to ? month >= from && month <= to : month >= from || month <= to;
+  final word = spot.officialBeach ? '개장' : '이용';
+  return now ? (text: '지금 $word 철', now: true) : (text: '$word $from~$to월', now: false);
+}
+
 // ---- 체험(해녀·카약·배·낚시) ----
 
 typedef ExperienceKind = ({String theme, String title, String desc});

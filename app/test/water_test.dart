@@ -88,6 +88,15 @@ void main() {
     expect(formatSearchCount(12345678), '1,234.6만');
   });
 
+  test('seasonNote: 철이면 "지금 개장 철", 아니면 개장 달, 연중이면 없음', () {
+    final beach = spotOf(extra: {'season': '6월 말~8월 말 무렵 개장 (해마다 제주도가 공고)', 'official_beach': true});
+    expect(seasonNote(beach, 7), (text: '지금 개장 철', now: true));
+    expect(seasonNote(beach, 12), (text: '개장 6~8월', now: false));
+    expect(seasonNote(spotOf(extra: {'season': '4~10월 09:00~18:00', 'official_beach': false}), 5), (text: '지금 이용 철', now: true));
+    expect(seasonNote(spotOf(extra: {'season': '연중 (날씨에 따라 운항)', 'official_beach': false}), 1), isNull);
+    expect(koreaMonth(DateTime.utc(2026, 11, 30, 16)), 12); // 한국은 이미 12월 1일 새벽
+  });
+
   test('cardBadge: 체험 > 지정 해수욕장 > 없음', () {
     expect(cardBadge(spotOf(extra: {'category': '물놀이 체험', 'official_beach': false})), '체험');
     expect(cardBadge(spotOf(extra: {'category': '해안 드라이브', 'official_beach': false})), '드라이브');

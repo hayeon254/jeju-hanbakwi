@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spot } from "./types";
-import { LIST_STEP, nextShown, THEMES, byPopularity, cardBadge, isDrive, isDry, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
+import { LIST_STEP, nextShown, THEMES, byPopularity, cardBadge, koreaMonth, seasonNote, isDrive, isDry, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
 
 // 테스트용 명소. 필요한 칸만 바꿔 만듭니다.
 function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}): Spot {
@@ -143,5 +143,21 @@ describe("nextShown (명소 목록 더 보기)", () => {
     expect(nextShown(20, 48)).toBe(40);
     expect(nextShown(40, 48)).toBe(48);
     expect(nextShown(48, 48)).toBe(48);
+  });
+});
+
+describe("seasonNote (카드의 개장 철)", () => {
+  const beach = { season: "6월 말~8월 말 무렵 개장 (해마다 제주도가 공고)", official_beach: true };
+  it("철이면 '지금 개장 철', 아니면 개장 달을 보여 준다", () => {
+    expect(seasonNote(beach, 7)).toEqual({ text: "지금 개장 철", now: true });
+    expect(seasonNote(beach, 12)).toEqual({ text: "개장 6~8월", now: false });
+    expect(seasonNote({ season: "4~10월 09:00~18:00", official_beach: false }, 5)).toEqual({ text: "지금 이용 철", now: true });
+  });
+  it("연중이거나 달을 읽을 수 없으면 표시하지 않는다", () => {
+    expect(seasonNote({ season: "연중 (날씨에 따라 운항)", official_beach: false }, 1)).toBeNull();
+    expect(seasonNote({ season: "", official_beach: true }, 7)).toBeNull();
+  });
+  it("한국 시각의 달을 쓴다", () => {
+    expect(koreaMonth(new Date("2026-11-30T16:00:00Z"))).toBe(12); // 한국은 이미 12월 1일 새벽
   });
 });
