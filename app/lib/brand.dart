@@ -19,6 +19,7 @@ class Brand {
       '이름·주소·전화·시설은 공공 관광 정보에서 확인했고, 수심·난이도·주의 사항은 안내용 예시예요. 개장 기간과 물때는 방문 전에 꼭 확인하세요.';
   static const String emptyTitle = '조건에 맞는 명소가 없어요';
   static const String emptyHint = '지역이나 테마를 바꾸거나 검색어를 지워 보세요.';
+  static const String moreButton = '더 보기'; // 명소 목록 아래: 20곳씩 더 보여 주기
   static const String errorTitle = '명소 정보를 불러오지 못했어요';
   static const String notFoundTitle = '명소를 찾을 수 없어요';
 

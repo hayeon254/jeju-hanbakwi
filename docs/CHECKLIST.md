@@ -307,6 +307,7 @@ step-1 위에 웹 화면만 더했습니다. 서버가 아직 없어 자료는 `
 | 묶음 | 한 일 | 검사 | 실제로 켜서 본 것 |
 |---|---|---|---|
 | 웹 | `/spots` 카드 목록을 `components/SpotCardList.tsx`(클라이언트)로, `LIST_STEP`·`nextShown`(`lib/water.ts`), `BRAND.moreButton`, 조건 주소를 key 로 써서 다시 20곳부터 | ✅ vitest 91(nextShown) · lint · tsc · build | ✅ 로컬 웹: 48곳 → 카드 20 → 더 보기 40 → 48·버튼 사라짐, 제주시 칩 → 26곳 중 20·"더 보기 (20 / 26)"·지도 점 26개 |
+| 앱 | `SpotsController.shown`·`shownSpots`·`hasMore`·`showMore`(조건을 바꾸면 다시 20곳), 명소 탭 카드 아래 "더 보기 (n / 전체)", `Brand.moreButton`. 지도는 조건에 맞는 곳 모두 | ✅ flutter test 99(20→40→48·끝이면 그대로·검색하면 다시 20곳) · analyze 0 | ✅ 에뮬레이터(배포 서버): 명소 탭 48곳 → 더 보기 (20 / 48) → (40 / 48) → 48곳·버튼 사라짐(맨 끝 용머리해안) |
 
 ## 확인하다 찾아 고친 것
 

@@ -133,6 +133,7 @@ class _SpotsScreenState extends State<SpotsScreen> {
           // 폰은 2열, 넓은 화면은 3~4열. 카드 높이 = 정사각 사진 + 글 네 줄(SpotCard.textHeight)
           final columns = box.maxWidth >= 900 ? 4 : (box.maxWidth >= 600 ? 3 : 2);
           final cardWidth = (box.maxWidth - 32 - (columns - 1) * 14) / columns;
+          final shown = spots.shownSpots; // 20곳씩, "더 보기"로 더
           return CustomScrollView(
             slivers: [
               SliverPadding(
@@ -144,10 +145,22 @@ class _SpotsScreenState extends State<SpotsScreen> {
                     mainAxisSpacing: 20,
                     mainAxisExtent: cardWidth + SpotCard.textHeight,
                   ),
-                  itemCount: visible.length,
-                  itemBuilder: (context, i) => SpotCard(spot: visible[i], onTap: () => open(visible[i])),
+                  itemCount: shown.length,
+                  itemBuilder: (context, i) => SpotCard(spot: shown[i], onTap: () => open(shown[i])),
                 ),
               ),
+              if (spots.hasMore)
+                SliverPadding(
+                  padding: const EdgeInsets.only(top: 20),
+                  sliver: SliverToBoxAdapter(
+                    child: Center(
+                      child: OutlinedButton(
+                        onPressed: spots.showMore,
+                        child: Text('${Brand.moreButton} (${shown.length} / ${visible.length})'),
+                      ),
+                    ),
+                  ),
+                ),
               // 맨 아래: 안내용 예시 값이라는 알림과 학습용 표시
               const SliverPadding(
                 padding: EdgeInsets.fromLTRB(16, 24, 16, 0),

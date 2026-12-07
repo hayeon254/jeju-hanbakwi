@@ -40,6 +40,25 @@ void main() {
       expect(c.visible.map((s) => s.id), [3]);
     });
 
+    test('카드 목록은 20곳씩, 더 보기로 20곳씩 더, 조건이 바뀌면 다시 20곳부터', () async {
+      final many = [for (var i = 1; i <= 48; i++) spotOf(id: i, title: '명소$i')];
+      final c = SpotsController(api: FakeApi(spots: many));
+      await c.load();
+      expect(c.shownSpots.length, 20);
+      expect(c.hasMore, isTrue);
+      c.showMore();
+      expect(c.shownSpots.length, 40);
+      c.showMore();
+      expect(c.shownSpots.map((s) => s.id), [for (var i = 1; i <= 48; i++) i]);
+      expect(c.hasMore, isFalse);
+      c.showMore(); // 끝이면 그대로
+      expect(c.shown, 48);
+      expect(c.visible.length, 48); // 지도는 늘 전체
+      c.setQuery('명소1');
+      expect(c.shown, SpotsController.listStep);
+      expect(c.hasMore, isFalse); // 명소1·10~19 = 11곳
+    });
+
     test('많이 찾는 곳은 검색 건수 순', () async {
       final c = SpotsController(api: FakeApi(spots: sample));
       await c.load();
