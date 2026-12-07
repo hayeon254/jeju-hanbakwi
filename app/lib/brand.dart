@@ -57,4 +57,21 @@ class Brand {
 
   static const String popularityNote =
       '한국관광 데이터랩 인기 관광지 Top100 의 T map 내비게이션 검색 건수(2025년 1~12월) 순서예요. 순위권 밖인 곳은 뒤에 와요.';
+
+  // 관리자 화면 (웹 brand.ts 의 admin… 문구와 같습니다). 탭은 관리자에게만 보이고, 실제로 막는 일은 서버가 합니다.
+  static const String adminMenu = '관리자';
+  static const String adminName = '명소 관리';
+  static const String adminEntry = '관리자 로그인';
+  static const String adminIntro = '명소를 찾고, 새로 넣고, 고치고, 숨길 수 있어요. 숨긴 명소는 일반 화면과 윤슬 도우미 추천에서 빠지고, 언제든 다시 보이게 할 수 있어요.';
+  static const String adminLoginPitch = '관리자 이메일로 구글 로그인해 주세요.';
+  static const String adminForbidden = '이 계정은 관리자가 아니에요. 관리자 이메일로 다시 로그인해 주세요.';
+  static const String adminSearchHint = '이름 · 주소 · 분류 · 지역 · 꼬리표로 찾기';
+  static const String adminEmptyTitle = '찾는 명소가 없어요';
+  static const String adminEmptyHint = '찾을 말이나 보기 조건을 바꿔 보세요.';
+  static const String adminErrorTitle = '명소 목록을 불러오지 못했어요';
+  static const String loginButton = '구글로 로그인';
+  static const String loginNotReady = '로그인 준비 중이에요. (앱에 Supabase 설정 값이 없어요)';
+  static const String consentLabel = '[필수] 개인정보 수집·이용에 동의합니다';
+  static const String consentNeeded = '로그인하려면 먼저 개인정보 수집·이용에 동의해 주세요.';
+  static const String privacyTitle = '개인정보 처리방침 보기';
 }

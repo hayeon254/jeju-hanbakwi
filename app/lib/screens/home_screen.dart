@@ -20,6 +20,7 @@ import '../widgets/spot_image.dart';
 import '../widgets/spot_map.dart';
 import '../widgets/theme_icons.dart';
 import '../widgets/state_views.dart';
+import 'admin_screen.dart';
 import 'spot_detail_screen.dart';
 
 /// 첫 화면 (웹의 홈과 같은 순서):
@@ -83,6 +84,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 28),
                 const NoticeBox(Brand.sampleNotice),
                 const LearningFooter(),
+                // 관리자만 쓰는 화면으로 가는 작은 입구. 들어가도 관리자가 아니면 서버가 막습니다.
+                Center(
+                  child: TextButton(
+                    onPressed: () => AdminScreen.open(context),
+                    child: const Text(Brand.adminEntry, style: TextStyle(fontSize: 12, color: AppColors.muted)),
+                  ),
+                ),
               ],
             ),
           ),

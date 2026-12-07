@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../models/admin.dart';
 import '../models/chat.dart';
 import '../models/sea.dart';
 import '../models/spot.dart';
@@ -53,20 +54,47 @@ class ApiClient {
       await _post('/chat', {'messages': messages}, headers: {if (userKey != null) 'X-Gemini-Key': userKey})
           as Map<String, dynamic>);
 
-  // ---- 공통 처리 ----
+  /// 화면 선택지. 관리자 폼이 이 목록에서만 고르게 합니다.
+  Future<Meta> getMeta() async => Meta.fromJson(await _get('/meta') as Map<String, dynamic>);
 
-  Future<dynamic> _get(String path, {Map<String, String>? query}) async {
-    final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
-    return _send(() => _client.get(uri, headers: {'Accept': 'application/json'}));
+  // ---- 관리자 (docs/api.md "관리자"). 로그인 토큰을 Authorization 머리글로 보냅니다.
+  // 관리자인지는 서버가 정합니다: 토큰이 없거나 틀리면 401, 관리자 이메일이 아니면 403.
+
+  /// [hidden]: null = 모두, true = 숨긴 곳만, false = 보이는 곳만
+  Future<AdminSpotPage> getAdminSpots(String token, {String q = '', bool? hidden, int page = 1, int size = 20}) async {
+    final query = {
+      if (q.trim().isNotEmpty) 'q': q.trim(),
+      if (hidden != null) 'hidden': '$hidden',
+      'page': '$page',
+      'size': '$size',
+    };
+    return AdminSpotPage.fromJson(await _get('/admin/spots', query: query, headers: _auth(token)) as Map<String, dynamic>);
   }
 
-  Future<dynamic> _post(String path, Object body, {Map<String, String> headers = const {}}) async {
+  Future<AdminSpot> createAdminSpot(String token, Map<String, Object?> body) async =>
+      AdminSpot.fromJson(await _post('/admin/spots', body, headers: _auth(token)) as Map<String, dynamic>);
+
+  /// 보낸 칸만 고칩니다. 숨기기 `{hidden: true}`, 다시 보이기 `{hidden: false}`.
+  Future<AdminSpot> updateAdminSpot(String token, int id, Map<String, Object?> body) async =>
+      AdminSpot.fromJson(await _post('/admin/spots/$id', body, headers: _auth(token), method: 'PATCH') as Map<String, dynamic>);
+
+  Map<String, String> _auth(String token) => {'Authorization': 'Bearer $token'};
+
+  // ---- 공통 처리 ----
+
+  Future<dynamic> _get(String path, {Map<String, String>? query, Map<String, String> headers = const {}}) async {
+    final uri = Uri.parse('$baseUrl$path').replace(queryParameters: (query == null || query.isEmpty) ? null : query);
+    return _send(() => _client.get(uri, headers: {'Accept': 'application/json', ...headers}));
+  }
+
+  /// 본문을 JSON 으로 보냅니다. [method] 는 POST(기본) 또는 PATCH.
+  Future<dynamic> _post(String path, Object body, {Map<String, String> headers = const {}, String method = 'POST'}) async {
     final uri = Uri.parse('$baseUrl$path');
-    return _send(() => _client.post(
-          uri,
-          headers: {'Accept': 'application/json', 'Content-Type': 'application/json; charset=utf-8', ...headers},
-          body: utf8.encode(jsonEncode(body)),
-        ));
+    final allHeaders = {'Accept': 'application/json', 'Content-Type': 'application/json; charset=utf-8', ...headers};
+    final bytes = utf8.encode(jsonEncode(body));
+    return _send(() => method == 'PATCH'
+        ? _client.patch(uri, headers: allHeaders, body: bytes)
+        : _client.post(uri, headers: allHeaders, body: bytes));
   }
 
   /// 보내고 응답을 JSON 으로 풉니다. GET·POST 가 같은 오류 처리를 쓰게 한 곳에 모았습니다.
@@ -92,6 +120,11 @@ class ApiClient {
     try {
       final json = jsonDecode(text);
       if (json is Map && json['detail'] is String) return json['detail'] as String;
+      // 422(입력 모양이 틀림)는 detail 이 목록이라 첫 줄의 msg 를 씁니다.
+      if (json is Map && json['detail'] is List && (json['detail'] as List).isNotEmpty) {
+        final first = (json['detail'] as List).first;
+        if (first is Map && first['msg'] is String) return first['msg'] as String;
+      }
     } catch (_) {}
     if (status == 404) return '찾을 수 없어요.';
     if (status == 503) return '지금은 이 기능을 쓸 수 없어요. 잠시 후 다시 시도해 주세요.';

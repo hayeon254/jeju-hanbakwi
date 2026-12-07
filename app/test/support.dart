@@ -1,4 +1,5 @@
 import 'package:jeju_hanbakwi/api/api_client.dart';
+import 'package:jeju_hanbakwi/models/admin.dart';
 import 'package:jeju_hanbakwi/models/chat.dart';
 import 'package:jeju_hanbakwi/models/sea.dart';
 import 'package:jeju_hanbakwi/models/spot.dart';
@@ -103,9 +104,64 @@ class FakeApi extends ApiClient {
     );
   }
 
+  // ---- 관리자: 토큰이 'admin-token' 이면 관리자, 다른 토큰이면 403 (서버의 문지기 흉내)
+  final Set<int> hiddenIds = {};
+  final List<Map<String, Object?>> adminBodies = []; // 추가·수정으로 보낸 본문
+  final List<String> adminQueries = []; // 목록을 부를 때의 찾을 말
+
+  void _gate(String token) {
+    if (token != 'admin-token') throw const ApiException('관리자만 쓸 수 있습니다.', statusCode: 403);
+  }
+
+  AdminSpot _admin(Spot s) => AdminSpot(spot: s, hidden: hiddenIds.contains(s.id));
+
+  @override
+  Future<Meta> getMeta() async => Meta.fromJson(metaJson);
+
+  @override
+  Future<AdminSpotPage> getAdminSpots(String token, {String q = '', bool? hidden, int page = 1, int size = 20}) async {
+    _gate(token);
+    adminQueries.add(q);
+    final rows = spots
+        .where((s) => q.isEmpty || s.title.contains(q))
+        .where((s) => hidden == null || hiddenIds.contains(s.id) == hidden)
+        .map(_admin)
+        .toList();
+    return AdminSpotPage(items: rows.skip((page - 1) * size).take(size).toList(), total: rows.length, page: page, size: size);
+  }
+
+  @override
+  Future<AdminSpot> createAdminSpot(String token, Map<String, Object?> body) async {
+    _gate(token);
+    adminBodies.add(body);
+    return AdminSpot(spot: Spot.fromJson({...spotJson(id: 99), ...body}));
+  }
+
+  @override
+  Future<AdminSpot> updateAdminSpot(String token, int id, Map<String, Object?> body) async {
+    _gate(token);
+    adminBodies.add(body);
+    if (body['hidden'] == true) hiddenIds.add(id);
+    if (body['hidden'] == false) hiddenIds.remove(id);
+    final s = spots.firstWhere((s) => s.id == id);
+    return _admin(Spot.fromJson({...spotJson(id: s.id, title: s.title), ...body}..remove('hidden')));
+  }
+
   @override
   Future<SeaToday> getSeaToday() async {
     if (failSea) throw const ApiException('지금은 이 기능을 쓸 수 없어요.', statusCode: 503);
     return SeaToday.fromJson(seaJson());
   }
 }
+
+/// GET /meta 응답 (docs/api.md)
+const metaJson = {
+  'themes': ['해수욕', '스노쿨링', '아이와'],
+  'areas': ['제주시', '서귀포시'],
+  'categories': ['해수욕장', '해변', '포구'],
+  'levels': ['beginner', 'intermediate', 'advanced'],
+  'sides': ['서쪽', '동쪽'],
+  'companions': ['부모님과', '아이랑', '가족과', '연인과', '친구와'],
+  'purposes': ['드라이브', '물놀이', '해수욕'],
+  'water_types': ['해수', '담수', '해수+담수'],
+};

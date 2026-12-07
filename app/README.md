@@ -15,6 +15,7 @@ flutter run -d chrome --dart-define-from-file=env.json       # 크롬
 ## 설정 값 (`env.json`)
 
 비밀 값이 아니라서 `env.example.json` 에 배포 주소를 적어 두었습니다. 그대로 복사하면 바로 됩니다.
+관리자 화면(구글 로그인)을 쓰려면 `SUPABASE_URL`·`SUPABASE_ANON_KEY` 도 채웁니다. 웹의 `NEXT_PUBLIC_SUPABASE_URL`·`NEXT_PUBLIC_SUPABASE_ANON_KEY` 와 같은 공개 값입니다(비밀 키 `service_role` 은 절대 넣지 않습니다). 비워 두면 "로그인 준비 중" 안내만 나옵니다.
 
 - `API_URL`: 서버(FastAPI) 주소. 기본은 배포 서버. 내 PC 의 서버를 쓰려면 에뮬레이터는 `http://10.0.2.2:8000`, 크롬은 `http://localhost:8000`, 실제 폰은 `http://내PC의IP:8000`.
 - `WEB_URL`: 웹 주소. **명소 사진이 웹의 `web/public/photos/` 에 있어서** 사진 주소를 만들 때 씁니다(서버는 `/photos/파일.jpg` 처럼 웹 기준 경로를 줍니다).

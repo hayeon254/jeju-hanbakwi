@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'api/api_client.dart';
 import 'app.dart';
+import 'controllers/login_controller.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -12,7 +13,10 @@ Future<void> main() async {
   // 글꼴이 늦게 오면 첫 화면의 칩·버튼 너비가 잘못 계산되어 글자가 잘립니다(웹 실행에서 발생).
   await _loadFonts();
 
-  runApp(JejuApp(api: ApiClient()));
+  // 구글 로그인 준비(설정 값이 없으면 아무것도 하지 않음). 관리자 화면에서만 씁니다.
+  final login = await createLoginController();
+
+  runApp(JejuApp(api: ApiClient(), login: login));
 }
 
 Future<void> _loadFonts() async {

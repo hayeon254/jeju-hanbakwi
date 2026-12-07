@@ -13,6 +13,12 @@ class Config {
   /// 웹(Next.js) 주소. 명소 사진이 웹의 public/photos 에 있어서 사진 주소를 만들 때 씁니다.
   static String get webUrl => resolveWebUrl(_webUrl, isWeb: kIsWeb);
 
+  /// 구글 로그인(관리자 화면)에만 쓰는 Supabase 주소와 공개 키. 비밀 값이 아닙니다(웹의 NEXT_PUBLIC_ 값과 같음).
+  /// 비어 있으면 로그인 버튼 대신 "로그인 준비 중" 안내를 보여 줍니다.
+  static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const String supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  static bool get hasSupabase => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
+
   /// 서버가 준 사진 경로("/photos/gwakji.jpg")를 완성된 주소로 바꿉니다. 규칙은 [resolvePhotoUrl].
   static String? photoUrl(String? path) => resolvePhotoUrl(path, webUrl: webUrl);
 }
