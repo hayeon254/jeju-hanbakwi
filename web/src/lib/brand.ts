@@ -48,4 +48,13 @@ export const BRAND = {
   learningNotice: "학습용 결과물(공식 안내 아님)",
   heroPhotoCredit: "배경 사진: 성산일출봉의 새벽 · Sukkim1996 · CC BY-SA 4.0",
   heroPhotoSource: "https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg",
+  // 관리자 화면(/admin). 메뉴는 관리자에게만 보이지만, 실제로 막는 일은 서버가 합니다.
+  adminName: "명소 관리",
+  adminIntro: "명소를 찾고, 새로 넣고, 고치고, 숨길 수 있어요. 숨긴 명소는 일반 화면과 윤슬 도우미 추천에서 빠지고, 언제든 다시 보이게 할 수 있어요.",
+  adminLoginPitch: "관리자 이메일로 구글 로그인해 주세요.",
+  adminForbidden: "이 계정은 관리자가 아니에요. 관리자 이메일로 다시 로그인해 주세요.",
+  adminSearchPlaceholder: "이름 · 주소 · 분류 · 지역 · 꼬리표로 찾기",
+  adminEmptyTitle: "찾는 명소가 없어요",
+  adminEmptyHint: "찾을 말이나 보기 조건을 바꿔 보세요.",
+  adminErrorTitle: "명소 목록을 불러오지 못했어요",
 };

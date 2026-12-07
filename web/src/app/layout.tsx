@@ -3,6 +3,7 @@ import { Gowun_Batang, Gowun_Dodum } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
+import { AdminNavLink } from "@/components/admin/AdminNavLink";
 
 // 글꼴: 제목은 고운바탕(부드러운 명조), 본문은 고운돋움(둥근 고딕). 둘 다 무료 글꼴(OFL)입니다.
 // next/font 가 빌드할 때 받아 우리 서버에서 내주므로, 보는 사람의 브라우저는 구글에 요청하지 않습니다.
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/chat" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
                 {BRAND.chatName}
               </Link>
+              <AdminNavLink />
             </nav>
           </div>
         </header>

@@ -69,3 +69,19 @@ export type ChatUsage = {
 };
 // usage 는 이용 규칙이 생긴 뒤의 서버만 줍니다. 옛 서버와도 화면이 죽지 않게 선택 칸으로 둡니다.
 export type ChatReply = { mode: "ai" | "rule"; reply: string; conditions: string[]; spots: Spot[]; usage?: ChatUsage };
+
+// GET /meta — 화면에서 쓰는 선택지 (관리자 폼이 이 목록에서만 고르게 합니다)
+export type Meta = {
+  themes: string[];
+  areas: string[];
+  categories: string[];
+  levels: Level[];
+  sides: string[];
+  companions: string[];
+  purposes: string[];
+  water_types: string[];
+};
+
+// 관리자 (/admin/spots, docs/api.md): Spot 의 칸 + 숨김 여부 · 고친 시각
+export type AdminSpot = Spot & { hidden: boolean; updated_at: string | null };
+export type AdminSpotList = { items: AdminSpot[]; total: number; page: number; size: number };
