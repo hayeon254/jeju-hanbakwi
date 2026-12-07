@@ -69,10 +69,15 @@ ThemeData buildTheme() {
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
         shape: const WidgetStatePropertyAll(pill),
+        // 못 누르는 상태도 같은 파랑이면 눌러도 반응 없는 버튼처럼 보여서, 회색으로 구분합니다.
         backgroundColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.pressed) ? AppColors.primaryDark : AppColors.primary,
+          (s) => s.contains(WidgetState.disabled)
+              ? AppColors.line
+              : s.contains(WidgetState.pressed)
+                  ? AppColors.primaryDark
+                  : AppColors.primary,
         ),
-        foregroundColor: const WidgetStatePropertyAll(Colors.white),
+        foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.disabled) ? AppColors.muted : Colors.white),
         padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20, vertical: 14)),
       ),
     ),
