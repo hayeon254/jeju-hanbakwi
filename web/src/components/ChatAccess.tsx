@@ -13,13 +13,14 @@ import type { ChatUsage } from "@/lib/types";
 
 type Props = {
   login: { configured: boolean; loading: boolean; email: string | null; signIn: () => void; signOut: () => void };
-  aiKey: { masked: string | null; save: (raw: string) => SaveResult; clear: () => void };
+  aiKey: { masked: string | null; save: (raw: string, remember: boolean) => SaveResult; clear: () => void };
   usage: ChatUsage | null;
 };
 
 export function ChatAccess({ login, aiKey, usage }: Props) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
+  const [remember, setRemember] = useState(true); // 예전처럼 "계속 저장"이 기본. 공용 PC 면 풀게 안내합니다
   const [message, setMessage] = useState<string | null>(null);
   const [consentError, setConsentError] = useState(false);
   const consent = useConsent();
@@ -28,8 +29,9 @@ export function ChatAccess({ login, aiKey, usage }: Props) {
   const label = usageLabel(usage, aiKey.masked !== null, loggedIn);
 
   function saveDraft() {
-    const result = aiKey.save(draft);
-    setMessage(result.ok ? "저장했어요. 다음 질문부터 내 키로 물어봐요." : result.message);
+    const result = aiKey.save(draft, remember);
+    const saved = remember ? "저장했어요. 다음 질문부터 내 키로 물어봐요." : "이 탭을 닫을 때까지만 내 키로 물어봐요.";
+    setMessage(result.ok ? saved : result.message);
     if (result.ok) setDraft(""); // 넣은 키를 입력 칸에 남겨 두지 않습니다
   }
 
@@ -153,6 +155,15 @@ export function ChatAccess({ login, aiKey, usage }: Props) {
                 저장
               </button>
             </form>
+          )}
+          {!aiKey.masked && (
+            <>
+              <label className="inline-flex cursor-pointer items-center gap-2">
+                <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="size-4 accent-primary" />
+                {BRAND.chatKeyRemember}
+              </label>
+              <p className="text-muted">{BRAND.chatKeySharedPc}</p>
+            </>
           )}
           {message && (
             <p role="status" className="text-muted">

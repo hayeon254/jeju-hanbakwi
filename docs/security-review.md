@@ -40,6 +40,7 @@
 | # | 상태 | 한 일 · 확인한 것 |
 |---|---|---|
 | 1 | ✅ 코드 · ⏳ 배포 | `web/src/lib/securityHeaders.ts`(CSP·X-Frame-Options·nosniff·Referrer-Policy·Permissions-Policy)를 `next.config.ts` 의 `headers()` 로 모든 경로에 붙임. CSP 의 connect-src 는 `NEXT_PUBLIC_API_URL`·`NEXT_PUBLIC_SUPABASE_URL`(+wss) 에서 만듦. #7 `poweredByHeader: false` 도 함께. vitest 5건 추가. 로컬 dev 서버에서 머리글 5개 확인, 홈(사진·OSM 지도 타일 24장)·목록·상세·윤슬 도우미(POST /chat)·관리자(/admin/spots) 콘솔 오류 0. ⏳ 배포 웹 머리글은 푸시 후 Vercel 배포가 끝나야 확인 가능. ⏳ 진짜 구글 로그인(Supabase 로 이동했다 돌아오기)은 로컬에 진짜 Supabase 설정이 없어 안 해 봄 — 페이지 이동은 CSP 가 막지 않아 영향이 없을 것으로 봄 |
+| 2 | ✅ (Gemini 키) · 그대로 (로그인 세션) | 키 칸 아래 "이 브라우저에 계속 저장" 체크(기본 켜짐 = 예전과 같음)와 "여럿이 쓰는 컴퓨터라면 체크를 풀어 이번만 쓰세요" 안내. 풀면 `sessionStorage`(탭을 닫으면 사라짐)에 두고 localStorage 의 예전 키는 지움, 지우기는 둘 다 지움. `lib/aiKey.ts` `saveKeyTo`·`loadKeyFirst` + vitest 4건. 로컬 `/chat`: 체크를 풀고 가짜 키 저장 → session 에만 있음·local 없음, 지우기 → 둘 다 없음, 콘솔 오류 0. Supabase 로그인 세션은 supabase-js 기본 저장(localStorage)을 그대로 둠 — 바꾸면 로그인 흐름이 크게 바뀌어서, #1 의 CSP(connect-src 제한)로 새어 나갈 길을 줄이는 것으로 대신함 |
 
 ## 문제없음으로 확인한 것
 

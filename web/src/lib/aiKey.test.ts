@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AI_KEY_STORAGE, clearKey, isKeyShape, loadKey, maskKey, saveKey, type KeyStorage } from "./aiKey";
+import { AI_KEY_STORAGE, clearKey, isKeyShape, loadKey, loadKeyFirst, maskKey, saveKey, saveKeyTo, type KeyStorage } from "./aiKey";
 
 const GOOD = "AIzaUserKey_1234567890-abcdefghij";
 
@@ -83,5 +83,36 @@ describe("saveKey · loadKey · clearKey", () => {
     expect(loadKey(broken)).toBeNull();
     expect(saveKey(broken, GOOD).ok).toBe(false);
     expect(() => clearKey(broken)).not.toThrow();
+  });
+});
+
+describe("saveKeyTo · loadKeyFirst (계속 / 이번만)", () => {
+  it("이번만(remember=false)이면 session 에만 두고 local 의 예전 키는 지웁니다", () => {
+    const local = fakeStorage({ [AI_KEY_STORAGE]: "OLDKEY_1234567890abcdefg" });
+    const session = fakeStorage();
+    expect(saveKeyTo(false, { local, session }, GOOD)).toEqual({ ok: true });
+    expect(session.data[AI_KEY_STORAGE]).toBe(GOOD);
+    expect(local.data[AI_KEY_STORAGE]).toBeUndefined();
+  });
+
+  it("계속(remember=true)이면 local 에 두고 session 은 지웁니다", () => {
+    const local = fakeStorage();
+    const session = fakeStorage({ [AI_KEY_STORAGE]: "OLDKEY_1234567890abcdefg" });
+    saveKeyTo(true, { local, session }, GOOD);
+    expect(local.data[AI_KEY_STORAGE]).toBe(GOOD);
+    expect(session.data[AI_KEY_STORAGE]).toBeUndefined();
+  });
+
+  it("모양이 틀리면 어느 쪽도 바꾸지 않습니다", () => {
+    const local = fakeStorage({ [AI_KEY_STORAGE]: GOOD });
+    const session = fakeStorage();
+    expect(saveKeyTo(false, { local, session }, "틀린 키").ok).toBe(false);
+    expect(local.data[AI_KEY_STORAGE]).toBe(GOOD);
+  });
+
+  it("앞 저장소부터 보고 처음 찾은 키를 돌려줍니다", () => {
+    const session = fakeStorage({ [AI_KEY_STORAGE]: GOOD });
+    expect(loadKeyFirst([session, fakeStorage({ [AI_KEY_STORAGE]: "OTHERKEY_1234567890abc" })])).toBe(GOOD);
+    expect(loadKeyFirst([fakeStorage(), fakeStorage()])).toBeNull();
   });
 });

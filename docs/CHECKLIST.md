@@ -380,3 +380,4 @@ step-1 위에 웹 화면만 더했습니다. 서버가 아직 없어 자료는 `
 | 항목 | 한 일 | 검사 | 실제로 켜서 본 것 |
 |---|---|---|---|
 | #1 웹 보안 머리글 | `lib/securityHeaders.ts`(CSP·X-Frame-Options·nosniff·Referrer-Policy·Permissions-Policy) → `next.config.ts` `headers()`, `poweredByHeader: false` | ✅ vitest 107 · lint · tsc · build | ✅ 로컬 dev: 머리글 5개, 홈 사진·지도 타일·목록·상세·윤슬 도우미·관리자 콘솔 오류 0 · ⏳ 배포 웹 머리글(배포 뒤 확인) · ⏳ 진짜 구글 로그인 왕복 |
+| #2 Gemini 키 "이번만" | `aiKey.ts` `saveKeyTo`(계속=localStorage · 이번만=sessionStorage, 다른 쪽 예전 키 지움)·`loadKeyFirst`, `useAiKey` 가 둘 다 읽고 지우기는 둘 다, `ChatAccess` 에 "계속 저장" 체크(기본 켜짐)·공용 PC 안내 | ✅ vitest 111 · lint · tsc · build | ✅ 로컬 `/chat`: 체크 풀고 가짜 키 저장 → sessionStorage 에만, 지우기 → 둘 다 없음, 콘솔 오류 0 · 로그인 세션 저장 방식은 그대로(진단서 #2 참고) |
