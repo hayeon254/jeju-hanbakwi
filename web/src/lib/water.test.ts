@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spot } from "./types";
-import { LIST_STEP, nextShown, THEMES, byPopularity, cardBadge, koreaMonth, seasonNote, isDrive, isDry, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
+import { LIST_STEP, nextShown, THEMES, byPopularity, cardBadge, distanceKm, formatDistance, sortByDistance, koreaMonth, seasonNote, isDrive, isDry, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
 
 // 테스트용 명소. 필요한 칸만 바꿔 만듭니다.
 function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}): Spot {
@@ -159,5 +159,24 @@ describe("seasonNote (카드의 개장 철)", () => {
   });
   it("한국 시각의 달을 쓴다", () => {
     expect(koreaMonth(new Date("2026-11-30T16:00:00Z"))).toBe(12); // 한국은 이미 12월 1일 새벽
+  });
+});
+
+describe("가까운 순", () => {
+  const at = (id: number, lat: number | null, lng: number | null) => ({ id, lat, lng }) as Spot;
+  const here = { lat: 33.4996, lng: 126.5312 }; // 제주시청 근처
+  it("두 곳 사이 거리를 km 로 잰다", () => {
+    // 제주시청 → 서귀포시청 직선 약 27km
+    expect(distanceKm(here, { lat: 33.2541, lng: 126.56 })).toBeGreaterThan(26);
+    expect(distanceKm(here, { lat: 33.2541, lng: 126.56 })).toBeLessThan(28.5);
+  });
+  it("가까운 곳부터, 좌표 없는 곳은 맨 뒤", () => {
+    const sorted = sortByDistance([at(1, 33.25, 126.56), at(2, null, null), at(3, 33.51, 126.52)], here);
+    expect(sorted.map((x) => x.spot.id)).toEqual([3, 1, 2]);
+    expect(sorted[2].km).toBeNull();
+  });
+  it("1km 안은 m, 그 밖은 km", () => {
+    expect(formatDistance(0.4321)).toBe("432m");
+    expect(formatDistance(12.345)).toBe("12.3km");
   });
 });

@@ -127,3 +127,22 @@ export function seasonNote(spot: Pick<Spot, "season" | "official_beach">, month:
   const word = spot.official_beach ? "개장" : "이용";
   return now ? { text: `지금 ${word} 철`, now } : { text: `${word} ${from}~${to}월`, now };
 }
+
+/** 두 좌표 사이 거리(km). 제주 안 거리는 지구를 평면처럼 셈해도 오차가 1% 안팎이라 충분합니다. */
+export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const dy = ((b.lat - a.lat) * Math.PI) / 180;
+  const dx = (((b.lng - a.lng) * Math.PI) / 180) * Math.cos((a.lat * Math.PI) / 180);
+  return 6371 * Math.hypot(dx, dy);
+}
+
+/** 내 위치에서 가까운 순서. 좌표가 없는 곳은 거리를 알 수 없어 맨 뒤로 보냅니다. */
+export function sortByDistance(spots: Spot[], here: { lat: number; lng: number }): { spot: Spot; km: number | null }[] {
+  return spots
+    .map((spot) => ({ spot, km: spot.lat != null && spot.lng != null ? distanceKm(here, { lat: spot.lat, lng: spot.lng }) : null }))
+    .sort((a, b) => (a.km ?? Infinity) - (b.km ?? Infinity));
+}
+
+/** 거리 글자: 1km 안은 m, 그 밖은 소수 한 자리 km. */
+export function formatDistance(km: number): string {
+  return km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
+}

@@ -2,11 +2,12 @@
 // 테두리 없이 사진 모서리만 둥글게 하고, 사진 위 왼쪽에 "지정 해수욕장"·"체험" 꼬리표를 붙입니다.
 import Link from "next/link";
 import type { Spot } from "@/lib/types";
-import { LEVEL_LABEL, cardBadge, formatCount, isDry, koreaMonth, seasonNote } from "@/lib/water";
+import { LEVEL_LABEL, cardBadge, formatCount, formatDistance, isDry, koreaMonth, seasonNote } from "@/lib/water";
 import { cardHashtags } from "@/lib/tags";
 import { SpotVisual } from "./SpotVisual";
 
-export function SpotCard({ spot }: { spot: Spot }) {
+// distanceKm: "가까운 순"으로 볼 때만 넘어오는 내 위치에서의 거리
+export function SpotCard({ spot, distanceKm = null }: { spot: Spot; distanceKm?: number | null }) {
   const badge = cardBadge(spot);
   const tags = cardHashtags(spot);
   const season = seasonNote(spot, koreaMonth());
@@ -34,6 +35,7 @@ export function SpotCard({ spot }: { spot: Spot }) {
         </div>
         <p className="text-muted">
           {spot.area} · {spot.coast}
+          {distanceKm != null && <span className="font-semibold text-ink"> · {formatDistance(distanceKm)}</span>}
         </p>
         <p className="line-clamp-1 text-muted">{spot.one_liner}</p>
         {/* 개장(이용) 철: 철이면 청록 글씨로 "지금 개장 철", 아니면 회색으로 개장 달 */}

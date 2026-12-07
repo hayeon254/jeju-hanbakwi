@@ -15,6 +15,10 @@ export const BRAND = {
   emptyTitle: "조건에 맞는 명소가 없어요",
   emptyHint: "지역이나 테마를 바꾸거나 검색어를 지워 보세요.",
   moreButton: "더 보기", // 명소 목록 아래: 20곳씩 더 보여 주기
+  nearButton: "내 위치에서 가까운 순", // 명소 목록 위: 거리순으로 다시 늘어놓기
+  nearOff: "기본 순서로",
+  nearLoading: "위치를 찾는 중이에요...",
+  nearError: "위치를 알 수 없어요. 브라우저에서 위치 권한을 허용했는지 확인해 주세요.",
   errorTitle: "명소 정보를 불러오지 못했어요",
   errorHint: "서버(api)가 켜져 있는지 확인한 뒤 새로고침해 주세요.",
   notFoundTitle: "명소를 찾을 수 없어요",
