@@ -162,9 +162,19 @@ def test_user_rate_limit(server_key):
     assert error.value.status_code == 429
 
 
-def test_client_ip_prefers_forwarded_for():
-    assert limits.client_ip("3.3.3.3, 10.0.0.1", "10.0.0.1") == "3.3.3.3"
-    assert limits.client_ip(None, "127.0.0.1") == "127.0.0.1"
+def test_client_ip_behind_vercel_prefers_vercel_headers():
+    headers = {"x-forwarded-for": "6.6.6.6", "x-real-ip": "4.4.4.4", "x-vercel-forwarded-for": "3.3.3.3, 10.0.0.1"}
+    assert limits.client_ip(headers, "10.0.0.1", behind_proxy=True) == "3.3.3.3"
+    assert limits.client_ip({"x-real-ip": "4.4.4.4", "x-forwarded-for": "6.6.6.6"}, "10.0.0.1", behind_proxy=True) == "4.4.4.4"
+    assert limits.client_ip({"x-forwarded-for": "5.5.5.5, 10.0.0.1"}, "10.0.0.1", behind_proxy=True) == "5.5.5.5"
+    assert limits.client_ip({}, "10.0.0.1", behind_proxy=True) == "10.0.0.1"
+
+
+def test_client_ip_without_proxy_ignores_spoofable_headers():
+    # 직접 실행이면 머리글을 바꿔도 연결한 곳의 IP 로 셉니다(제한 피하기 막기)
+    spoofed = {"x-forwarded-for": "1.2.3.4", "x-real-ip": "1.2.3.4", "x-vercel-forwarded-for": "1.2.3.4"}
+    assert limits.client_ip(spoofed, "127.0.0.1", behind_proxy=False) == "127.0.0.1"
+    assert limits.client_ip({}, None, behind_proxy=False) == "unknown"
 
 
 def test_korea_midnight():

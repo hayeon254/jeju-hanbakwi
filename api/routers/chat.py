@@ -9,6 +9,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Header, Request
 
 from auth import get_optional_user
+from config import settings
 from deps import get_chat_ai, get_sea_service
 from repo import get_repo
 from schemas import ChatReply, ChatRequest, User
@@ -33,5 +34,5 @@ def post_chat(
     user: User | None = Depends(get_optional_user),
 ):
     messages = [m.model_dump() for m in body.messages]
-    ip = client_ip(request.headers.get("x-forwarded-for"), request.client.host if request.client else None)
+    ip = client_ip(request.headers, request.client.host if request.client else None, behind_proxy=settings.behind_proxy)
     return chat(messages, repo, get_sea, ask_ai, user_id=user.id if user else None, user_key=user_key, ip=ip)

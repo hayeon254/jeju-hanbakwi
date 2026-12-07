@@ -47,10 +47,19 @@ def korea_midnight(now: datetime) -> str:
     return datetime(day.year, day.month, day.day, tzinfo=KOREA).astimezone(timezone.utc).isoformat()
 
 
-def client_ip(forwarded_for: str | None, host: str | None) -> str:
-    """요청한 곳의 IP. 배포(Vercel)에서는 앞단이 X-Forwarded-For 첫 칸에 진짜 IP 를 넣어 줍니다."""
-    if forwarded_for:
-        return forwarded_for.split(",")[0].strip()
+def client_ip(headers, host: str | None, behind_proxy: bool) -> str:
+    """요청한 곳의 IP. headers 는 요청 머리글(소문자 이름으로 .get 할 수 있는 것).
+
+    behind_proxy=True(Vercel 배포): Vercel 이 직접 채우는 x-vercel-forwarded-for · x-real-ip 를 먼저 봅니다.
+    x-forwarded-for 는 보내는 사람이 아무 값이나 넣을 수 있어 마지막 수단으로만 씁니다.
+    behind_proxy=False(내 컴퓨터에서 직접 실행): 앞단이 없어 머리글은 모두 위조될 수 있으므로 연결한 곳(host)만 믿습니다.
+    왜: 머리글만 바꿔 1분 제한을 피하지 못하게 하려고. (docs/security-review.md #4)
+    """
+    if behind_proxy:
+        for name in ("x-vercel-forwarded-for", "x-real-ip", "x-forwarded-for"):
+            value = headers.get(name)
+            if value and value.split(",")[0].strip():
+                return value.split(",")[0].strip()
     return host or "unknown"
 
 

@@ -10,6 +10,7 @@ from auth import get_optional_user
 from config import settings as main_settings
 from deps import get_chat_ai, get_sea_service
 from schemas import User
+from services import chat_limits as limits
 from services import gemini
 from services.chat import answer, build_system_prompt, pick_spots, rule_reply, sea_lines, spot_line
 from services.gemini import GeminiUnavailable, build_request, read_reply
@@ -216,3 +217,12 @@ def test_chat_with_fake_ai(client, no_sea, monkeypatch):
 )
 def test_chat_rejects_bad_requests(client, messages):
     assert client.post("/chat", json={"messages": messages}).status_code == 422
+
+
+def test_spoofed_forwarded_for_does_not_bypass_ip_limit(client, no_sea, monkeypatch):
+    # 직접 실행(behind_proxy=False)에서는 X-Forwarded-For 를 매번 바꿔도 같은 사람으로 셉니다. (보안 진단 #4)
+    monkeypatch.setattr(main_settings, "behind_proxy", False)
+    body = {"messages": ask("판포포구 어때?")}
+    for i in range(limits.PER_MINUTE):
+        assert client.post("/chat", json=body, headers={"X-Forwarded-For": f"9.9.9.{i}"}).status_code == 200
+    assert client.post("/chat", json=body, headers={"X-Forwarded-For": "9.9.9.99"}).status_code == 429
