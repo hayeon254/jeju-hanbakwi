@@ -108,3 +108,16 @@ export function validateForm(values: SpotFormValues): string | null {
 export function toggle(list: string[], item: string): string[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 }
+
+/** 지도에서 고른 점 → 위도·경도 칸에 넣을 글자. 소수 4자리(약 10m)면 명소 위치로 충분합니다. */
+export function pickedPoint(lat: number, lng: number): { lat: string; lng: string } {
+  return { lat: lat.toFixed(4), lng: lng.toFixed(4) };
+}
+
+/** 위도·경도 칸 → 지도에 찍을 점. 비었거나 숫자가 아니면 null(점을 찍지 않음). */
+export function formPoint(values: Pick<SpotFormValues, "lat" | "lng">): [number, number] | null {
+  const lat = numberOrNull(values.lat);
+  const lng = numberOrNull(values.lng);
+  if (lat === null || lng === null || Number.isNaN(lat) || Number.isNaN(lng)) return null;
+  return [lat, lng];
+}

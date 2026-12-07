@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptyForm, formFromSpot, patchBody, toBody, toggle, validateForm } from "./spotForm";
+import { emptyForm, formFromSpot, formPoint, patchBody, pickedPoint, toBody, toggle, validateForm } from "./spotForm";
 import { createBodyFor } from "./adminSave";
 import type { AdminSpot } from "./types";
 
@@ -70,5 +70,16 @@ describe("createBodyFor (저장할 때 보낼 것)", () => {
     expect(added.ok && added.body.title).toBe("새 해변");
     expect(createBodyFor(SPOT, { ...formFromSpot(SPOT), title: "협재" })).toEqual({ ok: true, body: { title: "협재" } });
     expect(createBodyFor(SPOT, formFromSpot(SPOT))).toEqual({ ok: false, message: "바뀐 내용이 없어요." });
+  });
+});
+
+describe("지도에서 위치 고르기", () => {
+  it("고른 점을 소수 4자리 글자로 바꾼다", () => {
+    expect(pickedPoint(33.450912, 126.304711)).toEqual({ lat: "33.4509", lng: "126.3047" });
+  });
+  it("칸이 비었거나 숫자가 아니면 점을 찍지 않는다", () => {
+    expect(formPoint({ lat: "33.4509", lng: "126.3047" })).toEqual([33.4509, 126.3047]);
+    expect(formPoint({ lat: "", lng: "126.3" })).toBeNull();
+    expect(formPoint({ lat: "abc", lng: "126.3" })).toBeNull();
   });
 });

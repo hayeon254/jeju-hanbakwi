@@ -368,3 +368,4 @@ step-1 위에 웹 화면만 더했습니다. 서버가 아직 없어 자료는 `
 | 기능 | 한 일 | 검사 | 실제로 켜서 본 것 |
 |---|---|---|---|
 | 시드 좌표 검사 | `api/tests/test_seed_coords.py`: 시드 48곳이 제주 땅 범위 안인지, 다른 곳과 30m 안으로 겹치지 않는지(같은 선착장 체험은 예외), 바로잡은 6곳이 OSM 지점 150m 안인지 | ✅ pytest 112 | 해당 없음(자료 검사) |
+| 관리자 지도로 위치 고르기 | 웹 `components/admin/LocationPicker.tsx`·`LocationPickerMap.tsx`(누르거나 점을 끌면 위도·경도 칸이 바뀜, 칸을 고치면 지도가 따라감), `pickedPoint`·`formPoint`(lib/spotForm.ts). 앱 `widgets/location_picker.dart`(누르면 바뀜), `SpotForm.pick`·`point`, 위도·경도 칸을 컨트롤러로 | ✅ vitest 93 · lint · tsc · build / flutter test 100 · analyze 0 | ✅ 로컬 웹 `/admin` 곽지 고치기: 해변 위 점, 지도 누르면 칸 33.4498·126.3064 로 바뀜 · ✅ 에뮬레이터(배포 서버, 진짜 관리자): 김녕 고치기 지도 누르면 칸 바뀌고 점 옮겨짐(저장 안 하고 나감) · ⏳ 웹 점 끌어 옮기기는 손으로 안 해 봄 |

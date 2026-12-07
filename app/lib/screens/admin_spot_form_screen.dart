@@ -5,6 +5,7 @@ import '../models/spot.dart';
 import '../spot_form.dart';
 import '../theme.dart';
 import '../water.dart';
+import '../widgets/location_picker.dart';
 
 /// 명소 추가·수정 폼. 선택 칸은 서버의 선택지(/meta)에서만 고르게 해서, 서버 검사(422)에 걸릴 일을 줄입니다.
 /// 저장은 [onSave](AdminController.save)가 하고, 여기서는 입력과 오류 표시만 합니다.
@@ -27,6 +28,22 @@ class _AdminSpotFormScreenState extends State<AdminSpotFormScreen> {
   late final SpotForm _form = widget.original == null ? SpotForm() : SpotForm.fromSpot(widget.original!);
   bool _busy = false;
   String? _message;
+  // 위도·경도 칸은 지도에서 고르면 글자가 바뀌어야 해서 컨트롤러로 잡습니다.
+  late final _latText = TextEditingController(text: _form.lat);
+  late final _lngText = TextEditingController(text: _form.lng);
+
+  @override
+  void dispose() {
+    _latText.dispose();
+    _lngText.dispose();
+    super.dispose();
+  }
+
+  void _pick(double lat, double lng) {
+    setState(() => _form.pick(lat, lng));
+    _latText.text = _form.lat;
+    _lngText.text = _form.lng;
+  }
 
   Future<void> _submit() async {
     setState(() {
@@ -45,11 +62,12 @@ class _AdminSpotFormScreenState extends State<AdminSpotFormScreen> {
     });
   }
 
-  Widget _text(String label, String initial, ValueChanged<String> onChanged, {int maxLength = 120, int maxLines = 1, String? hint, TextInputType? keyboard}) {
+  Widget _text(String label, String initial, ValueChanged<String> onChanged, {int maxLength = 120, int maxLines = 1, String? hint, TextInputType? keyboard, TextEditingController? controller}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: TextFormField(
-        initialValue: initial,
+        controller: controller,
+        initialValue: controller == null ? initial : null,
         maxLength: maxLength,
         maxLines: maxLines,
         keyboardType: keyboard,
@@ -123,11 +141,12 @@ class _AdminSpotFormScreenState extends State<AdminSpotFormScreen> {
             _text('주소', f.address, (v) => f.address = v),
             Row(
               children: [
-                Expanded(child: _text('위도', f.lat, (v) => f.lat = v, hint: '예) 33.39', keyboard: const TextInputType.numberWithOptions(decimal: true))),
+                Expanded(child: _text('위도', f.lat, (v) => setState(() => f.lat = v), controller: _latText, hint: '예) 33.39', keyboard: const TextInputType.numberWithOptions(decimal: true))),
                 const SizedBox(width: 8),
-                Expanded(child: _text('경도', f.lng, (v) => f.lng = v, hint: '예) 126.24', keyboard: const TextInputType.numberWithOptions(decimal: true))),
+                Expanded(child: _text('경도', f.lng, (v) => setState(() => f.lng = v), controller: _lngText, hint: '예) 126.24', keyboard: const TextInputType.numberWithOptions(decimal: true))),
               ],
             ),
+            LocationPicker(point: f.point, onPick: _pick),
             _text('한 줄 소개', f.oneLiner, (v) => f.oneLiner = v),
             _text('설명', f.overview, (v) => f.overview = v, maxLength: 2000, maxLines: 4),
             _choose('해수 · 담수', f.waterType, m.waterTypes, (v) => f.waterType = v, emptyLabel: '물에 들어가지 않는 곳'),

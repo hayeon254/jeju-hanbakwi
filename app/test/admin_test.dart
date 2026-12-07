@@ -55,6 +55,15 @@ void main() {
       expect(body['image_url'], isNull);
     });
 
+    test('지도에서 고른 점은 소수 4자리로 칸에 들어가고, 칸이 비면 점이 없다', () {
+      final form = filled()..pick(33.450912, 126.304711);
+      expect(form.lat, '33.4509');
+      expect(form.lng, '126.3047');
+      expect(form.point, (33.4509, 126.3047));
+      expect((filled()..lat = '').point, isNull);
+      expect((filled()..lat = 'abc'..lng = '126.3').point, isNull);
+    });
+
     test('명소를 폼에 옮겼다 돌리면 보낼 칸이 없고, 바꾼 칸만 보낸다', () {
       final spot = sample.first;
       expect(SpotForm.fromSpot(spot).patchBody(spot), isEmpty);

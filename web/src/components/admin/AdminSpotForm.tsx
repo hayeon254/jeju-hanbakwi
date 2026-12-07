@@ -2,7 +2,8 @@
 // 명소 추가·수정 폼. 선택 칸은 서버의 선택지(/meta)에서만 고르게 해서, 서버 검사(422)에 걸릴 일을 줄입니다.
 // 저장은 부모(useAdminSpots.save)가 하고, 여기서는 입력과 오류 표시만 합니다.
 import { useState } from "react";
-import { AMENITY_FIELDS, emptyForm, formFromSpot, toggle, type SpotFormValues } from "@/lib/spotForm";
+import { AMENITY_FIELDS, emptyForm, formFromSpot, formPoint, pickedPoint, toggle, type SpotFormValues } from "@/lib/spotForm";
+import { LocationPicker } from "./LocationPicker";
 import type { SaveOutcome } from "@/lib/adminSave";
 import type { AdminSpot, Level, Meta } from "@/lib/types";
 import { LEVEL_LABEL } from "@/lib/water";
@@ -106,6 +107,7 @@ export function AdminSpotForm({ original, meta, onSave, onClose }: Props) {
           경도
           <input className={input} inputMode="decimal" placeholder="예) 126.24" value={values.lng} onChange={(e) => set("lng", e.target.value)} />
         </label>
+        <LocationPicker point={formPoint(values)} onPick={(lat, lng) => setValues((old) => ({ ...old, ...pickedPoint(lat, lng) }))} />
         <label className={`${label} sm:col-span-2`}>
           한 줄 소개
           <input className={input} value={values.one_liner} maxLength={120} onChange={(e) => set("one_liner", e.target.value)} />

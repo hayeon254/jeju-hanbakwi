@@ -101,6 +101,18 @@ class SpotForm {
     return Map.fromEntries(toBody().entries.where((e) => jsonEncode(e.value) != jsonEncode(before[e.key])));
   }
 
+  /// 지도에서 고른 점을 위도·경도 칸에 넣습니다. 소수 4자리(약 10m)면 명소 위치로 충분합니다.
+  void pick(double latitude, double longitude) {
+    lat = latitude.toStringAsFixed(4);
+    lng = longitude.toStringAsFixed(4);
+  }
+
+  /// 위도·경도 칸 → 지도에 찍을 점. 비었거나 숫자가 아니면 null(점을 찍지 않음).
+  (double, double)? get point {
+    final la = _number(lat), ln = _number(lng);
+    return la == null || ln == null ? null : (la, ln);
+  }
+
   /// 보내기 전에 화면에서 먼저 확인합니다. 문제가 없으면 null. (같은 검사를 서버도 합니다)
   String? validate() {
     if (title.trim().isEmpty) return '이름을 적어 주세요.';
