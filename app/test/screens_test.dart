@@ -151,6 +151,9 @@ void main() {
     await pumpApp(tester, FakeApi(spots: sample));
     await tester.tap(find.text('명소'));
     await tester.pumpAndSettle();
+    // "가까운 순" 단추 줄이 생겨 카드가 화면 아래로 밀릴 수 있어, 보일 때까지 내린 뒤 누릅니다.
+    await tester.ensureVisible(inSpots(find.text('하도 해녀체험')));
+    await tester.pumpAndSettle();
     await tester.tap(inSpots(find.text('하도 해녀체험')));
     await tester.pumpAndSettle();
 
