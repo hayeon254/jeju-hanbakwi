@@ -31,6 +31,14 @@ export function isDry(spot: Pick<Spot, "category" | "water_type">): boolean {
 export type SpotFilter = { city?: string; theme?: string; query?: string };
 
 /** 지역·테마·검색어를 모두 만족하는 명소만 남깁니다. 비어 있는 조건은 건너뜁니다. */
+/** 명소 목록은 한 번에 이만큼만 그리고, "더 보기"를 누를 때마다 이만큼 더 보여 줍니다. */
+export const LIST_STEP = 20;
+
+/** "더 보기"를 누른 뒤 보여 줄 개수. 전체보다 많아지지 않습니다. */
+export function nextShown(shown: number, total: number, step = LIST_STEP): number {
+  return Math.min(shown + step, total);
+}
+
 export function filterSpots(spots: Spot[], filter: SpotFilter): Spot[] {
   const query = filter.query?.trim().toLowerCase() ?? "";
   return spots.filter((spot) => {

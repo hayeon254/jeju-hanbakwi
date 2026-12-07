@@ -300,6 +300,14 @@ step-1 위에 웹 화면만 더했습니다. 서버가 아직 없어 자료는 `
 | 웹 | `fetchSpots` 가 `next_cursor` 가 null 이 될 때까지 50곳씩 이어 받음(최대 20번), `adminSpotsPath` 에 `cursor`, `appendPage`(겹치는 id 빼고 뒤에 붙임), 관리자 목록 "이전/다음 쪽" → "더 보기 (n / 전체)", 찾을 말·조건이 바뀌면 늦게 온 더 보기 응답 버림 | ✅ vitest 90(이어 받기·중간 실패·같은 커서 반복 막기·appendPage·커서 쿼리) · lint · tsc · build | ✅ 로컬 웹(로컬 서버·DB, 가짜 관리자 토큰): `/spots` 48곳, `/admin` 20 → 더 보기 40 → 48·버튼 사라짐(요청 `?size=20` → `cursor=20` → `cursor=246`), `제주시` 찾기 26곳 → 20 → 26 |
 | 앱 | `getSpots` 가 `next_cursor` 를 따라 50곳씩 이어 받음(최대 20번), `getAdminSpots(cursor:)`, `AdminSpotPage.nextCursor`·`append`(겹치는 id 빼기)·`withItems`, `AdminController.loadMore`(찾을 말이 바뀌면 늦은 응답 버림), 관리자 화면 "이전/다음" → "더 보기 (n / 전체)" | ✅ flutter test 98(이어 받기·같은 커서 반복 막기·더 보기 20→40→45 겹침 없음·append) · analyze 0 | ✅ 에뮬레이터(배포 서버, 진짜 관리자 로그인): 관리자 탭 20곳 → 더 보기 40 → 48·버튼 사라짐, 명소 탭 48곳. 배포 서버 `/spots?size=20` → `next_cursor` 41, `cursor=20` → 41번부터 |
 
+## 명소 둘러보기 20곳씩 · 더 보기 (my-jeju, 2026-12-07)
+
+명소는 지금처럼 전부 받아 두고(칩·검색 거르기와 지도에 전체가 필요), 카드 목록만 20곳씩 그리다 "더 보기 (n / 전체)"로 20곳씩 더 보여 줌. 조건이 바뀌면 다시 20곳부터. 지도는 조건에 맞는 곳을 모두 표시.
+
+| 묶음 | 한 일 | 검사 | 실제로 켜서 본 것 |
+|---|---|---|---|
+| 웹 | `/spots` 카드 목록을 `components/SpotCardList.tsx`(클라이언트)로, `LIST_STEP`·`nextShown`(`lib/water.ts`), `BRAND.moreButton`, 조건 주소를 key 로 써서 다시 20곳부터 | ✅ vitest 91(nextShown) · lint · tsc · build | ✅ 로컬 웹: 48곳 → 카드 20 → 더 보기 40 → 48·버튼 사라짐, 제주시 칩 → 26곳 중 20·"더 보기 (20 / 26)"·지도 점 26개 |
+
 ## 확인하다 찾아 고친 것
 
 | 날짜 | 문제 | 원인과 수정 |

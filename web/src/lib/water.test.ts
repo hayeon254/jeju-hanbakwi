@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Spot } from "./types";
-import { THEMES, byPopularity, cardBadge, isDrive, isDry, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
+import { LIST_STEP, nextShown, THEMES, byPopularity, cardBadge, isDrive, isDry, formatCount, shortName, filterSpots, firstParam, listHref, parseId, withCoords } from "./water";
 
 // 테스트용 명소. 필요한 칸만 바꿔 만듭니다.
 function spot(id: number, title: string, area: string, extra: Partial<Spot> = {}): Spot {
@@ -134,5 +134,14 @@ describe("isDry", () => {
     expect(isDry({ category: "지질 명소", water_type: null })).toBe(true);
     expect(isDry({ category: "해수욕장", water_type: "해수" })).toBe(false);
     expect(isDry({ category: "물놀이 체험", water_type: "해수" })).toBe(false);
+  });
+});
+
+describe("nextShown (명소 목록 더 보기)", () => {
+  it("20곳씩 늘리고 전체를 넘지 않는다", () => {
+    expect(LIST_STEP).toBe(20);
+    expect(nextShown(20, 48)).toBe(40);
+    expect(nextShown(40, 48)).toBe(48);
+    expect(nextShown(48, 48)).toBe(48);
   });
 });

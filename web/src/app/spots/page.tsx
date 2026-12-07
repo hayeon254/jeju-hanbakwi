@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { CategoryBar } from "@/components/CategoryBar";
 import { SearchBar } from "@/components/SearchBar";
 import { SpotMapView } from "@/components/SpotMapView";
-import { SpotCard } from "@/components/SpotCard";
+import { SpotCardList } from "@/components/SpotCardList";
 import { EmptyState, ErrorState, Notice } from "@/components/States";
 import { ThemeChips } from "@/components/ThemeChips";
 import { fetchSpots } from "@/lib/api";
@@ -61,11 +61,8 @@ export default async function SpotListPage({ searchParams }: { searchParams: Pro
             {spots.length === 0 ? (
               <EmptyState title={BRAND.emptyTitle} hint={BRAND.emptyHint} resetHref="/spots" />
             ) : (
-              <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
-                {spots.map((spot) => (
-                  <SpotCard key={spot.id} spot={spot} />
-                ))}
-              </div>
+              // 조건(주소)이 바뀌면 key 가 바뀌어 다시 20곳부터 보여 줍니다.
+              <SpotCardList key={listHref(filter)} spots={spots} />
             )}
           </section>
 
