@@ -198,14 +198,12 @@ class _AdminBodyState extends State<_AdminBody> {
           style: const TextStyle(fontSize: 13, color: AppColors.muted)),
       const SizedBox(height: 8),
       for (final item in list.items) _AdminSpotTile(item: item, busy: _admin.busyId == item.spot.id, onEdit: () => _openForm(item), onSetHidden: _admin.setHidden),
-      if (list.lastPage > 1)
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextButton(onPressed: _admin.page > 1 ? () => _admin.goPage(_admin.page - 1) : null, child: const Text('이전')),
-            Text('${_admin.page} / ${list.lastPage}'),
-            TextButton(onPressed: _admin.page < list.lastPage ? () => _admin.goPage(_admin.page + 1) : null, child: const Text('다음')),
-          ],
+      if (list.hasMore)
+        Center(
+          child: OutlinedButton(
+            onPressed: _admin.loadingMore ? null : _admin.loadMore,
+            child: Text(_admin.loadingMore ? '불러오는 중…' : '더 보기 (${list.items.length} / ${list.total})'),
+          ),
         ),
     ];
   }

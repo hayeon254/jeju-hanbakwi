@@ -9,6 +9,7 @@ import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/brand.dart';
 import 'package:jeju_hanbakwi/controllers/admin_controller.dart';
 import 'package:jeju_hanbakwi/controllers/login_controller.dart';
+import 'package:jeju_hanbakwi/models/admin.dart';
 import 'package:jeju_hanbakwi/screens/admin_screen.dart';
 import 'package:jeju_hanbakwi/spot_form.dart';
 
@@ -86,12 +87,12 @@ void main() {
         baseUrl: 'http://api',
         client: MockClient((r) async {
           seen = r;
-          return jsonResponse({'items': [], 'total': 0, 'page': 2, 'size': 20});
+          return jsonResponse({'items': [], 'total': 0, 'size': 20, 'next_cursor': null});
         }),
       );
-      await api.getAdminSpots('tok', q: '협재', hidden: true, page: 2);
+      await api.getAdminSpots('tok', q: '협재', hidden: true, cursor: 20);
       expect(seen.headers['Authorization'], 'Bearer tok');
-      expect(seen.url.queryParameters, {'q': '협재', 'hidden': 'true', 'page': '2', 'size': '20'});
+      expect(seen.url.queryParameters, {'q': '협재', 'hidden': 'true', 'cursor': '20', 'size': '20'});
     });
 
     test('수정은 PATCH, 403 은 서버 안내 글과 상태 번호를 담는다', () async {
@@ -147,6 +148,31 @@ void main() {
       expect(admin.list!.items.map((e) => e.spot.id), [2]);
       await admin.setHidden(admin.list!.items.first, false);
       expect(api.hiddenIds, isEmpty);
+    });
+
+    test('더 보기: 커서로 다음 쪽을 이어 붙이고, 끝이면 멈춘다', () async {
+      final many = [for (var i = 1; i <= 45; i++) spotOf(id: i * 2, title: '명소$i')]; // id 가 이어지지 않아도
+      final api = FakeApi(spots: many);
+      final admin = AdminController(api: api, token: 'admin-token');
+      await admin.load();
+      expect(admin.list!.items.length, 20);
+      expect(admin.list!.nextCursor, 40);
+      await admin.loadMore();
+      expect(admin.list!.items.length, 40);
+      await admin.loadMore();
+      final ids = admin.list!.items.map((e) => e.spot.id).toList();
+      expect(ids, [for (var i = 1; i <= 45; i++) i * 2]); // 겹침·빠짐 없음
+      expect(admin.list!.hasMore, isFalse);
+      await admin.loadMore(); // 끝이면 아무 일 없음
+      expect(admin.list!.items.length, 45);
+    });
+
+    test('append: 뒤에 붙이고 다음 커서는 새 쪽 값, 방금 추가한 곳은 두 번 나오지 않는다', () {
+      AdminSpot row(int id) => AdminSpot(spot: spotOf(id: id, title: '$id'), hidden: false);
+      final page = AdminSpotPage(items: [row(99), row(1), row(2)], total: 5, size: 2, nextCursor: 2);
+      final merged = page.append(AdminSpotPage(items: [row(3), row(99)], total: 5, size: 2));
+      expect(merged.items.map((e) => e.spot.id), [99, 1, 2, 3]);
+      expect(merged.nextCursor, isNull);
     });
 
     test('저장: 입력이 틀리면 안내, 바뀐 것이 없으면 안내, 수정은 바뀐 칸만', () async {

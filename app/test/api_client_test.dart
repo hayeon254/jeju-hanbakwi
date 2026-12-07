@@ -20,15 +20,34 @@ http.Response json(Object body, [int status = 200]) =>
     http.Response.bytes(utf8.encode(jsonEncode(body)), status, headers: {'content-type': 'application/json'});
 
 void main() {
-  test('getSpots: 한 번에 50곳을 받아 Spot 목록으로 바꾼다', () async {
+  test('getSpots: 50곳씩 받아 Spot 목록으로 바꾸고, 끝(next_cursor null)이면 멈춘다', () async {
     final log = <Uri>[];
     final api = clientWith(
-      (_) => json({'items': [spotJson(id: 1), spotJson(id: 2, title: '협재')], 'total': 2, 'page': 1, 'size': 50}),
+      (_) => json({'items': [spotJson(id: 1), spotJson(id: 2, title: '협재')], 'total': 2, 'size': 50, 'next_cursor': null}),
       log: log,
     );
     final spots = await api.getSpots();
     expect(spots.map((s) => s.title), ['곽지해수욕장', '협재']);
     expect(log.single.toString(), 'http://api/spots?size=50');
+  });
+
+  test('getSpots: next_cursor 를 따라 이어 받아 50곳 넘어도 빠지지 않는다', () async {
+    final log = <Uri>[];
+    final api = clientWith(
+      (r) => r.url.queryParameters['cursor'] == '50'
+          ? json({'items': [spotJson(id: 51)], 'total': 51, 'size': 50, 'next_cursor': null})
+          : json({'items': [spotJson(id: 1), spotJson(id: 50)], 'total': 51, 'size': 50, 'next_cursor': 50}),
+      log: log,
+    );
+    expect((await api.getSpots()).map((s) => s.id), [1, 50, 51]);
+    expect(log.map((u) => u.toString()), ['http://api/spots?size=50', 'http://api/spots?size=50&cursor=50']);
+  });
+
+  test('getSpots: 서버가 같은 커서를 계속 줘도 20번에서 멈춘다', () async {
+    final log = <Uri>[];
+    final api = clientWith((_) => json({'items': [], 'total': 0, 'size': 50, 'next_cursor': 7}), log: log);
+    await api.getSpots();
+    expect(log.length, 20);
   });
 
   test('getSpot: 편의시설·검색 건수 칸까지 읽는다', () async {

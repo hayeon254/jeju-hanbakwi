@@ -15,22 +15,37 @@ class AdminSpot {
       );
 }
 
-/// GET /admin/spots 의 한 쪽.
+/// GET /admin/spots 의 한 쪽(커서 방식, docs/api.md). 다음 쪽은 ?cursor=[nextCursor], 끝이면 null.
 class AdminSpotPage {
   final List<AdminSpot> items;
-  final int total;
-  final int page;
+  final int total; // 커서와 상관없이 조건에 맞는 전체 개수
   final int size;
+  final int? nextCursor;
 
-  const AdminSpotPage({required this.items, required this.total, required this.page, required this.size});
+  const AdminSpotPage({required this.items, required this.total, required this.size, this.nextCursor});
 
-  int get lastPage => total == 0 ? 1 : (total + size - 1) ~/ size;
+  bool get hasMore => nextCursor != null;
+
+  /// 바꾼 목록으로 새 쪽을 만듭니다(전체 수·다음 커서는 그대로 또는 [total] 로).
+  AdminSpotPage withItems(List<AdminSpot> items, {int? total}) =>
+      AdminSpotPage(items: items, total: total ?? this.total, size: size, nextCursor: nextCursor);
+
+  /// "더 보기"로 받은 [next] 를 뒤에 붙입니다. 방금 추가한 곳처럼 이미 있는 줄은 두 번 넣지 않습니다.
+  AdminSpotPage append(AdminSpotPage next) {
+    final have = {for (final s in items) s.spot.id};
+    return AdminSpotPage(
+      items: [...items, ...next.items.where((s) => !have.contains(s.spot.id))],
+      total: next.total,
+      size: next.size,
+      nextCursor: next.nextCursor,
+    );
+  }
 
   factory AdminSpotPage.fromJson(Map<String, dynamic> json) => AdminSpotPage(
         items: (json['items'] as List).map((e) => AdminSpot.fromJson(e as Map<String, dynamic>)).toList(),
         total: json['total'] as int,
-        page: json['page'] as int,
         size: json['size'] as int,
+        nextCursor: json['next_cursor'] as int?,
       );
 }
 

@@ -119,15 +119,19 @@ class FakeApi extends ApiClient {
   Future<Meta> getMeta() async => Meta.fromJson(metaJson);
 
   @override
-  Future<AdminSpotPage> getAdminSpots(String token, {String q = '', bool? hidden, int page = 1, int size = 20}) async {
+  Future<AdminSpotPage> getAdminSpots(String token, {String q = '', bool? hidden, int? cursor, int size = 20}) async {
     _gate(token);
     adminQueries.add(q);
     final rows = spots
         .where((s) => q.isEmpty || s.title.contains(q))
         .where((s) => hidden == null || hiddenIds.contains(s.id) == hidden)
         .map(_admin)
-        .toList();
-    return AdminSpotPage(items: rows.skip((page - 1) * size).take(size).toList(), total: rows.length, page: page, size: size);
+        .toList()
+      ..sort((a, b) => a.spot.id.compareTo(b.spot.id));
+    // 서버처럼 커서(앞 쪽 마지막 id) 다음부터 size 개, 더 있으면 이번 쪽 마지막 id 가 다음 커서
+    final after = rows.where((s) => cursor == null || s.spot.id > cursor).toList();
+    final items = after.take(size).toList();
+    return AdminSpotPage(items: items, total: rows.length, size: size, nextCursor: after.length > size ? items.last.spot.id : null);
   }
 
   @override

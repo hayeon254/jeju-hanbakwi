@@ -37,9 +37,19 @@ class ApiClient {
 
   /// 명소 전체. 웹(lib/api.ts)과 같이 한 번에(최대 50곳) 받아 화면에서 거릅니다.
   /// 명소가 수십 곳뿐이라 조건마다 서버를 다시 부르는 것보다 빠르고 단순합니다.
+  /// 명소 전체. 화면에서 거르려고 next_cursor 가 null 이 될 때까지 50곳씩 이어 받습니다(커서 방식).
+  /// 한 번(50곳)만 받으면 명소가 51곳을 넘을 때 뒤쪽이 소리 없이 빠지기 때문입니다.
+  /// 서버가 잘못돼 같은 커서를 계속 줘도 끝없이 부르지 않게 20번(1000곳)에서 멈춥니다.
   Future<List<Spot>> getSpots() async {
-    final json = await _get('/spots', query: {'size': '50'}) as Map<String, dynamic>;
-    return (json['items'] as List).map((e) => Spot.fromJson(e as Map<String, dynamic>)).toList();
+    final spots = <Spot>[];
+    int? cursor;
+    for (var page = 0; page < 20; page++) {
+      final json = await _get('/spots', query: {'size': '50', if (cursor != null) 'cursor': '$cursor'}) as Map<String, dynamic>;
+      spots.addAll((json['items'] as List).map((e) => Spot.fromJson(e as Map<String, dynamic>)));
+      cursor = json['next_cursor'] as int?;
+      if (cursor == null) break;
+    }
+    return spots;
   }
 
   Future<Spot> getSpot(int id) async => Spot.fromJson(await _get('/spots/$id') as Map<String, dynamic>);
@@ -61,11 +71,12 @@ class ApiClient {
   // 관리자인지는 서버가 정합니다: 토큰이 없거나 틀리면 401, 관리자 이메일이 아니면 403.
 
   /// [hidden]: null = 모두, true = 숨긴 곳만, false = 보이는 곳만
-  Future<AdminSpotPage> getAdminSpots(String token, {String q = '', bool? hidden, int page = 1, int size = 20}) async {
+  /// [cursor]: 앞 쪽의 nextCursor. null 이면 처음부터.
+  Future<AdminSpotPage> getAdminSpots(String token, {String q = '', bool? hidden, int? cursor, int size = 20}) async {
     final query = {
       if (q.trim().isNotEmpty) 'q': q.trim(),
       if (hidden != null) 'hidden': '$hidden',
-      'page': '$page',
+      if (cursor != null) 'cursor': '$cursor',
       'size': '$size',
     };
     return AdminSpotPage.fromJson(await _get('/admin/spots', query: query, headers: _auth(token)) as Map<String, dynamic>);
