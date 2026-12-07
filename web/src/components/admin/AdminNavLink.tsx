@@ -10,10 +10,9 @@ export function AdminNavLink() {
   const isAdmin = useIsAdmin(login.token);
   if (!isAdmin) return null;
   return (
-    <Link href="/admin" className="rounded-pill px-2 py-2 hover:bg-sand sm:px-3">
-      {/* 폰 폭에서는 메뉴가 하나 늘어 머리말이 옆으로 넘치므로(실측 456px 에서 17px) 짧게 "관리"로 씁니다. */}
-      <span className="sm:hidden">관리</span>
-      <span className="hidden sm:inline">{BRAND.adminName}</span>
+    // 옆 여백은 머리말의 다른 메뉴(app/layout.tsx)와 같게 둡니다. 폰 폭에서 메뉴가 4개가 되어도 넘치지 않게 줄여 둔 값입니다.
+    <Link href="/admin" className="rounded-pill px-1.5 py-2 hover:bg-sand sm:px-3">
+      {BRAND.adminMenu}
     </Link>
   );
 }

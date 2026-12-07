@@ -50,6 +50,7 @@ export const BRAND = {
   heroPhotoSource: "https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg",
   // 관리자 화면(/admin). 메뉴는 관리자에게만 보이지만, 실제로 막는 일은 서버가 합니다.
   adminName: "명소 관리",
+  adminMenu: "관리자", // 머리말 메뉴 이름 (관리자에게만 보임)
   adminIntro: "명소를 찾고, 새로 넣고, 고치고, 숨길 수 있어요. 숨긴 명소는 일반 화면과 윤슬 도우미 추천에서 빠지고, 언제든 다시 보이게 할 수 있어요.",
   adminLoginPitch: "관리자 이메일로 구글 로그인해 주세요.",
   adminForbidden: "이 계정은 관리자가 아니에요. 관리자 이메일로 다시 로그인해 주세요.",
