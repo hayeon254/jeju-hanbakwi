@@ -1,6 +1,8 @@
 // 웹의 web/src/lib/water.test.ts · experiences.test.ts 와 같은 입력·같은 결과를 확인합니다.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/models/spot.dart';
+import 'package:jeju_hanbakwi/models/sea.dart';
+import 'package:jeju_hanbakwi/tide.dart';
 import 'package:jeju_hanbakwi/water.dart';
 
 import 'support.dart';
@@ -142,5 +144,20 @@ void main() {
       expect(needsLookOnlyNotice(spotOf(extra: {'activities': ['바릇잡이']})), isTrue);
       expect(needsLookOnlyNotice(spotOf()), isFalse);
     });
+  });
+
+  test('오늘 물때: 시에 맞는 앞바다, 지금 뒤의 첫 물때, 한국 시각', () {
+    final today = SeaToday.fromJson({'updated_at': '', 'source': '', 'areas': [
+      for (final name in ['제주시 앞바다', '서귀포 앞바다'])
+        {'area': name, 'weather': {'label': '맑음', 'icon': 'sun', 'temp': 1}, 'wind': {'speed': 1, 'gust': 1, 'direction': '북', 'level': '약함'},
+         'wave': {'height': 0.5, 'period': 5, 'level': '보통'}, 'tides': [
+           {'time': '03:10', 'type': '간조', 'height': -1}, {'time': '09:20', 'type': '만조', 'height': 1}, {'time': '15:40', 'type': '간조', 'height': -1}],
+         'advice': ''},
+    ]});
+    expect(seaAreaFor(spotOf(extra: {'area': '서귀포시'}), today.areas)?.area, '서귀포 앞바다');
+    expect(seaAreaFor(spotOf(extra: {'area': '제주시'}), today.areas)?.area, '제주시 앞바다');
+    expect(nextTide(today.areas.first.tides, '10:00')?.time, '15:40');
+    expect(nextTide(today.areas.first.tides, '16:00'), isNull);
+    expect(koreaTime(DateTime.utc(2026, 12, 7, 5, 7)), '14:07');
   });
 }

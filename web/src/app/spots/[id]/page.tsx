@@ -18,7 +18,8 @@ import {
 import { SpotMapView } from "@/components/SpotMapView";
 import { SpotVisual } from "@/components/SpotVisual";
 import { EmptyState, ErrorState, Notice } from "@/components/States";
-import { fetchSpot } from "@/lib/api";
+import { fetchSeaToday, fetchSpot } from "@/lib/api";
+import { SpotTide } from "@/components/SpotTide";
 import { amenityRows, recommendFor } from "@/lib/amenities";
 import { BRAND } from "@/lib/brand";
 import { needsLookOnlyNotice } from "@/lib/experiences";
@@ -50,6 +51,8 @@ export default async function SpotDetailPage({ params }: Props) {
     return <ErrorState title={BRAND.errorTitle} hint={BRAND.errorHint} detail={result.message} />;
   }
   const spot = result.data;
+  // 물에 들어가지 않는 곳(해안도로·풍경)은 물때가 필요 없어 바다 예보를 부르지 않습니다.
+  const sea = isDry(spot) ? null : await fetchSeaToday();
 
   // 해안도로·바다 풍경은 물에 들어가는 곳이 아니라 난이도·수심·안전 요원 대신 추천 시간만 보여 줍니다.
   const drive = isDry(spot);
@@ -183,6 +186,8 @@ export default async function SpotDetailPage({ params }: Props) {
               공통 안전 수칙 보기
             </Link>
           </section>
+
+          {sea && <SpotTide spot={spot} result={sea} />}
 
           <section aria-label="위치" className="space-y-3 py-6">
             <h2 className="text-xl font-semibold">위치</h2>

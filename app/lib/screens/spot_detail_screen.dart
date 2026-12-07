@@ -6,8 +6,11 @@ import '../amenities.dart';
 import '../app_scope.dart';
 import '../brand.dart';
 import '../controllers/spot_detail_controller.dart';
+import '../models/sea.dart';
 import '../models/spot.dart';
+import '../safety_links.dart';
 import '../theme.dart';
+import '../tide.dart';
 import '../water.dart';
 import '../widgets/links.dart';
 import '../widgets/spot_image.dart';
@@ -62,7 +65,7 @@ class _SpotDetailScreenState extends State<SpotDetailScreen> {
             if (c.error != null) return ErrorView(message: c.error!, onRetry: c.load);
             return const LoadingView();
           }
-          return CenteredBody(maxWidth: 900, child: _DetailBody(spot: spot));
+          return CenteredBody(maxWidth: 900, child: _DetailBody(spot: spot, controller: c));
         },
       ),
     );
@@ -70,8 +73,9 @@ class _SpotDetailScreenState extends State<SpotDetailScreen> {
 }
 
 class _DetailBody extends StatelessWidget {
-  const _DetailBody({required this.spot});
+  const _DetailBody({required this.spot, required this.controller});
   final Spot spot;
+  final SpotDetailController controller; // 오늘 물때(sea · seaFailed)
 
   @override
   Widget build(BuildContext context) {
@@ -172,6 +176,10 @@ class _DetailBody extends StatelessWidget {
             child: const Text('공통 안전 수칙 보기', style: TextStyle(decoration: TextDecoration.underline)),
           ),
         ),
+        if (!drive) ...[
+          const _Divider(),
+          _TideSection(sea: controller.sea, failed: controller.seaFailed),
+        ],
         const _Divider(),
         const _Heading('위치'),
         Text(spot.address, style: const TextStyle(color: AppColors.muted, fontSize: 14)),
@@ -365,4 +373,57 @@ class _Divider extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 18),
         child: Divider(height: 1, color: AppColors.line),
       );
+}
+
+/// 오늘 물때. 썰물 때 놀기 좋은 곳(용천수·얕은 해변)이 많아 그날 만조·간조 시각을 보여 줍니다(웹 SpotTide 와 같음).
+/// 값은 대략적인 예보라, 정확한 물때는 국립해양조사원 링크로 안내합니다.
+class _TideSection extends StatelessWidget {
+  const _TideSection({required this.sea, required this.failed});
+  final SeaArea? sea;
+  final bool failed;
+
+  @override
+  Widget build(BuildContext context) {
+    final area = sea;
+    final next = area == null ? null : nextTide(area.tides, koreaTime());
+    const muted = TextStyle(color: AppColors.muted, fontSize: 14);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _Heading('오늘 물때'),
+        if (area == null)
+          Text(failed ? '지금은 물때 예보를 불러오지 못했어요. 아래 링크에서 확인해 주세요.' : '물때를 불러오는 중이에요...', style: muted)
+        else ...[
+          Text('${area.area} 기준 · 대략 (만조는 물이 가장 높을 때, 간조는 가장 낮을 때)', style: muted),
+          const SizedBox(height: 8),
+          if (area.tides.isEmpty)
+            const Text('오늘 예보 없음')
+          else
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final t in area.tides)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: t.isHigh ? AppColors.primary : null,
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      border: Border.all(color: identical(t, next) ? AppColors.secondary : (t.isHigh ? AppColors.primary : AppColors.line), width: identical(t, next) ? 2 : 1),
+                    ),
+                    child: Text('${t.type} ${t.time}',
+                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: t.isHigh ? Colors.white : AppColors.ink)),
+                  ),
+              ],
+            ),
+          if (next != null) ...[
+            const SizedBox(height: 8),
+            Text('다음 물때: ${next.type} ${next.time}', style: const TextStyle(fontWeight: FontWeight.w700)),
+          ],
+        ],
+        const SizedBox(height: 6),
+        LinkText('${tideLinks.first.by} ${tideLinks.first.title}에서 정확한 물때 보기', url: tideLinks.first.href, fontSize: 14),
+      ],
+    );
+  }
 }

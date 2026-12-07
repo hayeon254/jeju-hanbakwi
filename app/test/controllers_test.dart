@@ -103,6 +103,17 @@ void main() {
       expect(c.spot?.title, '서버의 최신 이름');
     });
 
+    test('물에 들어가는 곳은 맞는 앞바다 물때를 받고, 예보가 꺼져 있으면 seaFailed', () async {
+      final c = SpotDetailController(api: FakeApi(spots: [sample.first]), spotId: sample.first.id);
+      await c.load();
+      expect(c.sea?.area, '제주시 앞바다');
+      expect(c.seaFailed, isFalse);
+
+      final down = SpotDetailController(api: FakeApi(spots: [sample.first], failSea: true), spotId: sample.first.id);
+      await down.load();
+      expect((down.sea, down.seaFailed), (null, true));
+    });
+
     test('404 는 notFound, 그 밖의 실패는 error', () async {
       final missing = SpotDetailController(api: FakeApi(missingIds: {9}), spotId: 9);
       await missing.load();
