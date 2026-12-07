@@ -31,6 +31,8 @@ services:
       - ../supabase/migrations/007_chat_usage.sql:/docker-entrypoint-initdb.d/09_chat_usage.sql:ro
       # 바다 체험·풍경 12곳(source = 'sea'). 006 의 칸(누구랑·뭐할 때·물)을 쓰므로 그 뒤에 넣습니다.
       - ../supabase/seed_sea_spots.sql:/docker-entrypoint-initdb.d/10_seed_sea_spots.sql:ro
+      # 관리자 숨기기 칸(hidden).
+      - ../supabase/migrations/008_spot_hidden.sql:/docker-entrypoint-initdb.d/11_spot_hidden.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s

@@ -108,6 +108,10 @@
 | GET | `/me/trips` | 필요 | 저장한 일정 목록 |
 | POST | `/me/trips` | 필요 | 일정 저장 |
 | DELETE | `/me/trips/{id}` | 필요 | 일정 삭제 |
+| GET | `/admin/spots` | 관리자 | 명소 목록·검색 (숨긴 곳 포함) (my-jeju) |
+| GET | `/admin/spots/{id}` | 관리자 | 명소 한 곳 (숨긴 곳 포함) (my-jeju) |
+| POST | `/admin/spots` | 관리자 | 명소 추가 (my-jeju) |
+| PATCH | `/admin/spots/{id}` | 관리자 | 명소 수정 · 숨기기 · 다시 보이기 (my-jeju) |
 
 ### GET /status
 
@@ -130,9 +134,15 @@
   "themes": ["해수욕", "스노쿨링", "아이와", "주차 편한", "해녀 체험", "카약·배 체험", "낚시 체험", "바다 풍경", "드라이브"],
   "areas": ["제주시", "서귀포시"],
   "categories": ["해수욕장", "해변", "포구", "바위 해안", "용천수 물놀이장", "계곡", "물놀이 체험", "지질 명소", "해안 드라이브"],
-  "levels": ["beginner", "intermediate", "advanced"]
+  "levels": ["beginner", "intermediate", "advanced"],
+  "sides": ["서쪽", "동쪽"],
+  "companions": ["부모님과", "아이랑", "가족과", "연인과", "친구와"],
+  "purposes": ["드라이브", "물놀이", "해수욕", "산책", "스노쿨링", "해녀체험", "낚시체험", "카약체험", "계곡"],
+  "water_types": ["해수", "담수", "해수+담수"]
 }
 ```
+
+- 관리자 화면의 추가·수정 폼은 이 선택지만 고를 수 있게 만듭니다. 서버도 이 목록 밖의 값은 `422` 로 막습니다.
 
 ### GET /spots
 
@@ -140,7 +150,7 @@
 
 | 이름 | 예 | 뜻 |
 |---|---|---|
-| `q` | `폭포` | 이름·한 줄 소개에서 찾기 |
+| `q` | `협재` | 찾을 말(50자까지). 이름·주소·한 줄 소개·분류·지역(제주시/서귀포시)·서쪽/동쪽에 들어 있거나, 꼬리표(테마·누구랑·뭐할 때)와 같으면 나옵니다. (my-jeju 에서 서버가 실제로 거르는 것은 `q`·`page`·`size` 뿐입니다) |
 | `theme` | `바다` | 테마 태그 하나 |
 | `area` | `동부` | 지역 |
 | `category` | `관광지` | 분류 |
@@ -153,6 +163,8 @@
 ```json
 { "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
 ```
+
+- 관리자가 숨긴 명소는 `/spots`, `/spots/{id}`(404), 챗봇 추천(`POST /chat`)에 나오지 않습니다.
 
 ### GET /weather
 
@@ -315,3 +327,58 @@
 - `GET /me/trips` → `[ { "id": 3, "title": "부모님과 제주", "itinerary": [ ... ], "created_at": "2026-12-01T03:00:00+00:00" } ]`
 - `POST /me/trips` 요청 `{ "title": "부모님과 제주", "itinerary": [ ... ] }` → `201` 저장된 일정
 - `DELETE /me/trips/3` → `204` (내 일정이 아니면 404)
+
+## 관리자 (my-jeju)
+
+- 모든 `/admin/...` 주소는 로그인이 필요합니다. 토큰이 없거나 틀리면 `401`, 로그인했지만 서버 환경 변수 `ADMIN_EMAILS`(쉼표로 구분)에 없는 이메일이면 `403`.
+- 화면에서 관리자 메뉴를 숨기는 것은 편의일 뿐이고, 막는 일은 서버가 합니다. 화면은 `GET /admin/spots?size=1` 이 `200` 이면 관리자 메뉴를 보여 줍니다.
+- 지우는 주소는 없습니다. 숨기기(`hidden: true`)는 DB 에 남기고, `hidden: false` 로 다시 보이게 할 수 있습니다.
+
+### AdminSpot
+
+`Spot` 의 모든 칸 + 아래 두 칸.
+
+```json
+{ "...Spot 의 칸...": "", "hidden": false, "updated_at": "2026-12-07T03:00:00+00:00" }
+```
+
+### GET /admin/spots
+
+| 이름 | 예 | 뜻 |
+|---|---|---|
+| `q` | `협재` | 찾을 말. `GET /spots` 의 `q` 와 같은 칸에서 찾습니다 |
+| `hidden` | `true` / `false` | `true` = 숨긴 곳만, `false` = 보이는 곳만, 없으면 모두 |
+| `page` | `1` | 쪽 번호(1부터) |
+| `size` | `20` | 한 쪽 개수(1~50, 기본 20) |
+
+응답: `{ "items": [ AdminSpot, ... ], "total": 70, "page": 1, "size": 20 }` (id 순)
+
+### POST /admin/spots
+
+요청(필수: `title`, `category`, `area`, `side`. 나머지는 빼면 기본값):
+
+```json
+{
+  "title": "새 해변", "category": "해변", "area": "제주시", "side": "서쪽",
+  "address": "제주특별자치도 제주시 ...", "lat": 33.45, "lng": 126.30,
+  "one_liner": "한 줄 소개", "overview": "설명",
+  "level": "beginner", "official_beach": false,
+  "theme_tags": ["해수욕"], "companions": ["가족과"], "purposes": ["해수욕"], "water_type": "해수",
+  "has_parking": true, "has_toilet": null, "has_shower": null, "has_store": null, "amenity_note": "",
+  "image_url": "https://...", "image_credit": "저작자 · 라이선스", "image_source_url": "https://..."
+}
+```
+
+→ `201` AdminSpot (`hidden: false`)
+
+- 고를 수 있는 값: `category`·`area`·`level`·`theme_tags` 는 `GET /meta` 의 목록, `side` 는 서쪽·동쪽, `companions`·`purposes`·`water_type`(또는 `null`)은 `GET /meta` 의 목록. 밖의 값이면 `422`.
+- 글자 길이: `title` 1~60, `address`·`one_liner` 120, `overview` 2000, `amenity_note` 200. 좌표는 제주 근처(위도 32.5~34.5, 경도 125.5~127.5)만.
+- `image_url` 은 `https://...` 또는 `/photos/파일.jpg`. `image_source_url` 은 `https://...`.
+
+### PATCH /admin/spots/{id}
+
+보낸 칸만 고칩니다(POST 의 칸 + `hidden`). → `200` AdminSpot
+
+- 숨기기 `{ "hidden": true }`, 다시 보이기 `{ "hidden": false }`
+- 보낸 칸이 없으면 `400`, 없는 명소면 `404`, 선택지 밖의 값이면 `422`.
+- `title`·`category`·`area`·`side`·`level`·목록 칸·`official_beach`·`hidden` 은 `null` 로 보낼 수 없습니다(`422`). 좌표·사진·출처·편의시설·`water_type` 은 `null` 로 지울 수 있습니다.

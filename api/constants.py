@@ -13,3 +13,10 @@ CATEGORIES = ["해수욕장", "해변", "포구", "바위 해안", "용천수 �
 
 # 화면에서는 초보 · 중급 · 상급으로 바꿔 보여 줍니다.
 LEVELS = ["beginner", "intermediate", "advanced"]
+
+# 여행 꼬리표 (supabase/migrations/006_trip_tags.sql). 관리자가 명소를 고칠 때 이 목록 안에서만 고릅니다.
+# 누구랑·뭐할 때는 챗봇 낱말 표(services/conditions.py)의 꼬리표와 같아야 챗봇이 찾을 수 있습니다.
+SIDES = ["서쪽", "동쪽"]
+COMPANIONS = ["부모님과", "아이랑", "가족과", "연인과", "친구와"]
+PURPOSES = ["드라이브", "물놀이", "해수욕", "산책", "스노쿨링", "해녀체험", "낚시체험", "카약체험", "계곡"]
+WATER_TYPES = ["해수", "담수", "해수+담수"]

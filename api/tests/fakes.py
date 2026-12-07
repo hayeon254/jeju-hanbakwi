@@ -40,6 +40,8 @@ def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: li
         "purposes": [],
         "side": "",
         "water_type": "해수",
+        "hidden": False,                 # 관리자가 숨겼는가 (008_spot_hidden.sql)
+        "updated_at": "2026-12-01T00:00:00+00:00",
     }
 
 
@@ -81,17 +83,40 @@ for spot in SPOTS:
 SPOTS[7]["search_count"] = 121832
 
 
+def _matches(spot, q):
+    """repo.SEARCH_TEXT 칸에 들어 있거나 SEARCH_TAGS 칸에 같은 꼬리표가 있으면 찾은 것. (ilike 처럼 대소문자 무시)"""
+    from repo import SEARCH_TAGS, SEARCH_TEXT
+
+    low = q.lower()
+    return any(low in (spot.get(col) or "").lower() for col in SEARCH_TEXT) or any(q in spot.get(col, []) for col in SEARCH_TAGS)
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
         self.chat_usage: list[dict] = []  # 줄마다 created_at(지금 시각)을 붙입니다
 
-    def list_spots(self, page=1, size=20):
+    def list_spots(self, page=1, size=20, q=None, hidden=False):
+        rows = [s for s in self.spots if hidden is None or s["hidden"] == hidden]
+        if q:
+            rows = [s for s in rows if _matches(s, q)]
         start = (page - 1) * size
-        return self.spots[start : start + size], len(self.spots)
+        return rows[start : start + size], len(rows)
 
-    def get_spot(self, spot_id):
-        return next((s for s in self.spots if s["id"] == spot_id), None)
+    def get_spot(self, spot_id, include_hidden=False):
+        return next((s for s in self.spots if s["id"] == spot_id and (include_hidden or not s["hidden"])), None)
+
+    def add_spot(self, row):
+        spot = {**make_spot(0, "", "", "", [], "beginner", False), "hidden": False, **row}
+        spot["id"] = max(s["id"] for s in self.spots) + 1
+        self.spots.append(spot)
+        return spot
+
+    def update_spot(self, spot_id, changes):
+        spot = next((s for s in self.spots if s["id"] == spot_id), None)
+        if spot is not None:
+            spot.update(changes)
+        return spot
 
     # ---------- 챗봇 사용 기록 ----------
     def add_chat_usage(self, row):

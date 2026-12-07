@@ -57,6 +57,83 @@ class Meta(BaseModel):
     areas: list[str]
     categories: list[str]
     levels: list[str]
+    sides: list[str]
+    companions: list[str]
+    purposes: list[str]
+    water_types: list[str]
+
+
+# ---- 관리자 (/admin/spots, docs/api.md)
+class AdminSpot(Spot):
+    """관리자 화면은 숨긴 곳도 보므로 숨김 여부와 고친 시각을 더 받습니다."""
+    hidden: bool = False
+    updated_at: str | None = None
+
+
+class AdminSpotList(BaseModel):
+    items: list[AdminSpot]
+    total: int
+    page: int
+    size: int
+
+
+# 사진 주소: https 로 시작하는 완성된 주소, 또는 웹에 들어 있는 사진 경로(/photos/파일.jpg)
+PHOTO_URL = r"^(https://\S+|/photos/[\w-]+(/[\w-]+)*\.(jpg|jpeg|png|webp))$"
+
+
+class SpotCreate(BaseModel):
+    """관리자가 명소를 추가할 때 보내는 칸. 분류·지역·꼬리표가 정해진 목록 안인지는 services/admin_spots.py 가 봅니다."""
+    title: str = Field(min_length=1, max_length=60)
+    category: str
+    area: str
+    side: str
+    address: str = Field(default="", max_length=120)
+    lat: float | None = Field(default=None, ge=32.5, le=34.5)    # 제주 근처만
+    lng: float | None = Field(default=None, ge=125.5, le=127.5)
+    one_liner: str = Field(default="", max_length=120)
+    overview: str = Field(default="", max_length=2000)
+    level: str = "beginner"
+    official_beach: bool = False
+    theme_tags: list[str] = Field(default=[], max_length=9)
+    companions: list[str] = Field(default=[], max_length=5)
+    purposes: list[str] = Field(default=[], max_length=9)
+    water_type: str | None = None
+    has_parking: bool | None = None
+    has_toilet: bool | None = None
+    has_shower: bool | None = None
+    has_store: bool | None = None
+    amenity_note: str = Field(default="", max_length=200)
+    image_url: str | None = Field(default=None, max_length=300, pattern=PHOTO_URL)
+    image_credit: str | None = Field(default=None, max_length=200)     # 저작자 · 라이선스
+    image_source_url: str | None = Field(default=None, max_length=300, pattern=r"^https://")
+
+
+class SpotPatch(BaseModel):
+    """보낸 칸만 고칩니다. 숨기기·다시 보이기(hidden)도 여기로 합니다."""
+    title: str | None = Field(default=None, min_length=1, max_length=60)
+    category: str | None = None
+    area: str | None = None
+    side: str | None = None
+    address: str | None = Field(default=None, max_length=120)
+    lat: float | None = Field(default=None, ge=32.5, le=34.5)
+    lng: float | None = Field(default=None, ge=125.5, le=127.5)
+    one_liner: str | None = Field(default=None, max_length=120)
+    overview: str | None = Field(default=None, max_length=2000)
+    level: str | None = None
+    official_beach: bool | None = None
+    theme_tags: list[str] | None = Field(default=None, max_length=9)
+    companions: list[str] | None = Field(default=None, max_length=5)
+    purposes: list[str] | None = Field(default=None, max_length=9)
+    water_type: str | None = None
+    has_parking: bool | None = None
+    has_toilet: bool | None = None
+    has_shower: bool | None = None
+    has_store: bool | None = None
+    amenity_note: str | None = Field(default=None, max_length=200)
+    image_url: str | None = Field(default=None, max_length=300, pattern=PHOTO_URL)
+    image_credit: str | None = Field(default=None, max_length=200)
+    image_source_url: str | None = Field(default=None, max_length=300, pattern=r"^https://")
+    hidden: bool | None = None
 
 
 # ---- 오늘의 제주 바다 (GET /sea/today, docs/api.md)

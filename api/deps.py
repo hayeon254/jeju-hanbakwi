@@ -6,7 +6,7 @@ FastAPI 의 Depends(...) 에 넣는 함수입니다. 주소는 "무엇이 필요
   DB          → repo.get_repo
   오늘의 바다 → get_sea_service (테스트에서는 가짜 함수로 바꿉니다)
   챗봇 AI     → get_chat_ai     (테스트에서는 가짜 AI 로 바꿉니다)
-  로그인 확인 → auth.get_optional_user
+  로그인 확인 → auth.get_optional_user · get_current_user · get_admin_user
 
 앞으로 주소들이 함께 쓸 것이 생기면 여기에 함수를 더합니다.
 """

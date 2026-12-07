@@ -29,6 +29,9 @@ class Settings:
     # 서버 키로 하루(한국 날짜)에 답할 수 있는 AI 답의 전체 한도. 무료 사용량이 바닥나지 않게 막습니다.
     chat_server_daily_limit = int(_env("CHAT_SERVER_DAILY_LIMIT") or 200)
 
+    # 관리자 이메일(쉼표로 구분). 이 이메일로 구글 로그인한 사람만 /admin 주소를 쓸 수 있습니다.
+    admin_emails = [e.strip().lower() for e in _env("ADMIN_EMAILS").split(",") if e.strip()]
+
     # 이 서버를 불러도 되는 화면 주소들(쉼표로 구분). 배포한 웹·앱 주소를 여기에 추가합니다.
     allowed_origins = [o.strip() for o in _env("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 

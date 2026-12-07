@@ -6,7 +6,7 @@
 """
 
 import httpx
-from fastapi import Header
+from fastapi import Depends, Header, HTTPException
 
 from config import settings
 from schemas import User
@@ -42,3 +42,28 @@ def get_optional_user(authorization: str | None = Header(default=None)) -> User 
     if not authorization or not authorization.lower().startswith("bearer "):
         return None
     return verify_token(authorization[7:].strip())
+
+
+def get_current_user(authorization: str | None = Header(default=None)) -> User:
+    """로그인이 "꼭" 필요한 주소에 붙이는 문지기. 토큰이 없거나 틀리면 401."""
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="로그인이 필요합니다.")
+    user = verify_token(authorization[7:].strip())
+    if user is None:
+        raise HTTPException(status_code=401, detail="로그인 정보가 올바르지 않거나 만료되었습니다.")
+    return user
+
+
+def is_admin(user: User) -> bool:
+    """서버 환경 변수 ADMIN_EMAILS 에 적힌 이메일인가. 이메일은 Supabase 가 확인해 준 값만 씁니다."""
+    return bool(user.email) and user.email.lower() in settings.admin_emails
+
+
+def get_admin_user(user: User = Depends(get_current_user)) -> User:
+    """관리자 주소에 붙이는 문지기. 로그인은 했지만 관리자가 아니면 403.
+
+    화면에서 관리자 메뉴를 숨기는 것은 편의일 뿐이고, 실제로 막는 일은 여기서 합니다.
+    """
+    if not is_admin(user):
+        raise HTTPException(status_code=403, detail="관리자만 쓸 수 있습니다.")
+    return user
