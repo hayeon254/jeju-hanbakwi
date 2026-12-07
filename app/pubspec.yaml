@@ -25,6 +25,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   # 구글 로그인에만 씁니다(관리자 화면). 데이터는 늘 우리 서버(api)를 거칩니다.
   supabase_flutter: ^2.18.3
+  geolocator: ^14.1.2
 
 dev_dependencies:
   flutter_test:

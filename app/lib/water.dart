@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 // 물놀이 명소를 고르고 찾는 순수 함수. 웹의 web/src/lib/water.ts · experiences.ts 와 같은 규칙·같은 결과를 냅니다.
 // 화면 없이 test/water_test.dart 에서 확인합니다. 선택지는 서버의 api/constants.py (GET /meta) 와 같은 이름입니다.
 import 'models/spot.dart';
@@ -137,3 +139,22 @@ bool needsLookOnlyNotice(Spot spot) {
   if (spot.themeTags.any((t) => t == '해녀 체험' || t == '낚시 체험')) return true;
   return spot.activities.any((a) => a.contains('해녀') || a.contains('바릇잡이'));
 }
+
+// ---- 내 위치에서 가까운 순 ----
+
+/// 두 좌표 사이 거리(km). 제주 안 거리는 평면처럼 셈해도 오차가 1% 안팎이라 충분합니다(웹 distanceKm 과 같음).
+double distanceKm((double, double) a, (double, double) b) {
+  const toRad = math.pi / 180;
+  final dy = (b.$1 - a.$1) * toRad;
+  final dx = (b.$2 - a.$2) * toRad * math.cos(a.$1 * toRad);
+  return 6371 * math.sqrt(dx * dx + dy * dy);
+}
+
+/// 내 위치에서 가까운 순서. 좌표가 없는 곳은 거리를 알 수 없어 맨 뒤로 보냅니다.
+List<Spot> sortByDistance(List<Spot> spots, (double, double) here) {
+  double km(Spot s) => s.hasLocation ? distanceKm(here, (s.lat!, s.lng!)) : double.infinity;
+  return [...spots]..sort((a, b) => km(a).compareTo(km(b)));
+}
+
+/// 거리 글자: 1km 안은 m, 그 밖은 소수 한 자리 km.
+String formatDistance(double km) => km < 1 ? '${(km * 1000).round()}m' : '${km.toStringAsFixed(1)}km';

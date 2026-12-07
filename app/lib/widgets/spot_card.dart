@@ -9,13 +9,16 @@ import 'spot_image.dart';
 /// 명소 카드: 큰 정사각 사진 + 아래에 이름·난이도, 지역·해안, 한 줄 소개, 내비 검색 건수.
 /// 웹의 SpotCard 처럼 테두리 없이 사진 모서리만 둥글게 하고, 사진 왼쪽 위에 꼬리표를 붙입니다.
 class SpotCard extends StatelessWidget {
-  const SpotCard({super.key, required this.spot, required this.onTap});
+  const SpotCard({super.key, required this.spot, required this.onTap, this.distanceKm});
   final Spot spot;
   final VoidCallback onTap;
 
-  /// 사진 아래 글 다섯 줄(이름·위치·소개·#꼬리표·검색 건수)이 차지하는 높이(여유 포함).
+  /// "가까운 순"으로 볼 때만 넘어오는 내 위치에서의 거리.
+  final double? distanceKm;
+
+  /// 사진 아래 글 여섯 줄(이름·위치·소개·개장 철·#꼬리표·검색 건수)이 차지하는 높이(여유 포함).
   /// 카드 높이 = 카드 폭(정사각 사진) + 이 값.
-  static const double textHeight = 122;
+  static const double textHeight = 142;
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +76,8 @@ class SpotCard extends StatelessWidget {
               ),
             ],
           ),
-          Text('${spot.area} · ${spot.coast}', maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+          Text('${spot.area} · ${spot.coast}${distanceKm == null ? '' : ' · ${formatDistance(distanceKm!)}'}',
+              maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
           Text(spot.oneLiner, maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
           // 개장(이용) 철: 철이면 청록 글씨로 "지금 개장 철", 아니면 회색으로 개장 달
           if (seasonNote(spot, koreaMonth()) case final season?)

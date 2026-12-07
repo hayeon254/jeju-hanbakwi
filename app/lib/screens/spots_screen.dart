@@ -136,6 +136,31 @@ class _SpotsScreenState extends State<SpotsScreen> {
           final shown = spots.shownSpots; // 20곳씩, "더 보기"로 더
           return CustomScrollView(
             slivers: [
+              // "내 위치에서 가까운 순" 단추와 찾는 중 · 실패 안내
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                sliver: SliverToBoxAdapter(
+                  child: Wrap(
+                    spacing: 10,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      spots.here == null
+                          ? OutlinedButton.icon(
+                              onPressed: spots.locating ? null : spots.sortByNear,
+                              icon: const Icon(Icons.near_me_outlined, size: 18),
+                              label: const Text(Brand.nearButton),
+                            )
+                          : FilledButton.icon(
+                              onPressed: spots.clearNear,
+                              icon: const Icon(Icons.close, size: 18),
+                              label: const Text(Brand.nearOff),
+                            ),
+                      if (spots.locating) const Text(Brand.nearLoading, style: TextStyle(color: AppColors.muted)),
+                      if (spots.locateFailed) const Text(Brand.nearError, style: TextStyle(color: AppColors.alert)),
+                    ],
+                  ),
+                ),
+              ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 sliver: SliverGrid.builder(
@@ -146,7 +171,8 @@ class _SpotsScreenState extends State<SpotsScreen> {
                     mainAxisExtent: cardWidth + SpotCard.textHeight,
                   ),
                   itemCount: shown.length,
-                  itemBuilder: (context, i) => SpotCard(spot: shown[i], onTap: () => open(shown[i])),
+                  itemBuilder: (context, i) =>
+                      SpotCard(spot: shown[i], distanceKm: spots.distanceTo(shown[i]), onTap: () => open(shown[i])),
                 ),
               ),
               if (spots.hasMore)

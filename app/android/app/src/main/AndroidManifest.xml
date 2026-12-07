@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- 서버(API)와 통신하려면 인터넷 권한이 필요합니다. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- "가까운 순": 대략적인 위치(수백 m)면 충분해 정밀 위치는 묻지 않습니다 -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
         android:label="윤슬 제주"
         android:name="${applicationName}"

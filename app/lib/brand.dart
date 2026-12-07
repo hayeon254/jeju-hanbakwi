@@ -20,6 +20,10 @@ class Brand {
   static const String emptyTitle = '조건에 맞는 명소가 없어요';
   static const String emptyHint = '지역이나 테마를 바꾸거나 검색어를 지워 보세요.';
   static const String moreButton = '더 보기'; // 명소 목록 아래: 20곳씩 더 보여 주기
+  static const String nearButton = '내 위치에서 가까운 순'; // 명소 목록 위: 거리순으로 다시 늘어놓기
+  static const String nearOff = '기본 순서로';
+  static const String nearLoading = '위치를 찾는 중이에요...';
+  static const String nearError = '위치를 알 수 없어요. 위치 권한과 위치 켜짐을 확인해 주세요.';
   static const String errorTitle = '명소 정보를 불러오지 못했어요';
   static const String notFoundTitle = '명소를 찾을 수 없어요';
 

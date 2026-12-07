@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jeju_hanbakwi/water.dart';
 import 'package:jeju_hanbakwi/controllers/sea_controller.dart';
 import 'package:jeju_hanbakwi/controllers/spot_detail_controller.dart';
 import 'package:jeju_hanbakwi/controllers/spots_controller.dart';
@@ -91,6 +92,35 @@ void main() {
       await down.load();
       expect(down.sea, isNull);
       expect(down.error, isNotNull);
+    });
+  });
+
+  group('가까운 순', () {
+    test('위치를 받으면 가까운 순·거리, 기본 순서로 되돌리기, 못 받으면 locateFailed', () async {
+      final spots = [
+        spotOf(id: 1, title: '서귀포', extra: {'lat': 33.25, 'lng': 126.56}),
+        spotOf(id: 2, title: '좌표 없음', extra: {'lat': null, 'lng': null}),
+        spotOf(id: 3, title: '제주시', extra: {'lat': 33.51, 'lng': 126.52}),
+      ];
+      final c = SpotsController(api: FakeApi(spots: spots), locate: () async => (33.4996, 126.5312));
+      await c.load();
+      expect(c.visible.map((s) => s.id), [1, 2, 3]);
+      await c.sortByNear();
+      expect(c.visible.map((s) => s.id), [3, 1, 2]);
+      expect(c.distanceTo(spots[0])!, closeTo(27.6, 1.5));
+      expect(c.distanceTo(spots[1]), isNull);
+      c.clearNear();
+      expect(c.visible.map((s) => s.id), [1, 2, 3]);
+
+      final noGps = SpotsController(api: FakeApi(spots: spots), locate: () async => null);
+      await noGps.load();
+      await noGps.sortByNear();
+      expect((noGps.here, noGps.locateFailed, noGps.locating), (null, true, false));
+    });
+
+    test('거리 글자: 1km 안은 m, 그 밖은 km', () {
+      expect(formatDistance(0.4321), '432m');
+      expect(formatDistance(12.345), '12.3km');
     });
   });
 
