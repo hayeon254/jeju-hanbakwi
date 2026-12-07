@@ -5,7 +5,7 @@
 -- 어디서 확인했나 (2026-12-04): 트윈쉽스 「제주 해안 관광」 참고자료(2026-11-26)의 공식 링크
 --   (비짓제주 상세 페이지, 각 운영처 사이트, 서귀포시 공영관광지 예매 페이지)에서 이름·주소·전화·소개·주의를 확인했습니다.
 --   요금·운영 시간은 자주 바뀌어 넣지 않고 info_url 로 안내합니다.
---   좌표: 비짓제주에 좌표가 있는 곳(월정리 투명카약·광치기해변·산방산·사계항)은 그 값, 나머지는 OpenStreetMap 의 같은 이름 지점입니다(수십 m 차이가 날 수 있음).
+--   좌표: 비짓제주에 좌표가 있는 곳(월정리 투명카약·광치기해변·산방산)은 그 값, 사계항은 비짓제주 값이 마을 안쪽이라 OpenStreetMap 의 사계항 지점, 나머지는 OpenStreetMap 의 같은 이름 지점입니다(수십 m 차이가 날 수 있음).
 --   물에 들어가지 않는 곳(해녀 시연 관람·바다 풍경)은 water_type 을 null 로 두어 화면이 난이도·수심 칸을 숨깁니다.
 --   주차·화장실·샤워는 자료에 있다고 적힌 것만 true, 없으면 null(확인 필요)입니다.
 -- 사진은 사용자가 곳마다 번호 붙인 후보 중에서 고른 것입니다(web/public/photos/sea-*.jpg, 출처는 docs/water-spots.md).
@@ -68,7 +68,7 @@ values
    '바다 앞에 홀로 우뚝 솟은 산을 올려다봐요.', array['바다 풍경']::text[], false,
    '남서쪽 해안', 'beginner', '', array['산방굴사 산책로','문화관광해설']::text[], array['매표소']::text[], '연중 (이용 시간은 일몰에 따라 바뀜)', array['정상부 등 정해진 곳 밖은 출입이 제한돼요. 매표소~산방굴사 산책로만 걸어요','반려동물은 들어갈 수 없어요']::text[], false, '064-794-2940', 'https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500285', null,
    null, null, null, null, '', array['부모님과','가족과']::text[], array['산책']::text[], '서쪽', null),
-  ('sea', 'sagye-port', '사계항', '포구', '서귀포시', '제주특별자치도 서귀포시 안덕면 사계리', 33.237, 126.3021, '/photos/sea-sagye-port.jpg', '한국관광공사 · 공공누리 1유형', 'https://tong.visitkorea.or.kr/cms/resource/76/3552076_image2_1.jpg',
+  ('sea', 'sagye-port', '사계항', '포구', '서귀포시', '제주특별자치도 서귀포시 안덕면 사계리', 33.2275, 126.3068, '/photos/sea-sagye-port.jpg', '한국관광공사 · 공공누리 1유형', 'https://tong.visitkorea.or.kr/cms/resource/76/3552076_image2_1.jpg',
    '산방산 바로 아래의 작고 한적한 포구입니다. 제주올레 10코스를 따라 걸으면 산방산과 한라산, 용머리해안을 한눈에 볼 수 있고, 앞바다에 형제섬이 보입니다.',
    '산방산 아래 작은 포구에서 형제섬을 바라봐요.', array['바다 풍경']::text[], false,
    '남서쪽 해안', 'beginner', '', array['포구 산책','풍경 감상','제주올레 10코스']::text[], array[]::text[], '연중', array['배가 드나드는 포구라 어업 작업을 방해하지 않아요','방파제 끝은 파도를 조심해요']::text[], false, '', 'https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021530', null,
