@@ -26,13 +26,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen antialiased">
         {/* 머리말: 흰 바탕에 왼쪽 로고, 오른쪽 메뉴. 스크롤해도 위에 붙어 있습니다. (지도보다 위에 오도록 z-index 를 크게) */}
         <header className="sticky top-0 z-[1100] border-b border-line bg-surface/95 backdrop-blur">
-          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:px-8">
+          {/* 폰 폭(640px 미만)에서는 메뉴 4개가 로고 옆에 다 들어가지 않아(관리자 메뉴가 화면 밖으로 밀림) 메뉴를 로고 아래 줄로 내립니다. */}
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 px-4 py-2 sm:h-16 sm:flex-nowrap sm:py-0 md:px-8">
             <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-primary">
               {/* 로고: 한라산과 윤슬(public/logo.svg). 이름 글자가 바로 옆에 있어 그림은 화면 읽기에서 숨깁니다. */}
               <img src="/logo.svg" alt="" width={36} height={36} className="h-9 w-9" />
               <span className="font-title text-lg font-bold sm:text-xl">{BRAND.name}</span>
             </Link>
-            <nav aria-label="주요 메뉴" className="flex whitespace-nowrap text-[13px] font-semibold sm:gap-1 sm:text-sm">
+            <nav aria-label="주요 메뉴" className="-mx-1.5 flex w-full overflow-x-auto whitespace-nowrap text-[13px] font-semibold sm:mx-0 sm:w-auto sm:gap-1 sm:overflow-visible sm:text-sm">
               <Link href="/spots" className="rounded-pill px-1.5 py-2 hover:bg-sand sm:px-3">
                 명소 둘러보기
               </Link>
