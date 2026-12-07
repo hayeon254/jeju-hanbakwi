@@ -47,7 +47,7 @@ New-Item -ItemType Directory -Force $HOME\keys
 
 비밀번호와 이름 등을 물으면 직접 넣습니다. 그다음 `app/android/key.properties.example` 을 `app/android/key.properties` 로 복사해 경로와 비밀번호를 채웁니다.
 
-> `key.properties` 가 없으면 연습용(debug) 열쇠로 서명됩니다. 그 파일은 스토어에 올릴 수 없습니다.
+> `key.properties` 가 없으면 release 빌드가 멈춥니다(debug 열쇠로 서명된 앱이 퍼지는 것을 막으려고). 연습용으로 꼭 필요하면 PowerShell 에서 `$env:ALLOW_DEBUG_SIGNING = "1"` 을 켠 뒤 빌드합니다. 그 파일은 스토어에 올릴 수 없습니다.
 
 ### 3) 앱 번들 만들기
 
