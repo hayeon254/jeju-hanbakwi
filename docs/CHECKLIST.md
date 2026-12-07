@@ -289,6 +289,15 @@ step-1 위에 웹 화면만 더했습니다. 서버가 아직 없어 자료는 `
 | 앱 | 진짜 구글 로그인 → 딥링크로 앱 복귀 → 관리자 탭 | ✅ flutter test 94 · analyze 0 | ✅ 에뮬레이터(배포 서버, env.json 에 Supabase 공개 값 — git 에 안 올림): Supabase Redirect URLs 에 딥링크 추가 → 동의 체크 → 구글로 로그인 → 구글 화면 → 관리자 계정 로그인(사용자가 직접) → 앱으로 돌아와 이메일·목록 48곳 표시 → 홈으로 나오니 아래에 "관리자" 탭. 처음엔 동의 전 로그인 버튼이 켜진 것처럼 파랗게 보여 "안 된다"고 느낌 → 꺼진 버튼을 회색으로(theme.dart) 고친 뒤 확인. ⏳ 앱에서 숨기기·추가 실제 저장은 진짜 데이터라 해 보지 않음(가짜 서버로는 확인) |
 | 배포 | Supabase 에 008 실행, Vercel 서버에 `ADMIN_EMAILS` (사용자가 함, 12-07) | — | ✅ 푸시 뒤 배포 서버: `/admin/spots` 토큰 없음·틀린 토큰 401, `/spots` 48곳(숨김 칸으로 거르는 질의가 오류 없이 돎 → 008 적용됨), `?q=협재` 1곳, `/meta` 에 sides, `/chat` 추천 정상, 웹 `/admin` 200. ⏳ 관리자 이메일로 진짜 로그인해 목록·숨기기 확인은 사용자 확인 필요 |
 
+## 커서 방식 페이지 나눔 — 목록 · 검색 (my-jeju, 2026-12-07)
+
+검사 결과: 고치기 전에는 `/spots`·`/admin/spots` 모두 쪽 번호(`page`, offset) 방식이었음. 웹·앱 명소 목록은 `size=50` 한 번만 받아 51곳부터는 빠지는 구조였음.
+바꾼 뒤: `?cursor=앞 쪽 마지막 id&size=` → `{items, total, size, next_cursor}`. id 순서로 "마지막으로 본 id 다음부터"(keyset). `total` 은 커서와 상관없는 전체 개수.
+
+| 묶음 | 한 일 | 검사 | 실제로 켜서 본 것 |
+|---|---|---|---|
+| 서버 | `repo.list_spots(after, limit, q, hidden)`(id > after, 개수는 따로 셈), `services/admin_spots.cursor_page`(size+1 받아 다음 커서), `/spots`·`/admin/spots` 에 `cursor`(0 이상), `page` 뺌, `docs/api.md` 먼저 고침 | ✅ pytest 108(커서 따라 14곳 한 번씩·끝에서 null, 넘기는 사이 앞쪽 숨겨도 밀리지 않음, 검색+커서, 잘못된 커서 422) | ✅ 로컬 DB(docker): `/spots?size=20` 3쪽(20·20·8) → 48곳 겹침·빠짐 없음, id 가 이어지지 않아도(다음 커서 246) 정상, `q=해수욕장` 12곳 3개씩 이어 받기, `/admin/spots` 커서·`hidden=true` 0곳 |
+
 ## 확인하다 찾아 고친 것
 
 | 날짜 | 문제 | 원인과 수정 |

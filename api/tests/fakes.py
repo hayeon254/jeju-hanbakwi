@@ -96,12 +96,14 @@ class FakeRepo:
         self.spots = [dict(spot) for spot in SPOTS]
         self.chat_usage: list[dict] = []  # 줄마다 created_at(지금 시각)을 붙입니다
 
-    def list_spots(self, page=1, size=20, q=None, hidden=False):
-        rows = [s for s in self.spots if hidden is None or s["hidden"] == hidden]
+    def list_spots(self, after=None, limit=20, q=None, hidden=False):
+        rows = sorted((s for s in self.spots if hidden is None or s["hidden"] == hidden), key=lambda s: s["id"])
         if q:
             rows = [s for s in rows if _matches(s, q)]
-        start = (page - 1) * size
-        return rows[start : start + size], len(rows)
+        total = len(rows)  # 커서와 상관없는 전체 개수
+        if after is not None:
+            rows = [s for s in rows if s["id"] > after]
+        return rows[:limit], total
 
     def get_spot(self, spot_id, include_hidden=False):
         return next((s for s in self.spots if s["id"] == spot_id and (include_hidden or not s["hidden"])), None)

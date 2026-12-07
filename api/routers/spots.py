@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from constants import AREAS, CATEGORIES, COMPANIONS, LEVELS, PURPOSES, SIDES, THEMES, WATER_TYPES
 from repo import get_repo
 from schemas import Meta, Spot, SpotList
-from services.admin_spots import clean_query
+from services.admin_spots import cursor_page
 
 router = APIRouter(tags=["관광지"])
 
@@ -21,12 +21,11 @@ def meta():
 @router.get("/spots", response_model=SpotList)
 def list_spots(
     q: str | None = Query(default=None, max_length=50, description="이름·주소·분류·지역·꼬리표에서 찾기"),
-    page: int = Query(default=1, ge=1),
+    cursor: int | None = Query(default=None, ge=0, description="앞 응답의 next_cursor. 빼면 처음부터"),
     size: int = Query(default=20, ge=1, le=50),
     repo=Depends(get_repo),
 ):
-    items, total = repo.list_spots(page=page, size=size, q=clean_query(q))  # 숨긴 곳은 repo 가 뺍니다
-    return {"items": items, "total": total, "page": page, "size": size}
+    return cursor_page(repo, q, hidden=False, cursor=cursor, size=size)  # 숨긴 곳은 빼고
 
 
 @router.get("/spots/{spot_id}", response_model=Spot)

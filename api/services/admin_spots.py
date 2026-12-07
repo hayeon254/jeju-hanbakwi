@@ -75,9 +75,16 @@ def changes_row(changes: dict) -> dict:
     return row
 
 
-def search_spots(repo, q: str | None, hidden: bool | None, page: int, size: int) -> dict:
-    items, total = repo.list_spots(page=page, size=size, q=clean_query(q), hidden=hidden)
-    return {"items": items, "total": total, "page": page, "size": size}
+def cursor_page(repo, q: str | None, hidden: bool | None, cursor: int | None, size: int) -> dict:
+    """커서 방식 한 쪽: cursor(앞 쪽 마지막 id) 다음부터 size 개 + 다음 커서.
+
+    하나 더(size + 1) 받아 보고, 남는 줄이 있으면 "더 있다"고 봅니다. 그래서 끝 쪽에서 빈 쪽을 한 번 더 부르지 않습니다.
+    """
+    rows, total = repo.list_spots(after=cursor, limit=size + 1, q=clean_query(q), hidden=hidden)
+    items = rows[:size]
+    next_cursor = items[-1]["id"] if len(rows) > size else None
+    return {"items": items, "total": total, "size": size, "next_cursor": next_cursor}
+
 
 
 def get_spot(repo, spot_id: int) -> dict:

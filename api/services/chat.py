@@ -245,7 +245,7 @@ def chat(
         key = user_key if source == "user" else None
         bound = lambda system, turns: ask_ai(system, turns, key)  # noqa: E731 — 이번 질문에 쓸 키를 묶어 둡니다
 
-    spots, _ = repo.list_spots(page=1, size=200)  # 명소가 100곳이 안 되어 한 번에 받습니다
+    spots, _ = repo.list_spots(limit=200)  # 명소가 100곳이 안 되어 한 번에 받습니다
     try:
         sea = get_sea()
     except SeaUnavailable:

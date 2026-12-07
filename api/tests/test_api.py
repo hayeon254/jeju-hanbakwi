@@ -25,7 +25,7 @@ def test_health_and_meta(client):
 
 def test_spots_default_page(client):
     body = client.get("/spots").json()
-    assert body["page"] == 1 and body["size"] == 20
+    assert body["size"] == 20 and body["next_cursor"] is None  # 14곳이 한 쪽에 다 들어가 다음 쪽이 없음
     assert len(body["items"]) == 14
     assert body["total"] == 14
     first = body["items"][0]
@@ -36,17 +36,42 @@ def test_spots_default_page(client):
                           "companions", "purposes", "side", "water_type"}
 
 
-def test_spots_paging(client):
-    last = client.get("/spots", params={"page": 3, "size": 5}).json()
-    assert [s["id"] for s in last["items"]] == [11, 12, 13, 14]
-    assert last["total"] == 14
-    assert client.get("/spots", params={"page": 4, "size": 5}).json()["items"] == []
+def test_spots_cursor_paging_walks_every_spot_once(client):
+    """next_cursor 를 따라가면 14곳을 겹치지 않고 빠짐없이 받고, 끝에서 null 이 됩니다."""
+    seen, cursor, pages = [], None, 0
+    while True:
+        params = {"size": 5} | ({"cursor": cursor} if cursor is not None else {})
+        body = client.get("/spots", params=params).json()
+        assert body["total"] == 14  # 커서와 상관없이 전체 개수
+        seen += [s["id"] for s in body["items"]]
+        cursor, pages = body["next_cursor"], pages + 1
+        if cursor is None:
+            break
+        assert cursor == body["items"][-1]["id"]
+    assert seen == list(range(1, 15)) and pages == 3
+
+
+def test_spots_cursor_is_last_seen_id_not_position(client, repo):
+    """커서는 '몇 번째'가 아니라 '마지막으로 본 id' — 그 사이 앞쪽이 숨겨져도 다음 쪽이 밀리지 않습니다."""
+    first = client.get("/spots", params={"size": 5}).json()
+    assert first["next_cursor"] == 5
+    repo.update_spot(2, {"hidden": True})  # 넘기는 사이에 앞쪽 한 곳이 숨겨짐
+    second = client.get("/spots", params={"size": 5, "cursor": first["next_cursor"]}).json()
+    assert [s["id"] for s in second["items"]] == [6, 7, 8, 9, 10]
+    assert second["total"] == 13
+
+
+def test_spots_cursor_with_search_and_end(client):
+    body = client.get("/spots", params={"q": "제주시", "size": 50}).json()
+    assert body["next_cursor"] is None and len(body["items"]) == body["total"]
+    assert client.get("/spots", params={"cursor": 14}).json() == {"items": [], "total": 14, "size": 20, "next_cursor": None}
 
 
 def test_spots_bad_query_is_rejected(client):
     assert client.get("/spots", params={"size": 0}).status_code == 422
     assert client.get("/spots", params={"size": 51}).status_code == 422
-    assert client.get("/spots", params={"page": 0}).status_code == 422
+    assert client.get("/spots", params={"cursor": -1}).status_code == 422
+    assert client.get("/spots", params={"cursor": "abc"}).status_code == 422
 
 
 def test_spot_detail_and_404(client):

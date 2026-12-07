@@ -48,9 +48,11 @@ def test_admin_email_from_env_is_case_insensitive(monkeypatch):
 # ---------------------------------------------------------------- 목록·검색
 
 def test_admin_list_has_hidden_and_paging(client):
-    body = client.get("/admin/spots", params={"size": 5, "page": 3}, headers=ADMIN).json()
+    body = client.get("/admin/spots", params={"size": 5, "cursor": 10}, headers=ADMIN).json()
     assert [s["id"] for s in body["items"]] == [11, 12, 13, 14]
-    assert body["total"] == 14 and body["page"] == 3
+    assert body["total"] == 14 and body["next_cursor"] is None
+    first = client.get("/admin/spots", params={"size": 5}, headers=ADMIN).json()
+    assert first["next_cursor"] == 5
     assert body["items"][0]["hidden"] is False and "updated_at" in body["items"][0]
 
 

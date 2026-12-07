@@ -19,11 +19,11 @@ router = APIRouter(prefix="/admin", tags=["관리자"], dependencies=[Depends(ge
 def list_spots(
     q: str | None = Query(default=None, max_length=50),
     hidden: bool | None = Query(default=None, description="true = 숨긴 곳만, false = 보이는 곳만, 없으면 모두"),
-    page: int = Query(default=1, ge=1),
+    cursor: int | None = Query(default=None, ge=0, description="앞 응답의 next_cursor. 빼면 처음부터"),
     size: int = Query(default=20, ge=1, le=50),
     repo=Depends(get_repo),
 ):
-    return admin_spots.search_spots(repo, q, hidden, page, size)
+    return admin_spots.cursor_page(repo, q, hidden, cursor, size)
 
 
 @router.get("/spots/{spot_id}", response_model=AdminSpot)

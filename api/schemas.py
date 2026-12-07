@@ -48,8 +48,8 @@ class Spot(BaseModel):
 class SpotList(BaseModel):
     items: list[Spot]
     total: int
-    page: int
     size: int
+    next_cursor: int | None = None  # 다음 쪽은 ?cursor=이 값. 끝이면 None (커서 방식, docs/api.md)
 
 
 class Meta(BaseModel):
@@ -73,8 +73,8 @@ class AdminSpot(Spot):
 class AdminSpotList(BaseModel):
     items: list[AdminSpot]
     total: int
-    page: int
     size: int
+    next_cursor: int | None = None
 
 
 # 사진 주소: https 로 시작하는 완성된 주소, 또는 웹에 들어 있는 사진 경로(/photos/파일.jpg)

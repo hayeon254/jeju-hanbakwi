@@ -4,7 +4,8 @@
 => DB 가 바뀌어도 이 파일만 고치면 되고, 테스트에서는 가짜(tests/fakes.py)로 바꿔 끼울 수 있습니다.
 
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
-  list_spots(page, size, q, hidden) → (목록, 전체 개수)   hidden: False=보이는 곳만(기본) · True=숨긴 곳만 · None=모두
+  list_spots(after, limit, q, hidden) → (목록, 전체 개수)   id 가 after 보다 큰 곳부터 limit 개(커서 방식)
+                                        hidden: False=보이는 곳만(기본) · True=숨긴 곳만 · None=모두
   get_spot(spot_id, include_hidden) → 한 곳 또는 None    (기본은 숨긴 곳을 없는 것으로 봅니다)
   add_spot(row) → 추가한 줄 · update_spot(spot_id, changes) → 고친 줄 또는 None
   add_chat_usage(row) · count_chat_usage(since, user_id, key_source, mode) → 챗봇 사용 기록
@@ -34,20 +35,29 @@ class SupabaseRepo:
         self.db = client
 
     # ---------- 관광지 ----------
-    def list_spots(self, page=1, size=20, q=None, hidden=False):
-        """관광지를 id 순서로 쪽을 나눠 돌려줍니다. → (목록, 전체 개수)
-
-        q 는 services/admin_spots.clean_query 로 질의를 깨는 글자(쉼표·괄호 등)를 뺀 말이어야 합니다.
-        """
-        query = self.db.table("spots").select("*", count="exact")
+    def _filtered(self, columns, q, hidden, **select):
+        query = self.db.table("spots").select(columns, **select)
         if hidden is not None:
             query = query.eq("hidden", hidden)
         if q:
             conditions = [f"{col}.ilike.*{q}*" for col in SEARCH_TEXT] + [f"{col}.cs.{{{q}}}" for col in SEARCH_TAGS]
             query = query.or_(",".join(conditions))
-        start = (page - 1) * size
-        result = query.order("id").range(start, start + size - 1).execute()
-        return result.data, result.count or 0
+        return query
+
+    def list_spots(self, after=None, limit=20, q=None, hidden=False):
+        """관광지를 id 순서로, id 가 after 보다 큰 곳부터 limit 개 돌려줍니다(커서 방식). → (목록, 전체 개수)
+
+        몇 번째부터 자르는(offset) 대신 "마지막으로 본 id 다음부터" 찾아서, 넘기는 사이에 줄이 더해지거나
+        숨겨져도 겹치거나 빠지지 않고, 뒤쪽 쪽도 id 색인으로 바로 찾습니다.
+        전체 개수는 커서와 상관없이 조건(q·hidden)에 맞는 수라서 따로 셉니다.
+        q 는 services/admin_spots.clean_query 로 질의를 깨는 글자(쉼표·괄호 등)를 뺀 말이어야 합니다.
+        """
+        query = self._filtered("*", q, hidden)
+        if after is not None:
+            query = query.gt("id", after)
+        rows = query.order("id").limit(limit).execute().data
+        total = self._filtered("id", q, hidden, count="exact").limit(1).execute().count or 0
+        return rows, total
 
     def get_spot(self, spot_id: int, include_hidden=False):
         query = self.db.table("spots").select("*").eq("id", spot_id)
