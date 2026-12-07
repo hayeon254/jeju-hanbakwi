@@ -59,7 +59,6 @@ export function AdminPanel() {
   if (admin.status === "login") return <div className="space-y-3">{who}<ErrorState title="다시 로그인해 주세요" hint="로그인 정보가 만료됐어요. 로그아웃한 뒤 다시 로그인해 주세요." /></div>;
 
   const list = admin.list;
-  const lastPage = list ? Math.max(1, Math.ceil(list.total / admin.size)) : 1;
 
   return (
     <div className="space-y-4">
@@ -131,12 +130,12 @@ export function AdminPanel() {
             {list.total}곳
           </p>
           <AdminSpotRows spots={list.items} busyId={admin.busyId} onEdit={(spot) => setEditing(spot)} onSetHidden={admin.setHidden} />
-          {lastPage > 1 && (
-            <nav aria-label="쪽 넘기기" className="flex items-center justify-center gap-3 text-sm">
-              <button type="button" disabled={admin.page <= 1} onClick={() => admin.goPage(admin.page - 1)} className="rounded-pill border border-line px-3 py-1.5 disabled:opacity-40">이전</button>
-              <span>{admin.page} / {lastPage}</span>
-              <button type="button" disabled={admin.page >= lastPage} onClick={() => admin.goPage(admin.page + 1)} className="rounded-pill border border-line px-3 py-1.5 disabled:opacity-40">다음</button>
-            </nav>
+          {list.next_cursor !== null && (
+            <div className="flex justify-center">
+              <button type="button" disabled={admin.loadingMore} onClick={admin.loadMore} className="rounded-pill border border-line px-4 py-2 text-sm hover:border-ink disabled:opacity-50">
+                {admin.loadingMore ? "불러오는 중…" : `더 보기 (${list.items.length} / ${list.total})`}
+              </button>
+            </div>
           )}
         </>
       )}

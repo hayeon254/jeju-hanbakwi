@@ -9,16 +9,23 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 /** 보기 조건: "" = 모두, "visible" = 보이는 곳만, "hidden" = 숨긴 곳만 */
 export type HiddenFilter = "" | "visible" | "hidden";
 
-export type AdminQuery = { q: string; hidden: HiddenFilter; page: number; size: number };
+/** cursor: 앞 쪽의 next_cursor. null 이면 처음부터 (커서 방식, docs/api.md) */
+export type AdminQuery = { q: string; hidden: HiddenFilter; cursor: number | null; size: number };
 
-/** 목록 주소의 쿼리 글자. 빈 찾을 말·"모두"는 보내지 않습니다. */
-export function adminSpotsPath({ q, hidden, page, size }: AdminQuery): string {
+/** 목록 주소의 쿼리 글자. 빈 찾을 말·"모두"·첫 쪽의 커서는 보내지 않습니다. */
+export function adminSpotsPath({ q, hidden, cursor, size }: AdminQuery): string {
   const params = new URLSearchParams();
   if (q.trim()) params.set("q", q.trim());
   if (hidden) params.set("hidden", hidden === "hidden" ? "true" : "false");
-  params.set("page", String(page));
+  if (cursor !== null) params.set("cursor", String(cursor));
   params.set("size", String(size));
   return `/admin/spots?${params.toString()}`;
+}
+
+/** "더 보기"로 받은 다음 쪽을 지금 목록 뒤에 붙입니다. 방금 추가한 곳처럼 이미 있는 줄은 두 번 넣지 않습니다. */
+export function appendPage(old: AdminSpotList, next: AdminSpotList): AdminSpotList {
+  const have = new Set(old.items.map((s) => s.id));
+  return { ...next, items: [...old.items, ...next.items.filter((s) => !have.has(s.id))] };
 }
 
 async function call<T>(path: string, token: string | null, init: RequestInit = {}): Promise<Result<T>> {

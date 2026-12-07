@@ -297,6 +297,7 @@ step-1 위에 웹 화면만 더했습니다. 서버가 아직 없어 자료는 `
 | 묶음 | 한 일 | 검사 | 실제로 켜서 본 것 |
 |---|---|---|---|
 | 서버 | `repo.list_spots(after, limit, q, hidden)`(id > after, 개수는 따로 셈), `services/admin_spots.cursor_page`(size+1 받아 다음 커서), `/spots`·`/admin/spots` 에 `cursor`(0 이상), `page` 뺌, `docs/api.md` 먼저 고침 | ✅ pytest 108(커서 따라 14곳 한 번씩·끝에서 null, 넘기는 사이 앞쪽 숨겨도 밀리지 않음, 검색+커서, 잘못된 커서 422) | ✅ 로컬 DB(docker): `/spots?size=20` 3쪽(20·20·8) → 48곳 겹침·빠짐 없음, id 가 이어지지 않아도(다음 커서 246) 정상, `q=해수욕장` 12곳 3개씩 이어 받기, `/admin/spots` 커서·`hidden=true` 0곳 |
+| 웹 | `fetchSpots` 가 `next_cursor` 가 null 이 될 때까지 50곳씩 이어 받음(최대 20번), `adminSpotsPath` 에 `cursor`, `appendPage`(겹치는 id 빼고 뒤에 붙임), 관리자 목록 "이전/다음 쪽" → "더 보기 (n / 전체)", 찾을 말·조건이 바뀌면 늦게 온 더 보기 응답 버림 | ✅ vitest 90(이어 받기·중간 실패·같은 커서 반복 막기·appendPage·커서 쿼리) · lint · tsc · build | ✅ 로컬 웹(로컬 서버·DB, 가짜 관리자 토큰): `/spots` 48곳, `/admin` 20 → 더 보기 40 → 48·버튼 사라짐(요청 `?size=20` → `cursor=20` → `cursor=246`), `제주시` 찾기 26곳 → 20 → 26 |
 
 ## 확인하다 찾아 고친 것
 

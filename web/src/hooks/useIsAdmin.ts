@@ -10,7 +10,7 @@ export function useIsAdmin(token: string | null): boolean {
   useEffect(() => {
     if (!token) return;
     let stale = false;
-    fetchAdminSpots(token, { q: "", hidden: "", page: 1, size: 1 }).then((result) => {
+    fetchAdminSpots(token, { q: "", hidden: "", cursor: null, size: 1 }).then((result) => {
       if (!stale) setAdminToken(result.ok ? token : null);
     });
     return () => {

@@ -42,7 +42,8 @@ export type Spot = {
   water_type: "해수" | "담수" | "해수+담수" | null; // 드라이브는 null
 };
 
-export type SpotList = { items: Spot[]; total: number; page: number; size: number };
+// 커서 방식 한 쪽(docs/api.md): 다음 쪽은 ?cursor=next_cursor, 끝이면 null. total 은 조건에 맞는 전체 개수.
+export type SpotList = { items: Spot[]; total: number; size: number; next_cursor: number | null };
 
 // GET /sea/today — 오늘의 제주 바다 (docs/api.md)
 export type SeaArea = {
@@ -84,4 +85,4 @@ export type Meta = {
 
 // 관리자 (/admin/spots, docs/api.md): Spot 의 칸 + 숨김 여부 · 고친 시각
 export type AdminSpot = Spot & { hidden: boolean; updated_at: string | null };
-export type AdminSpotList = { items: AdminSpot[]; total: number; page: number; size: number };
+export type AdminSpotList = { items: AdminSpot[]; total: number; size: number; next_cursor: number | null };

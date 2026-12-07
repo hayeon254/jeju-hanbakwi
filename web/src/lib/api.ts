@@ -22,10 +22,27 @@ async function getJson<T>(path: string): Promise<Result<T>> {
   }
 }
 
-/** 명소 전체. 지금은 20곳뿐이라 한 번에(최대 50곳) 받아 화면에서 거릅니다. */
+const PAGE_SIZE = 50; // 서버가 한 번에 주는 최대 개수
+const MAX_PAGES = 20; // 서버가 잘못돼 같은 커서를 계속 줘도 끝없이 부르지 않게 (50 × 20 = 1000곳까지)
+
+/** 목록 한 쪽의 주소. cursor 가 없으면 처음부터. */
+export function spotsPath(cursor: number | null): string {
+  return cursor === null ? `/spots?size=${PAGE_SIZE}` : `/spots?size=${PAGE_SIZE}&cursor=${cursor}`;
+}
+
+/** 명소 전체. 화면에서 거르려고 next_cursor 가 null 이 될 때까지 이어 받습니다(커서 방식).
+ *  한 번(50곳)만 받으면 명소가 51곳을 넘을 때 뒤쪽이 소리 없이 빠지기 때문입니다. */
 export async function fetchSpots(): Promise<Result<Spot[]>> {
-  const result = await getJson<SpotList>("/spots?size=50");
-  return result.ok ? { ok: true, data: result.data.items } : result;
+  const spots: Spot[] = [];
+  let cursor: number | null = null;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const result: Result<SpotList> = await getJson<SpotList>(spotsPath(cursor));
+    if (!result.ok) return result;
+    spots.push(...result.data.items);
+    cursor = result.data.next_cursor;
+    if (cursor === null) break;
+  }
+  return { ok: true, data: spots };
 }
 
 export function fetchSpot(id: number): Promise<Result<Spot>> {

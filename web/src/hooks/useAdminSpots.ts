@@ -1,8 +1,8 @@
 "use client";
-// 관리자 명소 목록의 상태: 찾을 말 · 보기 조건 · 쪽 · 불러오기 · 숨기기/다시 보이기 · 추가/수정 저장.
+// 관리자 명소 목록의 상태: 찾을 말 · 보기 조건 · 불러오기 · 더 보기(커서) · 숨기기/다시 보이기 · 추가/수정 저장.
 // 관리자인지(403)도 여기서 알게 됩니다. 화면은 status 만 보고 무엇을 그릴지 정합니다.
-import { useCallback, useEffect, useState } from "react";
-import { createAdminSpot, fetchAdminSpots, fetchMeta, updateAdminSpot, type HiddenFilter } from "@/lib/admin-api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { appendPage, createAdminSpot, fetchAdminSpots, fetchMeta, updateAdminSpot, type HiddenFilter } from "@/lib/admin-api";
 import { createBodyFor, type SaveOutcome } from "@/lib/adminSave";
 import type { SpotFormValues } from "@/lib/spotForm";
 import type { AdminSpot, AdminSpotList, Meta } from "@/lib/types";
@@ -15,13 +15,14 @@ export type AdminStatus = "loading" | "ready" | "forbidden" | "login" | "error";
 export function useAdminSpots(token: string | null) {
   const [q, setQ] = useState(""); // 실제로 찾은 말 (입력 칸 글자는 화면이 들고 있다가 "찾기"를 누르면 넘깁니다)
   const [hidden, setHiddenFilter] = useState<HiddenFilter>("");
-  const [page, setPage] = useState(1);
   const [list, setList] = useState<AdminSpotList | null>(null);
   const [status, setStatus] = useState<AdminStatus>("loading");
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<number | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const request = useRef(0); // 찾을 말·조건이 바뀌면 번호가 올라, 늦게 온 응답(첫 쪽·더 보기)을 버립니다
 
   useEffect(() => {
     fetchMeta().then((result) => result.ok && setMeta(result.data));
@@ -29,9 +30,9 @@ export function useAdminSpots(token: string | null) {
 
   useEffect(() => {
     if (!token) return;
-    let stale = false; // 빨리 여러 번 찾을 때 늦게 온 옛 응답이 새 목록을 덮지 않게 합니다
-    fetchAdminSpots(token, { q, hidden, page, size: PAGE_SIZE }).then((result) => {
-      if (stale) return;
+    const mine = ++request.current; // 빨리 여러 번 찾을 때 늦게 온 옛 응답이 새 목록을 덮지 않게 합니다
+    fetchAdminSpots(token, { q, hidden, cursor: null, size: PAGE_SIZE }).then((result) => {
+      if (mine !== request.current) return;
       if (result.ok) {
         setList(result.data);
         setStatus("ready");
@@ -40,30 +41,35 @@ export function useAdminSpots(token: string | null) {
       setStatus(result.status === 403 ? "forbidden" : result.status === 401 ? "login" : "error");
       setError(result.message);
     });
-    return () => {
-      stale = true;
-    };
-  }, [token, q, hidden, page, reloadKey]);
+  }, [token, q, hidden, reloadKey]);
 
   const search = useCallback((next: string) => {
     setStatus("loading");
     setQ(next);
-    setPage(1);
   }, []);
 
   const changeFilter = useCallback((next: HiddenFilter) => {
     setStatus("loading");
     setHiddenFilter(next);
-    setPage(1);
   }, []);
 
-  const goPage = useCallback((next: number) => {
-    setStatus("loading");
-    setPage(next);
-  }, []);
+  /** 다음 쪽(next_cursor 부터)을 받아 목록 뒤에 붙입니다. 쪽 번호로 건너뛰지 않아, 그 사이 명소가 더해지거나 숨겨져도 겹치거나 빠지지 않습니다. */
+  async function loadMore() {
+    const cursor = list?.next_cursor;
+    if (!token || cursor == null || loadingMore) return;
+    const mine = request.current;
+    setLoadingMore(true);
+    setError(null);
+    const result = await fetchAdminSpots(token, { q, hidden, cursor, size: PAGE_SIZE });
+    if (mine !== request.current) return; // 그 사이 찾을 말이 바뀜 → 새 첫 쪽을 쓰므로 버림
+    setLoadingMore(false);
+    if (result.ok) setList((old) => (old ? appendPage(old, result.data) : result.data));
+    else setError(result.message);
+  }
 
   const reload = useCallback(() => {
     setStatus("loading");
+    setLoadingMore(false);
     setReloadKey((key) => key + 1);
   }, []);
 
@@ -94,5 +100,5 @@ export function useAdminSpots(token: string | null) {
     return { ok: true };
   }
 
-  return { q, hidden, page, size: PAGE_SIZE, list, status, error, busyId, meta, search, changeFilter, goPage, reload, setHidden, save };
+  return { q, hidden, list, status, error, busyId, meta, loadingMore, search, changeFilter, loadMore, reload, setHidden, save };
 }
