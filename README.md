@@ -27,6 +27,9 @@ app (Flutter) ─┘                  ├▶ Gemini (윤슬 도우미 AI 답)
 | 1 | 포트폴리오 PPT | [portfolio/yunseul_portfolio.pptx](portfolio/yunseul_portfolio.pptx) (13장 · 바다를 즐기는 다섯 가지 방법) · 기획: [스토리 가이드라인](portfolio/story-guide.md) |
 | 2 | 기능 소개 영상 | [portfolio/yunseul_intro.mp4](portfolio/yunseul_intro.mp4) (2분 26초 · 720p · 약 17MB · 다섯 가지 방법 + 배포 사이트 실제 화면 녹화(로그인 없이, 키·이메일 안 보임) · 자막 + 한국어 기계 음성) |
 | 3 | Vercel 배포 주소와 QR 코드 | 웹 <https://jeju-water-flax.vercel.app> · 서버 <https://jeju-water-api-sand.vercel.app/docs> · [QR 그림](portfolio/qr_web.png) |
+| 4 | 발표 PPT | [portfolio/yunseul_presentation.pptx](portfolio/yunseul_presentation.pptx) (7장 · 왜 → 시연 → 구조 → 내가 한 일 → 막힌 것 → 다음 계획, 장마다 발표자 메모) |
+| 5 | 발표 영상 | [portfolio/yunseul_presentation.mp4](portfolio/yunseul_presentation.mp4) (2분 58초 · 720p · 약 7MB · 발표 PPT + 웹·앱 실제 화면 시연 · 자막 + 한국어 기계 음성) |
+| 6 | 발표 준비 · 노션 글 | [발표 대본 · 예상 질문](portfolio/presentation-guide.md) · [노션 페이지 글](portfolio/notion-page.md) |
 
 휴대폰 카메라로 찍으면 웹으로 갑니다.
 
@@ -54,7 +57,7 @@ app (Flutter) ─┘                  ├▶ Gemini (윤슬 도우미 AI 답)
 | `supabase/` | DB 만들기 SQL(`migrations/`)과 명소 데이터(`seed_*.sql`) |
 | `dev/` | 내 PC 연습용 DB (Docker) |
 | `docs/` | 설계·API·디자인·배포 문서 |
-| `portfolio/` | 포트폴리오 PPT · 소개 영상 · QR 그림 |
+| `portfolio/` | 포트폴리오 PPT · 소개 영상 · 발표 PPT · 발표 영상 · 발표 대본 · 노션 글 · QR 그림 |
 
 ## 지키는 규칙
 
