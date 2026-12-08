@@ -214,14 +214,6 @@ export default async function SpotDetailPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-            {spot.phone && (
-              <a
-                href={`tel:${spot.phone}`}
-                className="block rounded-[10px] bg-primary py-3 text-center font-semibold text-white hover:bg-primary-dark"
-              >
-                전화로 문의하기
-              </a>
-            )}
             {spot.info_url && (
               <a
                 href={spot.info_url}

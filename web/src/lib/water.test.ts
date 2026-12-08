@@ -112,10 +112,10 @@ describe("formatCount", () => {
 });
 
 describe("cardBadge", () => {
-  it("체험 > 지정 해수욕장 > 없음 순서", () => {
+  it("체험 > 드라이브 > 없음, 지정 해수욕장은 꼬리표 없음", () => {
     expect(cardBadge({ category: "물놀이 체험", official_beach: false })).toBe("체험");
     expect(cardBadge({ category: "해안 드라이브", official_beach: false })).toBe("드라이브");
-    expect(cardBadge({ category: "해수욕장", official_beach: true })).toBe("지정 해수욕장");
+    expect(cardBadge({ category: "해수욕장", official_beach: true })).toBeNull();
     expect(cardBadge({ category: "포구", official_beach: false })).toBeNull();
   });
 });

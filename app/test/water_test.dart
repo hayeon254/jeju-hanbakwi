@@ -99,10 +99,10 @@ void main() {
     expect(koreaMonth(DateTime.utc(2026, 11, 30, 16)), 12); // 한국은 이미 12월 1일 새벽
   });
 
-  test('cardBadge: 체험 > 지정 해수욕장 > 없음', () {
+  test('cardBadge: 체험 > 드라이브 > 없음, 지정 해수욕장은 꼬리표 없음', () {
     expect(cardBadge(spotOf(extra: {'category': '물놀이 체험', 'official_beach': false})), '체험');
     expect(cardBadge(spotOf(extra: {'category': '해안 드라이브', 'official_beach': false})), '드라이브');
-    expect(cardBadge(spotOf(extra: {'official_beach': true})), '지정 해수욕장');
+    expect(cardBadge(spotOf(extra: {'official_beach': true})), isNull);
     expect(cardBadge(spotOf(extra: {'category': '포구', 'official_beach': false})), isNull);
   });
 

@@ -158,6 +158,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('명소 정보'), findsOneWidget);
+    // 전화 문의 단추는 없앴습니다(전화번호는 기본 정보 칸에 글로만 보여 줌)
+    expect(find.text('전화로 문의하기'), findsNothing);
     expect(find.text('있음'), findsOneWidget); // 주차장만 있음
     expect(find.text('확인 필요'), findsNWidgets(3));
     await tester.scrollUntilVisible(find.text('해녀 문화를 직접 체험하고 싶은 사람'), 300, scrollable: mainScroll);

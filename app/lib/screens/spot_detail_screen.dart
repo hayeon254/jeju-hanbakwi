@@ -269,7 +269,7 @@ class _Amenities extends StatelessWidget {
   }
 }
 
-/// 맨 아래 기본 정보 카드 + 전화 · 정보 출처 버튼 (웹의 오른쪽 정보 상자)
+/// 맨 아래 기본 정보 카드 + 정보 출처 버튼 (웹의 오른쪽 정보 상자)
 class _BasicInfoCard extends StatelessWidget {
   const _BasicInfoCard({required this.spot});
   final Spot spot;
@@ -303,14 +303,6 @@ class _BasicInfoCard extends StatelessWidget {
                   ],
                 ),
               ),
-            if (spot.phone.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              FilledButton.icon(
-                onPressed: () => openLink(context, 'tel:${spot.phone}'),
-                icon: const Icon(LucideIcons.phone),
-                label: const Text('전화로 문의하기'),
-              ),
-            ],
             if (spot.infoUrl.isNotEmpty) ...[
               const SizedBox(height: 8),
               OutlinedButton(

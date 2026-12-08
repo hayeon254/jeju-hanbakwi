@@ -101,11 +101,11 @@ export function formatCount(count: number): string {
   return count.toLocaleString("ko-KR");
 }
 
-/** 카드 사진 위 작은 꼬리표. 체험이면 "체험", 해안도로면 "드라이브", 지정 해수욕장이면 "지정 해수욕장", 아니면 없음. */
+/** 카드 사진 위 작은 꼬리표. 체험이면 "체험", 해안도로면 "드라이브", 아니면 없음.
+ * "지정 해수욕장" 꼬리표는 카드가 복잡해 보여 달지 않습니다(안전 요원 정보는 상세 화면에서 봅니다). */
 export function cardBadge(spot: Pick<Spot, "category" | "official_beach">): string | null {
   if (spot.category === "물놀이 체험") return "체험";
   if (isDrive(spot)) return "드라이브";
-  if (spot.official_beach) return "지정 해수욕장";
   return null;
 }
 

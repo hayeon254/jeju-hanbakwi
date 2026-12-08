@@ -383,3 +383,10 @@ step-1 위에 웹 화면만 더했습니다. 서버가 아직 없어 자료는 `
 | #2 Gemini 키 "이번만" | `aiKey.ts` `saveKeyTo`(계속=localStorage · 이번만=sessionStorage, 다른 쪽 예전 키 지움)·`loadKeyFirst`, `useAiKey` 가 둘 다 읽고 지우기는 둘 다, `ChatAccess` 에 "계속 저장" 체크(기본 켜짐)·공용 PC 안내 | ✅ vitest 111 · lint · tsc · build | ✅ 로컬 `/chat`: 체크 풀고 가짜 키 저장 → sessionStorage 에만, 지우기 → 둘 다 없음, 콘솔 오류 0 · 로그인 세션 저장 방식은 그대로(진단서 #2 참고) |
 | #4 /chat IP 읽기 | `chat_limits.client_ip(headers, host, behind_proxy)`: Vercel(`VERCEL=1`)에서는 `x-vercel-forwarded-for`·`x-real-ip` 먼저, 직접 실행에서는 접속 IP 만. `config.behind_proxy` | ✅ pytest 114 (위조 머리글 테스트 3건) | ✅ 로컬 서버 8001(`--no-proxy-headers`): 머리글을 매번 바꿔 12번 → 11번째부터 429 · ⏳ Vercel Firewall 속도 제한 규칙은 대시보드에서 사람이 할 일 · ⏳ 배포 서버에서 위조 머리글 시험은 안 함(공격성 요청 금지) |
 | #3 앱 release 서명 | `build.gradle.kts`: `key.properties` 가 없고 `ALLOW_DEBUG_SIGNING=1` 도 없으면 packageRelease·signReleaseBundle 직전에 멈춤(debug·flutter run 은 그대로), `isMinifyEnabled`·`isShrinkResources` 를 분명히 켬. `docs/store-release.md` 안내 고침 | ✅ flutter analyze 0 · flutter test 105 | ✅ `flutter build apk --release`: 열쇠 없이 → 안내 문구와 함께 실패, `ALLOW_DEBUG_SIGNING=1` → app-release.apk(59.3MB) 생성 · ⏳ 진짜 출시 열쇠로 서명은 안 해 봄(key.properties 없음) |
+
+## 화면 정리 (my-jeju, 2026-12-08)
+
+| 항목 | 한 일 | 검사 | 실제로 켜서 본 것 |
+|---|---|---|---|
+| 전화 문의 단추 없애기 | 웹 `spots/[id]/page.tsx`, 앱 `spot_detail_screen.dart` 의 "전화로 문의하기" 단추 삭제(전화번호는 기본 정보 "문의" 칸에 글로만 남김). 안전 화면의 119·122 단추는 그대로 | ✅ lint · tsc · vitest 111 · build / flutter analyze 0 · flutter test 105(상세 화면에 단추 없음 확인 추가) | ✅ 로컬 웹 3010 `/spots/1`: tel 링크 0개 · ✅ 에뮬레이터(배포 서버) 김녕 상세: 정보 출처 단추만 |
+| "지정 해수욕장" 꼬리표 없애기 | 웹 `lib/water.ts`, 앱 `water.dart` 의 `cardBadge` 에서 지정 해수욕장 꼬리표를 빼고 체험 · 드라이브만 남김. 데이터(`official_beach`)와 관리자 체크칸은 그대로 | ✅ 위와 같음(꼬리표 테스트를 "없음"으로 고침) | ✅ 로컬 웹 `/spots` 카드에 꼬리표 없음 · ✅ 에뮬레이터 해수욕 12곳 카드에 꼬리표 없음 · ⏳ 김녕 소개 글 안의 "지정 해수욕장이에요" 문장은 DB 자료라 그대로 |

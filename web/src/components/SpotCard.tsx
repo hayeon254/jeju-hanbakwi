@@ -1,5 +1,5 @@
 // 명소 카드: 큰 정사각 사진 + 아래에 이름·난이도, 지역·해안, 한 줄 소개 (숙소 예약 사이트의 카드 느낌)
-// 테두리 없이 사진 모서리만 둥글게 하고, 사진 위 왼쪽에 "지정 해수욕장"·"체험" 꼬리표를 붙입니다.
+// 테두리 없이 사진 모서리만 둥글게 하고, 사진 위 왼쪽에 "체험"·"드라이브" 꼬리표를 붙입니다.
 import Link from "next/link";
 import type { Spot } from "@/lib/types";
 import { LEVEL_LABEL, cardBadge, formatCount, formatDistance, isDry, koreaMonth, seasonNote } from "@/lib/water";
